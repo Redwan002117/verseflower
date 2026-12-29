@@ -1,6 +1,21 @@
-# ASCII wallpaper maker
+<p align="center"><img src="icon.svg" width="96" alt=""></p>
 
-Open `index.html` in Edge or Chrome. Nothing to install, and photos and videos stay on this computer.
+<h1 align="center">Verseflower</h1>
+
+<p align="center">Wallpapers made of letters, your names and your messages.</p>
+
+<p align="center"><img src="samples/scenes.png" width="100%" alt="A rose, a black hole, a jellyfish, koi, butterflies, a heart, a tree, a candle and an eye, all drawn with letters"></p>
+
+A flower that opens in "I love you" in 187 languages, a photo drawn with characters, a black hole that turns behind your
+desktop icons. Verseflower makes pictures, videos and live wallpapers from them. It is one page with no account and no
+libraries, and photos and videos stay on your computer.
+
+## Start
+
+Download [`index.html`](https://github.com/Redwan002117/verseflower/raw/main/index.html) (save it with Ctrl+S) and open it in Edge or Chrome.
+Nothing to install.
+
+## What it can do
 
 - **Three kinds:** Still (one picture), Animated (a loop), Interactive (also reacts to the mouse or a finger).
 - **Surprise me** makes a new mix; **Undo** takes back the last steps; **Start over** clears everything. Settings are remembered on this computer, but not your photo or video.
@@ -28,3 +43,12 @@ One page, no libraries. `Field` draws a scene from `SCENES` into a texture with 
 `soft.k` lowers the detail when most frames are late and raises it again when they are not. `saveMp4` encodes H.264 in the browser and `mp4` writes the file. `saveLive` saves the same page with the picture and settings inside.
 
 Every scene, motion and camera move takes a phase from 0 to 1 and must look the same at both ends (an edited camera may cut there), so only whole numbers of turns or waves belong in there.
+
+## Contribute
+
+Ideas, mistakes and corrections of phrases in your language are welcome as an
+[issue](https://github.com/Redwan002117/verseflower/issues) or a pull request to `preview`. For a security problem see
+[SECURITY.md](SECURITY.md). Anything else: [redwan@bohuvuj.com](mailto:redwan@bohuvuj.com).
+
+Made by [Redwan Rashid Rico](https://github.com/Redwan002117) and [Bohuvuj](https://bohuvuj.com/), with the help of
+[Claude Code](https://claude.com/claude-code). [MIT licence](LICENSE).

@@ -3,35 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASCII wallpaper maker</title>
+<title>Verseflower: wallpapers made of letters</title>
+<meta name="description" content="Turn flowers, photos and videos into wallpapers made of letters, your names and your messages. Free, one page, nothing is uploaded.">
+<meta name="theme-color" content="#eaf1ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2217%22 fill=%22%23101a33%22/%3E%3Cpath d=%22M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z%22 fill=%22%23ff9db5%22 transform=%22rotate(0 32 32)%22/%3E%3Cpath d=%22M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z%22 fill=%22%23c7b3fc%22 transform=%22rotate(72 32 32)%22/%3E%3Cpath d=%22M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z%22 fill=%22%238fb1fb%22 transform=%22rotate(144 32 32)%22/%3E%3Cpath d=%22M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z%22 fill=%22%237fdcec%22 transform=%22rotate(216 32 32)%22/%3E%3Cpath d=%22M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z%22 fill=%22%238fe3c4%22 transform=%22rotate(288 32 32)%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%223.500%22 fill=%22%23ffd98a%22/%3E%3C/svg%3E">
 <!--WALL-->
 <style>
-:root{--bg:#e9eaec;--panel:#fff;--ink:#17181a;--soft:#5d6167;--line:#d5d7db;--pick:#17181a;--on:#fff;--field:#f3f4f5;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color-scheme:light}
+:root{--bg:#e6eefd;--panel:#fbfcff;--ink:#101a33;--soft:#47536f;--line:#cfd9ee;--pick:#2f62dd;--on:#fff;--field:#fff;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 372px;background:var(--bg);color:var(--ink)}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 372px;background:radial-gradient(60% 55% at 12% 8%,#b9cdfd,transparent),radial-gradient(50% 50% at 62% 100%,#b4f0dc,transparent),radial-gradient(45% 50% at 70% 0,#ddd0fe,transparent),radial-gradient(50% 55% at 0 100%,#ffd3de,transparent),var(--bg);color:var(--ink)}
 #stage{display:grid;place-items:center;padding:28px;min-width:0;min-height:0;position:relative}
-#screen{position:relative;background:#000;border-radius:6px;box-shadow:0 12px 40px #0004;overflow:hidden}#screen canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#screen{position:relative;background:#000;border-radius:14px;box-shadow:0 1px 2px #182c6022,0 28px 60px -24px #223e8c99;overflow:hidden}#screen canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #stage.drop::after{content:"Drop your photo or video";position:absolute;inset:14px;display:grid;place-items:center;border:2px dashed var(--ink);border-radius:12px;background:#ffffffd9;font-size:20px;font-weight:600}
 aside{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 #scroll{overflow-y:auto;padding:20px 20px 8px;flex:1}
-h1{font-size:19px;line-height:1.2;margin:0 0 16px;font-weight:650}
+h1{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:650}.lead{margin:6px 0 16px;color:var(--soft)}
 section{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
 section:last-of-type{border:0;margin:0}
 h2{font-size:14px;margin:0 0 10px;font-weight:650}
 button,select,input,textarea{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 12px;min-height:38px;transition:transform 120ms ease-out}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:8px 12px;min-height:38px;transition:transform 120ms ease-out}
 button:active{transform:scale(.98)}
 button:disabled{opacity:.5;cursor:default}
 @media(hover:hover){button:hover:not(:disabled){border-color:var(--soft)}}
 :focus-visible{outline:2px solid #2457d6;outline-offset:2px}
-.main{background:var(--pick);color:var(--on);border-color:var(--pick);font-weight:600}
+.main{background:linear-gradient(180deg,#5d8bf5,#2f62dd 62%,#2a58cb);color:var(--on);border-color:#2450bd;box-shadow:inset 0 1px 0 #ffffff99,0 10px 20px -12px #2f62ddbf;font-weight:600}
 .wide{width:100%}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .grid button{padding:0 0 6px;overflow:hidden;font-size:12.5px;line-height:1.2}
-.grid canvas{display:block;width:100%;height:78px;background:#000;margin-bottom:6px}
+.grid canvas{display:block;width:100%;height:78px;background:#000;border-radius:10px 10px 0 0;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{padding:6px 11px;min-height:34px;font-size:13px}
-[aria-pressed=true]{border-color:var(--pick)!important;box-shadow:inset 0 0 0 1px var(--pick)}
+[aria-pressed=true]{border-color:var(--pick)!important;box-shadow:inset 0 0 0 1px var(--pick);background:#e6eeff}
 label{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;align-items:center;gap:10px;margin:9px 0;min-height:28px}
 label output{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
 label.two{grid-template-columns:104px minmax(0,1fr)}
@@ -39,8 +42,8 @@ label.check{grid-template-columns:20px 1fr;cursor:pointer}
 input[type=range]{width:100%;accent-color:var(--pick);margin:0}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--pick);margin:0}
 textarea{resize:vertical;display:block}label.top{align-items:start}
-input[type=text],textarea,select{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);min-height:36px}
-input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+input[type=text],textarea,select{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:11px;background:var(--field);min-height:36px}
+input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:11px;background:var(--field)}
 .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
 .modes button{border-color:transparent;background:none;min-height:40px;padding:6px 4px;font-weight:600}.modes [aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px #0003;border-color:transparent!important}
 .row{display:flex;gap:6px;margin:12px 0 20px}.row button{flex:1;min-height:34px;padding:6px 8px;font-size:13px}
@@ -60,7 +63,8 @@ progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--pick)}
 <main id="stage"><div id="screen"><canvas id="out" aria-label="Preview of the wallpaper"></canvas></div></main>
 <aside>
 <div id="scroll">
-  <h1>ASCII wallpaper maker</h1>
+  <h1><svg width="34" height="34" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#101a33"/><path d="M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z" fill="#ff9db5" transform="rotate(0 32 32)"/><path d="M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z" fill="#c7b3fc" transform="rotate(72 32 32)"/><path d="M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z" fill="#8fb1fb" transform="rotate(144 32 32)"/><path d="M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z" fill="#7fdcec" transform="rotate(216 32 32)"/><path d="M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z" fill="#8fe3c4" transform="rotate(288 32 32)"/><circle cx="32" cy="32" r="3.500" fill="#ffd98a"/></svg>Verseflower</h1>
+  <p class="lead">Wallpapers made of letters, your names and your messages.</p>
   <div class="modes" id="modes" role="group" aria-label="Kind of wallpaper"></div>
   <p class="note" id="modeNote"></p>
   <div class="row"><button id="surprise">Surprise me</button><button id="undo">Undo</button><button id="reset">Start over</button></div>
@@ -484,9 +488,9 @@ const MOVES = { 'Entrances': { 24: 'Assemble', 25: 'Reveal', 26: 'Cascade', 4: '
 const REACTS = ['', 'Push away', 'Pull in', 'Ripples', 'Torch', 'Swirl', 'Magnify', 'Scramble', 'Light up'];
 const MODES = { still: ['Still', 'One picture. Good for a phone or desktop background.'], anim: ['Animated', 'A loop that moves by itself. Good for reels and video wallpapers.'], touch: ['Interactive', 'A live desktop wallpaper that also reacts to the mouse.'] };
 const SIZES = [['This screen', 0, 0], ['Full HD, 1920 × 1080', 1920, 1080], ['2K, 2560 × 1440', 2560, 1440], ['4K, 3840 × 2160', 3840, 2160], ['Two screens, 3840 × 1080', 3840, 1080], ['Android phone, 1080 × 2400', 1080, 2400], ['iPhone, 1290 × 2796', 1290, 2796], ['Reel or story, 1080 × 1920', 1080, 1920], ['Square, 1080 × 1080', 1080, 1080], ['4K reel, 2160 × 3840', 2160, 3840], ['Ultrawide, 3440 × 1440', 3440, 1440], ['5K, 5120 × 2880', 5120, 2880], ['8K picture, 7680 × 4320', 7680, 4320]];
-const FRESH = { mode: 'anim', moment: .7, scene: 'rose', look: 'words', moves: [], react: 1, reach: 1, amount: .5, speed: 1, turns: 1, pace: 1, fps: 60, small: false, chars: '', ink2: '#37d7ff', words: '', names: '', love: true, caption: '', hand: 1, cam: 20, cut: 1, life: 2, swap: false, depth: .5, view: 0, near: 8, focus: null, bright: 0, size: 0, zoom: 1, panX: 0, panY: 0, calm: false, code: false, ink: '#ffffff', ...LOOKS.words[1] }, KEPT = 'ascii-wallpaper';
+const FRESH = { mode: 'anim', moment: .7, scene: 'rose', look: 'words', moves: [], react: 1, reach: 1, amount: .5, speed: 1, turns: 1, pace: 1, fps: 60, small: false, chars: '', ink2: '#37d7ff', words: '', names: '', love: true, caption: '', hand: 1, cam: 20, cut: 1, life: 2, swap: false, depth: .5, view: 0, near: 8, focus: null, bright: 0, size: 0, zoom: 1, panX: 0, panY: 0, calm: false, code: false, ink: '#ffffff', ...LOOKS.words[1] }, KEPT = 'verseflower';
 /** The last settings, unless they are damaged or from a version with other names. */
-function kept() { try { const k = JSON.parse(localStorage.getItem(KEPT)); return k && SCENES[k.scene] && LOOKS[k.look] && SETS[k.set] && MODES[k.mode] && SIZES[k.size] && CAMS[k.cam] && VIEWS[k.view ?? 0] && LIFES[k.life ?? 0] && Array.isArray(k.moves) ? Object.fromEntries(Object.entries(k).filter(([n]) => n in FRESH)) : {}; } catch { return {}; } }
+function kept() { try { const k = JSON.parse(localStorage.getItem(KEPT) ?? localStorage.getItem('ascii-wallpaper')); return k && SCENES[k.scene] && LOOKS[k.look] && SETS[k.set] && MODES[k.mode] && SIZES[k.size] && CAMS[k.cam] && VIEWS[k.view ?? 0] && LIFES[k.life ?? 0] && Array.isArray(k.moves) ? Object.fromEntries(Object.entries(k).filter(([n]) => n in FRESH)) : {}; } catch { return {}; } }
 const S = { ...FRESH };
 let W = 1920, H = 1080;
 
@@ -776,7 +780,7 @@ async function openFile(file) {
 
 /* ---------- Saving ---------- */
 function hand(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
-const called = end => `ascii-${media ? 'photo' : S.scene}-${W}x${H}.${end}`;
+const called = end => `verseflower-${media ? 'photo' : S.scene}-${W}x${H}.${end}`;
 const toBlob = () => new Promise(ok => out.toBlob(ok, 'image/png'));
 /** "Appear" and "Typewriter" are empty at their start, so a picture uses a later moment. */
 async function savePng() { const k = soft.k; soft.k = 1; try { return await takePng(); } finally { soft.k = k; } }
@@ -826,7 +830,7 @@ function show(slide) {
 }
 /** Keeps the steps for Undo and the last settings for the next visit. Quick changes, such as dragging a slider, count as one step. */
 const steps = []; let stepAt = 0;
-function remember(slide) { if (window.WALL) return; const now = JSON.stringify(S), t = performance.now(); if (steps.at(-1) !== now) { if (steps.length > 1 && slide && t - stepAt < 500) steps.pop(); if (steps.at(-1) !== now) steps.push(now); if (steps.length > 80) steps.shift(); stepAt = t; } $('undo').disabled = steps.length < 2; clearTimeout(remember.late); remember.late = setTimeout(() => { try { localStorage.setItem(KEPT, JSON.stringify(S)); } catch {} }, 400); }
+function remember(slide) { if (window.WALL) return; const now = JSON.stringify(S), t = performance.now(); if (steps.at(-1) !== now) { if (steps.length > 1 && slide && t - stepAt < 500) steps.pop(); if (steps.at(-1) !== now) steps.push(now); if (steps.length > 80) steps.shift(); stepAt = t; } $('undo').disabled = steps.length < 2; clearTimeout(remember.late); remember.late = setTimeout(() => { try { localStorage.setItem(KEPT, JSON.stringify(S)); localStorage.removeItem('ascii-wallpaper'); } catch {} }, 400); }
 let group = 'Flowers';
 function pictures() {
   $('scenes').replaceChildren(); for (const k of GROUPS[group]) { const s = SCENES[k], b = chip($('scenes'), k, s.name, () => { media?.pause?.(); media = null; mediaData = ''; S.scene = k; S.zoom = 1; S.panX = S.panY = 0; S.focus = null; if (S.look !== 'words' && s.look !== 'words') { S.look = s.look; Object.assign(S, LOOKS[s.look][1]); } started = performance.now(); say(''); }), c = document.createElement('canvas'); c.width = 132; c.height = 100; b.prepend(c);

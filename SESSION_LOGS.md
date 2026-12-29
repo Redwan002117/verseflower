@@ -52,3 +52,12 @@
 - **Checked:** loops of all scenes, motions, flower lives and unedited cameras by measurement; every camera on every scene for empty shots; own photo; phone width; a reel, a 60 fps remix, a 4K picture and the live wallpaper; both videos decoded in full.
 - **Real running at a 1468 pixel wide preview:** built-in Radeon 56 frames a second at full detail on a 60 Hz screen. Processor only: 7 to 10 while other work used most of the processor; the same test on the version before the camera gave about the same speed.
 - **Not checked:** Lively Wallpaper itself, a real phone, a 120 Hz screen.
+
+## 2026-12-30 - Verseflower: new name, new face, ready to be public
+
+- **Asked for:** rebrand and make it public; redwan@bohuvuj.com as the contact address.
+- **Name:** Glyphbloom was chosen first, but another project with nearly the same idea has that name, so it is Verseflower.
+- **Changed:** name, icon (`icon.svg`, five quotation marks as petals), light aurora look, file names, README, `LICENSE` (MIT), `SECURITY.md`. Settings saved under the old name are taken over.
+- **History:** the address in all old commits was replaced; the files are the same.
+- **Checked:** the whole history and the samples for private details; old settings carried over; a picture and a live wallpaper saved and opened; phone width; no request to another site.
+- **Not checked again:** saving a video (its code did not change), Lively Wallpaper, a real phone.
