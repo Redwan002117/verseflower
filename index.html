@@ -3,79 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ASCII wallpaper maker</title>
+<title>Verseflower: wallpapers made of letters</title>
+<meta name="description" content="Turn flowers, photos and videos into wallpapers made of letters, your names and your messages. Free, one page, nothing is uploaded.">
+<meta name="theme-color" content="#eaf1ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2217%22 fill=%22%23101a33%22/%3E%3Cpath d=%22M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z%22 fill=%22%23ff9db5%22 transform=%22rotate(0 32 32)%22/%3E%3Cpath d=%22M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z%22 fill=%22%23c7b3fc%22 transform=%22rotate(72 32 32)%22/%3E%3Cpath d=%22M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z%22 fill=%22%238fb1fb%22 transform=%22rotate(144 32 32)%22/%3E%3Cpath d=%22M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z%22 fill=%22%237fdcec%22 transform=%22rotate(216 32 32)%22/%3E%3Cpath d=%22M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z%22 fill=%22%238fe3c4%22 transform=%22rotate(288 32 32)%22/%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%223.500%22 fill=%22%23ffd98a%22/%3E%3C/svg%3E">
 <!--WALL-->
 <style>
-:root{--bg:#e9eaec;--panel:#fff;--ink:#17181a;--soft:#5d6167;--line:#d5d7db;--pick:#17181a;--on:#fff;--field:#f3f4f5;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color-scheme:light}
+:root{--bg:#e6eefd;--panel:#fbfcff;--ink:#101a33;--soft:#47536f;--line:#cfd9ee;--pick:#2f62dd;--on:#fff;--field:#fff;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 372px;background:var(--bg);color:var(--ink)}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 372px;background:radial-gradient(60% 55% at 12% 8%,#b9cdfd,transparent),radial-gradient(50% 50% at 62% 100%,#b4f0dc,transparent),radial-gradient(45% 50% at 70% 0,#ddd0fe,transparent),radial-gradient(50% 55% at 0 100%,#ffd3de,transparent),var(--bg);color:var(--ink)}
 #stage{display:grid;place-items:center;padding:28px;min-width:0;min-height:0;position:relative}
-#out{display:block;background:#000;border-radius:6px;box-shadow:0 12px 40px #0004;touch-action:none}
+#screen{position:relative;background:#000;border-radius:14px;box-shadow:0 1px 2px #182c6022,0 28px 60px -24px #223e8c99;overflow:hidden}#screen canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 #stage.drop::after{content:"Drop your photo or video";position:absolute;inset:14px;display:grid;place-items:center;border:2px dashed var(--ink);border-radius:12px;background:#ffffffd9;font-size:20px;font-weight:600}
 aside{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
 #scroll{overflow-y:auto;padding:20px 20px 8px;flex:1}
-h1{font-size:19px;line-height:1.2;margin:0 0 16px;font-weight:650}
+h1{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:650}.lead{margin:6px 0 16px;color:var(--soft)}
 section{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
-section:last-child{border:0;margin:0}
+section:last-of-type{border:0;margin:0}
 h2{font-size:14px;margin:0 0 10px;font-weight:650}
-button,select,input{font:inherit;color:inherit}
-button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 12px;min-height:38px;transition:transform 120ms ease-out}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:11px;padding:8px 12px;min-height:38px;transition:transform 120ms ease-out}
 button:active{transform:scale(.98)}
 button:disabled{opacity:.5;cursor:default}
 @media(hover:hover){button:hover:not(:disabled){border-color:var(--soft)}}
 :focus-visible{outline:2px solid #2457d6;outline-offset:2px}
-.main{background:var(--pick);color:var(--on);border-color:var(--pick);font-weight:600}
+.main{background:linear-gradient(180deg,#5d8bf5,#2f62dd 62%,#2a58cb);color:var(--on);border-color:#2450bd;box-shadow:inset 0 1px 0 #ffffff99,0 10px 20px -12px #2f62ddbf;font-weight:600}
 .wide{width:100%}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .grid button{padding:0 0 6px;overflow:hidden;font-size:12.5px;line-height:1.2}
-.grid canvas{display:block;width:100%;height:78px;background:#000;margin-bottom:6px}
+.grid canvas{display:block;width:100%;height:78px;background:#000;border-radius:10px 10px 0 0;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{padding:6px 11px;min-height:34px;font-size:13px}
-[aria-pressed=true]{border-color:var(--pick)!important;box-shadow:inset 0 0 0 1px var(--pick)}
+[aria-pressed=true]{border-color:var(--pick)!important;box-shadow:inset 0 0 0 1px var(--pick);background:#e6eeff}
 label{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;align-items:center;gap:10px;margin:9px 0;min-height:28px}
 label output{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
 label.two{grid-template-columns:104px minmax(0,1fr)}
 label.check{grid-template-columns:20px 1fr;cursor:pointer}
 input[type=range]{width:100%;accent-color:var(--pick);margin:0}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--pick);margin:0}
-input[type=text],select{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);min-height:36px}
-input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+textarea{resize:vertical;display:block}label.top{align-items:start}
+input[type=text],textarea,select{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:11px;background:var(--field);min-height:36px}
+input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:11px;background:var(--field)}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--bg)}
+.modes button{border-color:transparent;background:none;min-height:40px;padding:6px 4px;font-weight:600}.modes [aria-pressed=true]{background:var(--panel);box-shadow:0 1px 3px #0003;border-color:transparent!important}
+.row{display:flex;gap:6px;margin:12px 0 20px}.row button{flex:1;min-height:34px;padding:6px 8px;font-size:13px}
+.tabs{margin-bottom:2px}#scenes+.wide{margin-top:10px}#moves h3,#cams h3,#lifePart h3{font-size:13px;font-weight:400;color:var(--soft);margin:12px 0 6px}#moves{margin-bottom:14px}#cams{margin-bottom:12px}#lifePart{margin-bottom:12px}.first{margin:0}
+details{border-top:1px solid var(--line);margin-top:-1px;padding:14px 0 18px}summary{cursor:pointer;font-weight:650;min-height:30px}details h2{margin:20px 0 8px}
 .note{color:var(--soft);font-size:13px;margin:8px 0 0}
 #save{border-top:1px solid var(--line);padding:14px 20px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#save .wide{grid-column:1/-1}
+#save button{order:2}#save .main{order:1;grid-column:1/-1;min-height:42px}#save progress{order:3}#say{order:4}
 #say{grid-column:1/-1;margin:0;min-height:20px;font-size:13px;color:var(--soft)}
 progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--pick)}
 [hidden]{display:none!important}
-.wall{display:block;background:#000;overflow:hidden}.wall aside{display:none}.wall #stage{padding:0;height:100dvh}.wall #out{border-radius:0;box-shadow:none}
+.wall{display:block;background:#000;overflow:hidden}.wall aside{display:none}.wall #stage{padding:0;height:100dvh}.wall #screen{border-radius:0;box-shadow:none}
 @media(max-width:820px){body{height:auto;display:block}#stage{position:sticky;top:0;height:46dvh;padding:12px;background:var(--bg);z-index:1}aside{border:0;border-top:1px solid var(--line)}#scroll{overflow:visible}}
 </style>
 </head>
 <body>
-<main id="stage"><canvas id="out" aria-label="Preview of the wallpaper"></canvas></main>
+<main id="stage"><div id="screen"><canvas id="out" aria-label="Preview of the wallpaper"></canvas></div></main>
 <aside>
 <div id="scroll">
-  <h1>ASCII wallpaper maker</h1>
-  <section>
-    <button class="main wide" id="pick">Choose a photo or video</button>
-    <input type="file" id="file" accept="image/*,video/*" hidden>
-    <p class="note">You can also drop or paste one. It stays on this computer.</p>
+  <h1><svg width="34" height="34" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#101a33"/><path d="M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z" fill="#ff9db5" transform="rotate(0 32 32)"/><path d="M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z" fill="#c7b3fc" transform="rotate(72 32 32)"/><path d="M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z" fill="#8fb1fb" transform="rotate(144 32 32)"/><path d="M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z" fill="#7fdcec" transform="rotate(216 32 32)"/><path d="M32 6a9 9 0 0 1 9 9c0 6.500-3.500 11-10 14.500 2-2.800 2.700-4.700 2.400-5.600A9 9 0 1 1 32 6z" fill="#8fe3c4" transform="rotate(288 32 32)"/><circle cx="32" cy="32" r="3.500" fill="#ffd98a"/></svg>Verseflower</h1>
+  <p class="lead">Wallpapers made of letters, your names and your messages.</p>
+  <div class="modes" id="modes" role="group" aria-label="Kind of wallpaper"></div>
+  <p class="note" id="modeNote"></p>
+  <div class="row"><button id="surprise">Surprise me</button><button id="undo">Undo</button><button id="reset">Start over</button></div>
+  <section><h2>Picture</h2>
+    <div class="chips tabs" id="groups"></div>
     <div class="grid" id="scenes"></div>
+    <div id="lifePart"><h3>The flower</h3><div class="chips" id="lifes"></div></div>
+    <button class="wide" id="pick">Use my photo or video</button>
+    <input type="file" id="file" accept="image/*,video/*" hidden>
+    <p class="note" id="mediaNote">You can also drop or paste one. It stays on this computer.</p>
   </section>
-  <section><h2>Look</h2><div class="chips" id="looks"></div></section>
-  <section><h2>Movement</h2><div class="chips" id="moves"></div>
+  <section><h2>Message</h2>
+    <label class="two">Names<input type="text" id="names" maxlength="200" placeholder="Ayesha, Rafi"></label>
+    <label class="two top">Messages<textarea id="words" rows="2" maxlength="1000" placeholder="One on each line, in any language"></textarea></label>
+    <label class="check"><input type="checkbox" id="love">Mix with “I love you” in all languages</label>
+    <label class="two">Closing line<input type="text" id="caption" maxlength="80" placeholder="For Ayesha"></label>
+    <label class="two" id="handRow">Its style<select id="hand"><option value="0">Plain</option><option value="1">Handwritten</option><option value="2">Typewriter</option></select></label>
+  </section>
+  <section><h2>Style</h2><div class="chips" id="looks"></div></section>
+  <section id="stillPart"><h2>Moment</h2>
+    <label>Which frame<input type="range" id="moment" min="0" max=".995" step=".005"><output></output></label>
+    <p class="note">Slide to the moment you like, then save the picture.</p>
+  </section>
+  <section id="reactPart"><h2>Reaction to the mouse or a finger</h2><div class="chips" id="reacts"></div>
+    <label>Reach<input type="range" id="reach" min=".4" max="2.5" step=".05"><output></output></label>
+    <p class="note">Move over the preview to try it. A click sends out a wave.</p>
+  </section>
+  <section id="movePart"><h2>Motion</h2>
+    <p class="note first" id="moveNote"></p>
+    <div id="moves"></div>
     <label>Strength<input type="range" id="amount" min="0" max="1" step=".01"><output></output></label>
-    <label>Loop length<input type="range" id="seconds" min="3" max="15" step="1"><output></output></label>
-    <label class="check"><input type="checkbox" id="mouse">React to the mouse (preview and live wallpaper)</label>
+    <label>Speed<input type="range" id="speed" min=".4" max="3" step=".1"><output></output></label>
+    <p class="note" id="lasts"></p>
   </section>
-  <section><h2>Characters</h2>
+  <section id="camPart"><h2>Camera</h2>
+    <div class="row"><button id="remix" type="button">Remix the shots</button></div>
+    <p class="note">Edits a new sequence of shots each time you press it.</p>
+    <div id="cams"></div>
+    <label class="check" id="swapRow"><input type="checkbox" id="swap">Show a different drawing in each shot</label>
+    <label id="depthRow">Camera tilt<input type="range" id="depth" min="0" max="1" step=".05"><output></output></label>
+  </section>
+  <section><h2>View</h2><div class="chips" id="views"></div></section>
+  <section><h2>Size</h2>
+    <label class="two">Made for<select id="size"></select></label>
+    <label>Zoom<input type="range" id="zoom" min=".4" max="4" step=".01"><output></output></label>
+    <p class="note">Drag the preview to move the picture.</p>
+  </section>
+  <details id="fine"><summary>Fine-tune</summary>
+    <div id="fineMove"><h2>Timing</h2>
+      <label id="nearRow">Closest<input type="range" id="near" min="1.5" max="14" step=".1"><output></output></label>
+      <p class="note" id="camNote">Double-click the preview to choose the close-up spot.</p>
+      <label id="turnsRow">Picture speed<input type="range" id="turns" min="0" max="6" step="1"><output></output></label>
+      <label>Motion speed<input type="range" id="pace" min="1" max="6" step="1"><output></output></label>
+      <label class="check"><input type="checkbox" id="small">Smaller video files, a little less sharp</label>
+      <label class="two">Smoothness<select id="fps"><option value="30">30 frames a second</option><option value="60">60 frames a second</option><option value="120">120, for fast screens</option></select></label>
+    </div>
+    <h2>Characters</h2>
     <label class="two">Set<select id="set"></select></label>
-    <label class="two" id="wordsRow">Your words<input type="text" id="words" maxlength="200"></label>
+    <label class="two" id="charsRow">Yours<input type="text" id="chars" maxlength="60" placeholder=".:+*#@"></label>
     <label>Detail<input type="range" id="cols" min="40" max="400" step="2"><output></output></label>
     <label class="check"><input type="checkbox" id="edges">Trace outlines with / | \ and –</label>
-  </section>
-  <section><h2>Color and light</h2>
-    <label class="two">Color<select id="color"><option value="0">From the picture</option><option value="1">One color</option></select></label>
+    <h2>Color and light</h2>
+    <label class="two">Color<select id="color"><option value="0">From the picture</option><option value="1">One color</option><option value="2">Two colors, blended</option></select></label>
     <label class="two" id="inkRow">Letters<input type="color" id="ink"></label>
+    <label class="two" id="ink2Row">Second<input type="color" id="ink2"></label>
     <label class="two">Background<input type="color" id="back"></label>
     <label>Brightness<input type="range" id="bright" min="-.5" max=".5" step=".01"><output></output></label>
     <label>Contrast<input type="range" id="contrast" min=".5" max="2.5" step=".01"><output></output></label>
@@ -84,18 +138,14 @@ progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--pick)}
     <label>Fill<input type="range" id="fill" min="0" max="1" step=".01"><output></output></label>
     <label>Dark edges<input type="range" id="vignette" min="0" max="1" step=".01"><output></output></label>
     <label class="check"><input type="checkbox" id="invert">Invert light and dark</label>
-  </section>
-  <section><h2>Size and position</h2>
-    <label class="two">Size<select id="size"></select></label>
-    <label>Zoom<input type="range" id="zoom" min=".4" max="4" step=".01"><output></output></label>
-    <p class="note">Drag the preview to move the picture.</p>
+    <h2>Extras</h2>
     <label class="check"><input type="checkbox" id="calm">Keep the top calm for a phone's clock</label>
     <label class="check"><input type="checkbox" id="code">Show the code below, like the reels</label>
-  </section>
+  </details>
 </div>
 <div id="save">
-  <button class="main" id="png">Save picture</button><button class="main" id="mp4">Save video</button>
-  <button class="wide" id="live">Save live wallpaper (for Lively)</button>
+  <button id="png">Save picture</button><button id="mp4">Save video</button>
+  <button id="live">Save live wallpaper (for Lively)</button>
   <progress id="bar" max="1" value="0" hidden></progress>
   <p id="say" role="status"></p>
 </div>
@@ -107,51 +157,194 @@ const $ = id => document.getElementById(id), TAU = Math.PI * 2, { sin, cos, abs,
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t, step = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 const rnd = n => { const s = sin(n * 127.1 + 11.7) * 43758.5453; return s - floor(s); };
 
-/* ---------- Scenes. Each draws one frame for a phase from 0 to 1 and ends where it began. ---------- */
+/* ---------- Scenes. Each draws one frame for a phase from 0 to 1 and ends where it began. The graphics card does the drawing. ---------- */
+const glc = document.createElement('canvas'), gl = glc.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+function compile(vertex, fragment) {
+  const make = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, '#version 300 es\nprecision highp float; precision highp int;\n' + text); gl.compileShader(s); return s; }, p = gl.createProgram(), a = make(gl.VERTEX_SHADER, vertex), b = make(gl.FRAGMENT_SHADER, fragment);
+  gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getShaderInfoLog(a) || gl.getShaderInfoLog(b) || gl.getProgramInfoLog(p) || 'the graphics card is busy');
+  const at = {}; for (let i = 0; i < gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(p, i).name; at[n] = gl.getUniformLocation(p, n); } return { p, at };
+}
+const WHOLE = 'void main(){ gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0., 1.); }';
+const SHAPE = `layout(location=0) in vec3 pos; layout(location=1) in vec3 nor; layout(location=2) in vec3 col; layout(location=3) in float wide;
+uniform vec3 dims, feel; uniform vec4 turn, put, lens, orbit, live; uniform vec2 shut; uniform float grain; uniform int kind; out vec3 ink, face; out float big, seen, cut;
+vec3 around(vec3 v){ float x = v.x * orbit.x + v.z * orbit.y, z = v.z * orbit.x - v.x * orbit.y; return vec3(x, v.y * orbit.z - z * orbit.w, v.y * orbit.w + z * orbit.z); }
+void main(){
+  vec3 at = pos; float size = wide; ink = col; face = vec3(0.); cut = 0.;
+  if (kind < 0) { float s = pos.x, a = 6.2831853 * (turn.x + turn.y) - s * 1.5; at = vec3(vec2(cos(a), sin(a)) * (.56 + sin(6.2831853 * (turn.x * 5. - s * 1.1)) * .07 * s * s + pos.y), pos.z); } // A fish, bent along its circle.
+  if (kind > 0) {
+    vec3 v = pos, m = nor; float grown = live.y, open = live.z; // live.x is the part: 1 a flower on a stalk, 2 stalks and leaves, 3 a flower with its stalk, 4 a flower on a branch, 5 the branch.
+    if (live.x > 0. && live.x != 2. && live.x < 5. && open < 1.) { // Every petal turns up around its base, so the flower closes into a bud.
+      float R = length(v.xz), th = atan(R, v.y), far = length(vec2(R, v.y)), root = smoothstep(2.05, 2.5, th), to = mix(th * mix(shut.y, 1., open), th, root); vec2 d = R > 1e-5 ? v.xz / R : vec2(1., 0.); far *= mix(mix(.62, 1., open), 1., root);
+      float t = to - th, nr = dot(m.xz, d), c = cos(t), e = sin(t); m += vec3(d.x, 0., d.y) * (nr * c + m.y * e - nr); m.y = m.y * c - nr * e; v = vec3(d.x * sin(to) * far, cos(to) * far, d.y * sin(to) * far); ink = mix(ink, vec3(.16, .5, .2) * (.35 + dot(col, vec3(.4))), (1. - smoothstep(.0, .55, open)) * .9 * (1. - root)); }
+    if (live.x == 3. || live.x == 1.) v.y -= shut.x * (1. - open) * (live.x == 1. ? 1. : smoothstep(-.32, -.2, pos.y));
+    if (live.x == 5.) cut = (v.x + 1.32) / 2.6 - grown;
+    float X = v.x * turn.x + v.z * turn.y, Z = v.z * turn.x - v.x * turn.y, N = m.x * turn.x + m.z * turn.y, M = m.z * turn.x - m.x * turn.y; vec3 o = put.xyz; float big2 = put.w;
+    if (live.x == 1.) { o.y = live.w + (o.y - live.w) * grown; big2 *= mix(.3, 1., grown) * step(.001, grown); } if (live.x == 4.) big2 *= smoothstep(.1, 1., grown);
+    at = vec3(X, v.y * turn.z - Z * turn.w, v.y * turn.w + Z * turn.z) * big2 + o; face = vec3(N, m.y * turn.z - M * turn.w, m.y * turn.w + M * turn.z); size = feel.x;
+    if (live.x == 2. || live.x == 3.) { at.xy = vec2(put.x, live.w) + (at.xy - vec2(put.x, live.w)) * grown; at.z *= grown; }
+  }
+  at = around(at); seen = around(face).z; float k = 3.4 / (3.4 - at.z); size *= k * grain / 130.; if (kind < 1) size = max(size, grain / 105.); big = size; gl_PointSize = max(1., size > 3. ? size * 1.2 : floor(size + .5));
+  gl_Position = vec4((vec2(at.x, -at.y) * k * dims.z / dims.xy + .5 - lens.xy) / lens.zw * 2., clamp(-at.z / 5., -.99, .99), 1.);
+}`, SKIN = `in vec3 ink, face; in float big, seen, cut; uniform vec3 feel; uniform int kind; out vec4 o;
+void main(){
+  if (cut > 0.) discard; if (kind < 2 && big > 3. && length(gl_PointCoord - .5) > .5) discard; if (kind < 1) { o = vec4(ink, 1.); return; }
+  vec3 n = face / max(length(face), 1e-4); float d = max(0., dot(n, vec3(.45, .6, .66)) * (seen < 0. ? -1. : 1.)); o = vec4(ink * (feel.y + (1. - feel.y) * d) + feel.z * pow(d, 12.), 1.);
+}`;
+const TOOLS = `uniform vec3 dims; uniform vec4 lens; uniform vec2 size; uniform float p; out vec4 o; const float TAU = 6.2831853, PI = 3.1415927;
+float rnd(float n){ return fract(sin(n * 127.1 + 11.7) * 43758.5453); }
+float hash(vec2 v){ vec3 q = fract(vec3(v.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+float soft(vec2 q, vec2 t){ vec2 i = floor(q), f = fract(q); f = f * f * (3. - 2. * f); vec2 a = mod(i, t), b = mod(i + 1., t); return mix(mix(hash(a), hash(vec2(b.x, a.y)), f.x), mix(hash(vec2(a.x, b.y)), hash(b), f.x), f.y); } // Repeats every t, so it loops.
+float cloud(vec2 q, vec2 t){ return soft(q, t) * .5 + soft(q * 2. + 5., t * 2.) * .27 + soft(q * 4. + 9., t * 4.) * .15 + soft(q * 8. + 3., t * 8.) * .08; }
+`;
+let kit = {}, meshes = new WeakMap();
 class Field {
-  constructor(w, h) { this.w = w; this.h = h; this.rgb = new Float32Array(w * h * 3); this.z = new Float32Array(w * h); this.img = new ImageData(w, h); }
-  clear() { this.rgb.fill(0); this.z.fill(-1e9); }
+  /** A picture of w by h, drawn into tw by th texels. The lens is the part of it that is drawn. */
+  constructor(tw, th, w = tw, h = th, smooth = 4) {
+    Object.assign(this, { tw, th, w, h, n: 0, smooth, lens: [.5, .5, 1, 1], orbit: [0, 0] }); this.tex = gl.createTexture(); this.fbo = gl.createFramebuffer(); this.deep = gl.createRenderbuffer();
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.texStorage2D(gl.TEXTURE_2D, floor(Math.log2(max(tw, th))) + 1, gl.RGBA8, tw, th);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this.tex, 0); const store = (at, kind) => { gl.bindRenderbuffer(gl.RENDERBUFFER, at); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, smooth, kind, tw, th); };
+    if (smooth) { this.many = gl.createFramebuffer(); this.paint = gl.createRenderbuffer(); store(this.paint, gl.RGBA8); gl.bindFramebuffer(gl.FRAMEBUFFER, this.many); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, this.paint); }
+    store(this.deep, gl.DEPTH_COMPONENT24); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, this.deep); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  }
+  free() { gl.deleteTexture(this.tex); for (const b of [this.deep, this.paint]) if (b) gl.deleteRenderbuffer(b); for (const f of [this.fbo, this.many]) if (f) gl.deleteFramebuffer(f); }
   // y is -1 at the bottom and 1 at the top; x uses the same scale. Wide enough pictures keep the subject whole.
   get unit() { return min(this.h / 2, this.w / 1.86); }
+  clear(lens = [.5, .5, 1, 1]) { this.lens = lens; this.n = 0; gl.bindFramebuffer(gl.FRAMEBUFFER, this.many ?? this.fbo); gl.viewport(0, 0, this.tw, this.th); gl.depthMask(true); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); gl.depthFunc(gl.LEQUAL); gl.blendFunc(gl.ONE, gl.ONE); }
+  mode(add) { add ? gl.enable(gl.BLEND) : gl.disable(gl.BLEND); add ? gl.disable(gl.DEPTH_TEST) : gl.enable(gl.DEPTH_TEST); }
+  points() { kit.shape ??= compile(SHAPE, SKIN); const at = kit.shape.at; gl.useProgram(kit.shape.p); gl.uniform3f(at.dims, this.w, this.h, this.unit); gl.uniform4f(at.lens, ...this.lens); { const [a, b] = this.orbit; gl.uniform4f(at.orbit, cos(a), sin(a), cos(b), sin(b)); } gl.uniform1f(at.grain, this.unit * this.th / this.h / this.lens[3]); return at; }
+  /** One small square. Squares of a kind are collected and drawn together. */
   dot(x, y, z, r, g, b, size = 1, add = false) {
-    const k = 3.4 / (3.4 - z), u = this.unit, px = this.w / 2 + x * k * u, py = this.h / 2 - y * k * u, s = max(1, size * k * u / 130), x0 = floor(px - s / 2 + .5), y0 = floor(py - s / 2 + .5), n = max(1, Math.round(s));
-    for (let j = y0; j < y0 + n; j++) { if (j < 0 || j >= this.h) continue; for (let i = x0; i < x0 + n; i++) {
-      if (i < 0 || i >= this.w) continue; const at = j * this.w + i, c = at * 3;
-      if (add) { this.rgb[c] += r; this.rgb[c + 1] += g; this.rgb[c + 2] += b; }
-      else if (z >= this.z[at]) { this.z[at] = z; this.rgb[c] = r; this.rgb[c + 1] = g; this.rgb[c + 2] = b; }
-    } }
+    if (this.add !== add) { this.flush(); this.add = add; } let d = Field.dots; if ((this.n + 1) * 7 > d.length) { Field.dots = new Float32Array(d.length * 2); Field.dots.set(d); d = Field.dots; }
+    let k = this.n++ * 7; d[k++] = x; d[k++] = y; d[k++] = z; d[k++] = r; d[k++] = g; d[k++] = b; d[k] = size;
   }
-  each(paint) { const u = this.unit, o = [0, 0, 0]; for (let j = 0, c = 0; j < this.h; j++) for (let i = 0; i < this.w; i++, c += 3) { o[0] = o[1] = o[2] = 0; paint((i + .5 - this.w / 2) / u, (this.h / 2 - j - .5) / u, o); this.rgb[c] += o[0]; this.rgb[c + 1] += o[1]; this.rgb[c + 2] += o[2]; } }
-  mesh(m, ry, rx = 0, o = {}) {
-    const { x = 0, y = 0, z = 0, scale = 1, size = 1.6, light = [.45, .6, .66], shine = .25, soft = .16 } = o, cy = cos(ry), sy = sin(ry), cx = cos(rx), sx = sin(rx);
-    const { w, h, rgb, z: depth } = this, u = this.unit, [lx, ly, lz] = light;
-    for (let i = 0; i < m.length; i += 9) { // Written out in full: this runs for up to 200,000 points a frame.
-      const X = m[i] * cy + m[i + 2] * sy, Z = m[i + 2] * cy - m[i] * sy, pz = (m[i + 1] * sx + Z * cx) * scale + z, k = 3.4 / (3.4 - pz) * u;
-      const px = w / 2 + (X * scale + x) * k, py = h / 2 - ((m[i + 1] * cx - Z * sx) * scale + y) * k, side = max(1, size * k / 130), n = Math.round(side), x0 = floor(px - side / 2 + .5), y0 = floor(py - side / 2 + .5);
-      let lit = -1, h2 = 0;
-      for (let q = max(0, y0); q < min(h, y0 + n); q++) for (let j = max(0, x0); j < min(w, x0 + n); j++) {
-        const at = q * w + j; if (pz < depth[at]) continue;
-        if (lit < 0) { const N = m[i + 3] * cy + m[i + 5] * sy, M = m[i + 5] * cy - m[i + 3] * sy, ny = m[i + 4] * cx - M * sx, nz = m[i + 4] * sx + M * cx, d = max(0, (N * lx + ny * ly + nz * lz) * (nz < 0 ? -1 : 1)), d4 = d * d * d * d; lit = soft + (1 - soft) * d; h2 = shine * d4 * d4 * d4; }
-        depth[at] = pz; rgb[at * 3] = m[i + 6] * lit + h2; rgb[at * 3 + 1] = m[i + 7] * lit + h2; rgb[at * 3 + 2] = m[i + 8] * lit + h2;
-      }
+  flush() {
+    if (!this.n) return; const at = this.points();
+    if (!kit.dots) { const vao = gl.createVertexArray(), buf = gl.createBuffer(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); [[0, 3, 0], [2, 3, 12], [3, 1, 24]].forEach(([i, n, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 28, o); }); kit.dots = { vao, buf }; }
+    gl.bindVertexArray(kit.dots.vao); gl.bindBuffer(gl.ARRAY_BUFFER, kit.dots.buf); gl.bufferData(gl.ARRAY_BUFFER, Field.dots.subarray(0, this.n * 7), gl.STREAM_DRAW); gl.uniform1i(at.kind, 0); this.mode(this.add); gl.drawArrays(gl.POINTS, 0, this.n); gl.bindVertexArray(null); this.n = 0;
+  }
+  /** Points along a fish that swims in a circle. The graphics chip bends it. */
+  fish(m, p, turn) {
+    this.flush(); const at = this.points(); let kept = meshes.get(m); if (!kept) { const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, m, gl.STATIC_DRAW); [[0, 3, 0], [2, 3, 12], [3, 1, 24]].forEach(([i, n, o]) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, n, gl.FLOAT, false, 28, o); }); meshes.set(m, kept = { vao, n: m.length / 7 }); }
+    gl.bindVertexArray(kept.vao); gl.uniform1i(at.kind, -1); gl.uniform4f(at.turn, p, turn, 0, 0); this.mode(false); gl.drawArrays(gl.POINTS, 0, kept.n); gl.bindVertexArray(null);
+  }
+  mesh(m, ry, rx = 0, { x = 0, y = 0, z = 0, scale = 1, size = 1.6, shine = .25, soft = .16, part = 0, order = 0, shut = [0, .13] } = {}) {
+    this.flush(); const at = this.points(); let kept = meshes.get(m);
+    if (!kept) {
+      // Rows of points are left out where the shape stays within about half a pixel, and the color the same, without them.
+      const off = (i, a, b) => { let d = 0, n = 0, c = 0; for (let k = 0; k < 3; k++) { c += abs(m[i * 9 + 6 + k] - (m[a * 9 + 6 + k] + m[b * 9 + 6 + k]) / 2); d += (m[i * 9 + k] - (m[a * 9 + k] + m[b * 9 + k]) / 2) ** 2; n += m[a * 9 + 3 + k] * m[b * 9 + 3 + k]; } return d > 1.2e-6 || n < .9 || c > .12; };
+      const rows = (from, n, gap, m2, gap2) => { for (const by of [8, 6, 4, 2]) { let bad = 0, all = 0; for (let j = 0; j < m2; j += max(1, floor(m2 / 24))) for (let i = by; i < n; i += by) { all++; bad += off(from + (i - by / 2) * gap + j * gap2, from + (i - by) * gap + j * gap2, from + i * gap + j * gap2); } if (bad <= all * .02) return by; } return 1; };
+      const grids = m.grids ?? [], loose = [...m.loose ?? [[0, m.length / 9]]], idx = [], steps = (n, by) => { const a = []; for (let i = 0; i < n - 1; i += by) a.push(i); a.push(n - 1); return a; };
+      // Thin threads are drawn as points too, which never get thinner than a dot.
+      const across = (from, n, gap, m2, gap2) => { let wide = 0; for (let j = 0; j < m2; j += max(1, floor(m2 / 8))) for (let i = 1; i < n; i++) { let d = 0; for (let k = 0; k < 3; k++) d += (m[(from + i * gap + j * gap2) * 9 + k] - m[(from + j * gap2) * 9 + k]) ** 2; wide = max(wide, d); } return sqrt(wide); };
+      for (const [from, a, b] of grids) if (min(across(from, a, b, b, 1), across(from, b, 1, a, b)) < .05) loose.push([from, a * b]);
+      for (const [from, a, b] of grids) { const u = steps(a, rows(from, a, b, b, 1)), v = steps(b, rows(from, b, 1, a, b)); for (let i = 1; i < u.length; i++) for (let j = 1; j < v.length; j++) { const p = from + u[i - 1] * b, q = from + u[i] * b; idx.push(p + v[j - 1], p + v[j], q + v[j - 1], p + v[j], q + v[j], q + v[j - 1]); } }
+      const vao = gl.createVertexArray(); gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, m, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(idx), gl.STATIC_DRAW); for (const i of [0, 1, 2]) { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 3, gl.FLOAT, false, 36, i * 12); } meshes.set(m, kept = { vao, n: idx.length, loose });
     }
+    gl.bindVertexArray(kept.vao); gl.uniform4f(at.turn, cos(ry), sin(ry), cos(rx), sin(rx)); gl.uniform4f(at.put, x, y, z, scale); { const [g, b] = this.life ? this.life(order) : [1, 1]; gl.uniform4f(at.live, part, g, b, -1.06); gl.uniform2f(at.shut, ...shut); } gl.uniform3f(at.feel, size, soft, shine); this.mode(false);
+    if (kept.n) { gl.uniform1i(at.kind, 2); gl.drawElements(gl.TRIANGLES, kept.n, gl.UNSIGNED_INT, 0); } if (kept.loose.length) { gl.uniform1i(at.kind, 1); for (const [from, n] of kept.loose) gl.drawArrays(gl.POINTS, from, n); } gl.bindVertexArray(null);
   }
-  done() { const d = this.img.data; for (let i = 0, c = 0; i < d.length; i += 4, c += 3) { d[i] = this.rgb[c] * 255; d[i + 1] = this.rgb[c + 1] * 255; d[i + 2] = this.rgb[c + 2] * 255; d[i + 3] = 255; } return this.img; }
+  /** Adds light to every pixel with a small program: `body` sets c from x, y and the phase p. */
+  shade(name, p, picture) {
+    this.flush(); const s = kit[name] ??= compile(WHOLE, TOOLS + 'uniform sampler2D art;\n' + SHADES[name].replace('PAINT', 'vec3 paint(float x, float y)') + '\nvoid main(){ vec2 u = (gl_FragCoord.xy / size - .5) * lens.zw + lens.xy, q = vec2(u.x - .5, .5 - u.y) * dims.xy / dims.z; o = vec4(max(paint(q.x, q.y), 0.), 1.); }');
+    gl.useProgram(s.p); gl.uniform3f(s.at.dims, this.w, this.h, this.unit); gl.uniform4f(s.at.lens, ...this.lens); gl.uniform2f(s.at.size, this.tw, this.th); if (s.at.p) gl.uniform1f(s.at.p, p); if (picture) { gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, picture); gl.uniform1i(s.at.art, 3); } this.mode(true); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  done(small) { this.flush(); gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); if (this.many) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, this.many); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, this.fbo); gl.blitFramebuffer(0, 0, this.tw, this.th, 0, 0, this.tw, this.th, gl.COLOR_BUFFER_BIT, gl.NEAREST); } if (!small) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex); gl.generateMipmap(gl.TEXTURE_2D); } gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+  still() { this.done(true); const d = new ImageData(this.tw, this.th); gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo); gl.readPixels(0, 0, this.tw, this.th, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(d.data.buffer)); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return d; }
 }
-/** Points with normals and colors on a surface given by u and v from 0 to 1. */
+Field.dots = new Float32Array(7 * 65536);
+const SHADES = {
+  hole: `float gas(float a, float r){ return .62 + .2 * sin(5. * a - TAU * 2. * p + r * 26.) + .16 * sin(9. * a - TAU * 3. * p - r * 41.) + .12 * sin(2. * a - TAU * p + r * 70.); }
+PAINT {
+  vec2 v = vec2(x * .98 + y * .2, y * .98 - x * .2); float r = length(v), q = v.y / .2, d = length(vec2(v.x, q)), side = 1. - .42 * clamp(v.x, -1., 1.), l = 0., hot = 0.;
+  if (r > .33) { hot = exp(-pow((r - .42) / .055, 2.)) * (.5 + .4 * abs(v.y) / r) * gas(atan(v.y, v.x), r); l = hot * 1.1 + exp(-pow((r - .345) / .012, 2.)) * .9; }
+  if (r > .33 || v.y < 0.) { float disk = smoothstep(.42, .56, d) * (1. - smoothstep(.75, 1.38, d)) * gas(atan(q, v.x), d); if (disk > .02) { l = l * .5 + disk * 1.25; hot = 1.3 - d * .7; } }
+  l *= side; hot = clamp(hot, 0., 1.); return l * vec3(1.1, .42 + .4 * hot, .12 + .42 * hot * hot);
+}`,
+  candle: `float w(float n, float k){ return sin(TAU * p * n + k); }
+PAINT {
+  float lean = .025 * w(2., 0.) + .018 * w(5., 1.) + .01 * w(9., 2.), tall = .6 + .035 * w(3., 1.) + .025 * w(7., 0.), g = exp(-(x * x * 2.2 + (y - .16) * (y - .16) * 1.7)) * (.17 + .02 * w(6., 1.)); vec3 c = g * vec3(1., .48, .12);
+  float t = (y + .12) / tall; if (t > 0. && t < 1.) { float m = lean * t * t * 5. + .012 * sin(TAU * (t * 1.5 - p * 4.)) * t, wide = .15 * pow(sin(PI * pow(t, .55)), .9) * (1. - t * .32) + .001, d = abs(x - m) / wide; if (d < 1.) { float l = pow(1. - d * d, .55); c = l * mix(vec3(1.15, .95 - .45 * d - .22 * t, max(0., .55 - d * .7 - t * .35)), vec3(.15, .35, .95), 1. - smoothstep(0., .2, t)); } }
+  if (abs(x) < .009 && y > -.2 && y < -.05) c = vec3(.35, .15, .05);
+  float top = -.2 + .035 * cos(x * 9.) * smoothstep(0., .2, abs(x)), drip = (x > .1 && x < .16) || (x > -.19 && x < -.14) ? .012 : 0.; if (abs(x) < .23 + drip * .4 && y < top && y > -.95) { float s = sqrt(max(0., 1. - x * x / .0625)), lit = exp((y - top) * 2.4) * (.92 + .05 * w(6., 1.)), l = (.22 + .78 * lit) * (.3 + .7 * s) + drip * 9.; c = l * vec3(1., .62 + .2 * lit, .4 + .12 * lit); }
+  return c;
+}`,
+  eye: `PAINT {
+  float open = 1. - exp(-pow((p - .5) / .022, 2.)), lx = .055 * (smoothstep(.15, .2, p) - smoothstep(.4, .45, p) - smoothstep(.62, .67, p) + smoothstep(.86, .91, p)), pupil = .125 + .012 * sin(TAU * p * 2.);
+  float s = x / .74, lid = max(0., 1. - s * s), upper = .43 * pow(lid, .72) * open - .03 * s, lower = -.27 * pow(lid, .8) * (.4 + .6 * open);
+  if (y < upper && y > lower && abs(s) < 1.) {
+    vec2 v = vec2(x - lx, y - .06); float r = length(v), a = atan(v.y, v.x); vec3 c = vec3(.8, .72, .68) * (1. - .45 * s * s) * .8;
+    if (r < .325) { float n = .5 + .22 * sin(a * 37. + r * 20.) + .18 * sin(a * 61. - r * 33.) + .14 * sin(a * 17. + 2.), t = (r - pupil) / (.325 - pupil); c = mix(vec3(.95, .55, .16), vec3(.22, .5, .52), t) * (.35 + .85 * n) * (1. - .75 * smoothstep(.78, 1., t)); if (r < pupil) c = vec3(.01); }
+    if (length(v + vec2(.1, -.12)) < .045) c = vec3(1.1); else if (length(v + vec2(-.09, .1)) < .02) c = vec3(.7, .7, .75); return c * (.42 + .58 * smoothstep(0., .2, upper - y));
+  }
+  float above = y - upper, below = lower - y, l = .52 * exp(-(x * x * .9 + y * y * 1.6)) * (.85 + .1 * sin(x * 60.) * sin(y * 55.)) * (1. - .7 * exp(-pow((above - .13) / .022, 2.)) * (1. - smoothstep(.6, 1.15, abs(s))));
+  if (above > 0. && above < .035 || below > 0. && below < .012) l *= .15;
+  if (abs(s) < 1.12 && above > 0.) { float k = (x - above * x * .9) * 25., i = floor(k + .5), far = .17 * (.6 + .4 * rnd(i + 60.)); if (above < far && abs(k - i) < .2 * (1. - above / far)) l *= .1; }
+  vec3 c = l * vec3(1., .66, .52); if (abs(y - .76 + .28 * (x + .1) * (x + .1)) < .07 * (1. - smoothstep(.5, 1., abs(x))) && sin(x * 150. + y * 90.) > -.35) c *= .2; return c;
+}`,
+  galaxy: `PAINT {
+  vec2 v = vec2(x * .93 + y * .36, (y * .93 - x * .36) / .42); float r = length(v), a = atan(v.y, v.x), w = a + log(r + .06) * 2.6, arm = pow(.5 + .5 * cos(2. * w + TAU * p), 2.2), dust = .72 + .2 * sin(6. * a + r * 21. + TAU * 3. * p) * sin(r * 34. - 4. * a - TAU * 2. * p) + .16 * sin(10. * a - r * 40. + TAU * 5. * p);
+  float grain = step(.93, hash(floor(vec2(mod(a / TAU + p, 1.) * 220., r * 60.)))); float l = exp(-r * 1.7) * (.18 + 1.25 * arm) * dust, core = exp(-r * r * 26.) * 1.3; l += grain * arm * exp(-r * 1.3) * .8;
+  return l * mix(vec3(1., .72, .5), vec3(.42, .5, 1.2), smoothstep(.1, .8, r)) + core * vec3(1.1, .92, .7);
+}`,
+  planet: `PAINT {
+  vec2 q = vec2(x * .95 + y * .3, y * .95 - x * .3); float r = length(vec2(x, y)), R = .52; vec3 c = vec3(0.), light = normalize(vec3(-.55, .45, .7));
+  vec2 g = vec2(q.x, q.y / .27); float d = length(g), band = smoothstep(.72, .76, d) * (1. - smoothstep(1.1, 1.16, d)) * (.45 + .4 * sin(d * 70.) * sin(d * 23.) + .2) * (1. - .85 * smoothstep(.87, .885, d) * (1. - smoothstep(.905, .92, d))), shadow = q.x > 0. && q.y > 0. && r < .75 ? .35 : 1.;
+  if (r < R) { vec3 n = vec3(q, sqrt(R * R - r * r)) / R; float lon = atan(n.x, n.z) / TAU, lat = asin(clamp(n.y, -1., 1.)); float m = cloud(vec2((lon + p) * 16., lat * 5. + 9.), vec2(16., 64.)), s = .5 + .5 * sin(lat * 15. + m * 4.5); vec3 l3 = normalize(vec3(light.x * .95 + light.y * .3, light.y * .95 - light.x * .3, light.z)); float lit = max(0., dot(n, l3)); c = mix(vec3(.72, .32, .2), vec3(1.05, .8, .55), s) * (.05 + 1.1 * lit) + vec3(.3, .4, .7) * pow(1. - n.z, 3.) * lit; }
+  if (r > R || q.y < 0.) c = mix(c, vec3(1., .82, .6) * band * shadow, step(.03, band)); return c + vec3(.25, .3, .6) * exp(-max(0., r - R) * 9.) * .16;
+}`,
+  ocean: `PAINT {
+  float sea = -.08, moon = length(vec2(x - .22, y - .5)); vec3 c = vec3(.05, .1, .2) * exp(-max(0., y - sea) * 1.6) + vec3(.5, .6, .8) * exp(-moon * 3.6) * .4;
+  if (moon < .19) c = vec3(1., .97, .88) * (.78 + .3 * cloud(vec2(x, y) * 9., vec2(64.)));
+  float haze = cloud(vec2(x * 1.6 + p * 8., y * 7.), vec2(8., 64.)); c += vec3(.14, .18, .28) * smoothstep(.5, .8, haze) * smoothstep(.0, .3, y) * step(.19, moon);
+  if (y < sea) { float d = .2 / (sea - y + .035), X = x * d; float w = sin(X * 3. + d * 4. + TAU * 3. * p) * .5 + sin(X * 7. - d * 9. + TAU * 5. * p) * .3 + sin(X * 13. + d * 15. - TAU * 7. * p) * .22 + sin(d * 24. - X * 4. + TAU * 9. * p) * .25; float near = smoothstep(6., .5, d), path = exp(-pow((x - .22) / (.1 + .34 * (sea - y)), 2.)); c = vec3(.03, .13, .24) * (.55 + .75 * near) * (1. + .6 * w) + vec3(1., .95, .82) * path * smoothstep(.12, .9, w) * 1.05 + vec3(.35, .6, .75) * smoothstep(.72, 1.2, w) * near * .8; }
+  return c;
+}`,
+  aurora: `PAINT {
+  vec3 c = vec3(.01, .03, .06) * (1. + y); for (int i = 0; i < 3; i++) { float k = float(i), base = -.18 + k * .2 + .13 * sin(x * (1.7 + k * .6) + TAU * p + k * 2.) + .06 * sin(x * 4.3 - TAU * 2. * p + k), h = y - base, ray = .5 + .5 * soft(vec2(x * 15. + k * 20. + sin(TAU * p + k) * 1.6, p * 6. + k * 3.), vec2(512., 6.)), l = smoothstep(-.05, .05, h) * exp(-max(h, 0.) * (2.3 + k * .6)) * (.3 + ray) * (.65 + .35 * sin(x * 2.3 + TAU * p * 2. + k * 4.)); c += l * mix(vec3(.12, 1., .5), vec3(.65, .22, .95), smoothstep(.05, .75, h)) * (.85 - k * .17); }
+  float hill = -.62 + .16 * sin(x * 2.1 + 1.) + .09 * sin(x * 5.3) + .035 * sin(x * 13.), snow = cloud(vec2(x * 7. + 40., y * 9. + 40.), vec2(512.)); if (y < hill) c = mix(vec3(.02, .07, .08), vec3(.22, .42, .45), smoothstep(.42, .7, snow)) * exp((y - hill) * 2.2); return c;
+}`,
+  fire: `PAINT {
+  float up = y + .95, s = cloud(vec2(x * 2.6 + 30., y * 1.7 - p * 32.), vec2(512., 32.)), t = cloud(vec2(x * 5. + 70. + s * 2., y * 3. - p * 64.), vec2(512., 64.)), wide = .74 - .3 * up, body = 1. - pow(abs(x + (s - .5) * .45 * up) / max(.08, wide), 2.), l = body * 1.05 - up * .62 + (t - .42) * 1.7 * (.3 + up * .7) + .1; l = clamp(l, 0., 1.3);
+  vec3 c = vec3(1.25, .85, .5) * pow(vec3(l), vec3(.85, 1.9, 4.6)); vec2 e = vec2(x * 11. + sin(y * 5. + TAU * p) * .7 + 90., y * 7. - p * 48.), i = floor(e); float a = hash(mod(i, vec2(512., 48.))); if (a > .955) c += vec3(1.1, .55, .15) * smoothstep(.2, 0., length(fract(e) - .5)) * smoothstep(1.9, .5, up) * smoothstep(1.1, .2, abs(x)); return c;
+}`,
+  tunnel: `PAINT {
+  float bx = x + .16 * sin(TAU * p) * (1. - length(vec2(x, y)) * .5), by = y + .1 * sin(TAU * 2. * p) * (1. - length(vec2(x, y)) * .5), r = length(vec2(bx, by)), a = atan(by, bx) / TAU, z = .42 / max(r, .01), far = smoothstep(.02, .75, r); vec2 g = vec2(a * 16. + z * .8, z * 4. + p * 24.), f = abs(fract(g) - .5); float line = max(smoothstep(.36, .48, f.x), smoothstep(.36, .48, f.y)), on = step(.72, hash(mod(floor(g), vec2(16., 24.))));
+  g.x = mod(g.x, 16.); vec3 tone = .55 + .5 * cos(TAU * (vec3(.0, .33, .62) + g.y / 24. + a)); return tone * far * (line * .95 + on * .55 + .06) + vec3(1., .95, .9) * exp(-r * 13.) * .9;
+}`,
+  name: `PAINT {
+  vec2 q = vec2(x + .012 * sin(y * 6. + TAU * 2. * p), y + .022 * sin(x * 3.4 - TAU * p)); vec2 u = vec2(q.x * dims.z / dims.x + .5, .5 - q.y * dims.z / dims.y); if (u.x < 0. || u.y < 0. || u.x > 1. || u.y > 1.) return vec3(0.);
+  vec2 e = vec2(1., -1.) * .012 * dims.z / dims.xy; float t = texture(art, u).r, edge = texture(art, u - e).r - texture(art, u + e).r, s = fract(p * 2.) * 4.2 - 2.1, sweep = exp(-pow((x + y * .5 - s) * 3.4, 2.));
+  vec3 c = mix(vec3(1.05, .2, .42), vec3(1.05, .62, .22), smoothstep(-.5, .6, y + .35 * sin(x * 1.3 + TAU * p))); return t * (c * (.78 + .4 * edge) + sweep * .55) + max(0., textureLod(art, u, 5.).r - t) * c * .16;
+}`,
+};
+/** A smooth surface with normals and colors, given by u and v from 0 to 1. */
 function surface(nu, nv, at, color) {
-  const m = new Float32Array(nu * nv * 9), e = 1e-3; let k = 0;
+  const m = new Float32Array(nu * nv * 9), e = 5e-5, along = (i, n) => 1e-4 + (1 - 2e-4) * i / (n - 1); let k = 0; m.grids = [[0, nu, nv]]; m.loose = [];
   for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
-    const u = (i + .5) / nu, v = (j + .5) / nv, p = at(u, v), a = at(u + e, v), b = at(u, v + e), A = a.map((q, n) => q - p[n]), B = b.map((q, n) => q - p[n]);
+    const u = along(i, nu), v = along(j, nv), p = at(u, v), a = at(u + e, v), b = at(u, v + e), A = a.map((q, n) => q - p[n]), B = b.map((q, n) => q - p[n]);
     const n = [A[1] * B[2] - A[2] * B[1], A[2] * B[0] - A[0] * B[2], A[0] * B[1] - A[1] * B[0]], l = hypot(...n) || 1;
     m.set([...p, n[0] / l, n[1] / l, n[2] / l, ...color(u, v, p)], k); k += 9;
   }
   return m;
 }
-const join = (...parts) => { const m = new Float32Array(parts.reduce((n, p) => n + p.length, 0)); let k = 0; for (const p of parts) { m.set(p, k); k += p.length; } return m; };
+const join = (...parts) => { const m = new Float32Array(parts.reduce((n, p) => n + p.length, 0)); let k = 0; m.grids = []; m.loose = []; for (const p of parts) { m.set(p, k); const from = k / 9; for (const [a, b, c] of p.grids ?? []) m.grids.push([a + from, b, c]); for (const [a, b] of p.loose ?? [[0, p.length / 9]]) m.loose.push([a + from, b]); k += p.length; } return m; };
 const tube = (path, r, color, nu = 160, nv = 14) => surface(nu, nv, (u, v) => { const p = path(u), a = v * TAU; return [p[0] + cos(a) * r, p[1], p[2] + sin(a) * r]; }, color);
 const once = make => { let kept; return () => kept ??= make(); };
 function stars(f, p, count, seed, tint = [.6, .65, .75]) { const wide = f.w / f.unit / 2, high = f.h / f.unit / 2; for (let i = 0; i < count; i++) { const l = .25 + .55 * (.5 + .5 * sin(TAU * (p * (1 + i % 3) + rnd(i + seed)))); f.dot((rnd(i * 3 + seed) * 2 - 1) * wide, (rnd(i * 7 + seed) * 2 - 1) * high, 0, tint[0] * l, tint[1] * l, tint[2] * l, .1, true); } }
+
+/** What a flower does during the loop: how far it has grown and how far it is open, for each flower in turn. */
+const LIFES = ['In full bloom', 'Opens and closes', 'Grows and opens', 'Breathes', 'Falling petals'];
+const LIVES = [null, p => o => [1, ease((p - .03 - o * .05) / .42) * (1 - ease((p - .84) / .16))], p => o => [.1 + .9 * ease((p + .03 - o * .045) / .32) * (1 - ease((p - .9) / .1)), ease((p - .2 - o * .045) / .36) * (1 - ease((p - .85) / .1))], p => o => [1, .8 + .2 * cos(TAU * (p * 3 - o * .13))], null];
+const PETALS = { rose: [1, .16, .2], sun: [1.1, .72, .08], tulip: [1, .5, .3], lily: [1, .6, .8], blossom: [1, .62, .75], lotus: [1, .5, .75], daisy: [1, 1, 1] };
+/** Where the main flower of a drawing sits, and whether it stands on the ground. */
+const BUDS = { rose: [0, .12, 1], sun: [0, .3, 1], tulip: [0, .42, 1], lily: [0, .12, 1], blossom: [-.1, .1, 0], lotus: [0, -.12, 0], daisy: [-.12, .34, 1] };
+/** Loose petals that turn while the wind carries them down. */
+function falling(f, p, tint) {
+  const wide = f.w / f.unit / 2 + .2, high = f.h / f.unit / 2 + .15;
+  for (let i = 0; i < 46; i++) { const speed = 1 + i % 2, q = (rnd(i + 3) + p * speed) % 1, y = high - q * 2 * high, x = (rnd(i + 90) * 2 - 1) * wide + .35 * (q - .5) + .16 * sin(TAU * (q * 2 + rnd(i))), z = rnd(i + 40) * 1.5 - .5, flip = cos(TAU * (p * (2 + i % 3) + rnd(i + 5))), turn = TAU * (rnd(i + 8) + p * (i % 2 ? 1 : -1)), r = .05 + .03 * rnd(i + 60), l = .45 + .55 * abs(flip);
+    for (let k = 0; k < 70; k++) { const a = k * 2.39996, d = r * sqrt(k / 70), u = cos(a) * d * 1.5, v = sin(a) * d * (.18 + .82 * abs(flip)); f.dot(x + u * cos(turn) - v * sin(turn), y + u * sin(turn) + v * cos(turn), z, tint[0] * l, tint[1] * l, tint[2] * l, 1.2); } }
+}
 
 const roseMesh = once(() => {
   const petals = surface(110, 1900, (u, v) => {
@@ -171,176 +364,378 @@ const wing = big => surface(150, 110, (u, v) => {
   const t = u * 2 - 1, a = big ? .78 + t * .72 : -.78 + t * .74, long = big ? .55 + .42 * exp(-(((a - .82) / .42) ** 2)) - .03 * cos(t * 14) : .42 + .24 * exp(-(((a + .85) / .5) ** 2)) + .025 * cos(t * 16);
   return [.03 + v * long * cos(a), v * long * sin(a) + (big ? .04 : -.02), .06 * sin(v * 2.6)];
 }, (u, v) => { const vein = abs(((u * 7) % 1) - .5) > .43 && v > .25, rim = step(.72, .84, v + .06 * cos(u * 44)), dot = v > .87 && v < .95 && abs(((u * 11) % 1) - .5) < .2, l = vein ? .4 : .75 + .5 * v; return dot ? [.9, 1.05, 1.2] : [mix(.1, .015, rim) * l, mix(.55, .03, rim) * l, mix(1.35, .09, rim) * l]; });
+const join2 = once(() => join(stalk(0, .06, 1.3, .035), blade(1, -.62, .52, .3), blade(-1, -.8, .5, .3))), tulipStalks = once(() => [stalk(0, 0, 1.3, .026), stalk(0, .26, 1.1, .024), stalk(0, -.26, 1.12, .024)]), lilyGreen = once(() => join(stalk(0, .08, 1.3, .03), blade(1, -.78, .6, .26), blade(-1, -.86, .6, .22))), daisyStalks = once(() => [stalk(0, .1, 1.5, .02), stalk(0, -.3, 1, .016), stalk(0, .3, .8, .016)]);
 const blueWing = once(() => join(wing(true), wing(false)));
 const wingBody = once(() => surface(60, 24, (u, v) => { const r = .035 * sin(PI * u) ** .5; return [cos(v * TAU) * r, .32 - u * .7, sin(v * TAU) * r]; }, () => [.5, .55, .7]));
 
+/** Petals in a ring around the y axis. `up` is the angle they leave at, `curl` how much they bend on the way out. */
+const petals = (n, { long, wide, up = 0, curl = 0, base = 0, cup = 0, turn = 0, shape = u => sin(PI * u ** .8) ** .7, color, nu = 60, nv = 26, rise = 0 }) => join(...Array.from({ length: n }, (_, i) => {
+  const a = (i + turn) / n * TAU, lift = up + .06 * sin(i * 2.4), c = abs(curl) < .01 ? .01 : curl;
+  return surface(nu, nv, (u, v) => { const k = v * 2 - 1, w = wide * shape(clamp(u, 0, 1)) * k, r = base + long * (sin(lift + c * u) - sin(lift)) / c, y = rise + long * (cos(lift) - cos(lift + c * u)) / c + cup * k * k * wide * shape(clamp(u, 0, 1)); return [cos(a) * r - sin(a) * w, y, sin(a) * r + cos(a) * w]; }, (u, v) => { const k = abs(v * 2 - 1), l = (.26 + .8 * u) * (k < .07 ? .6 : 1) * (.86 + .14 * cos(i * 2.1)) * (1 - .6 * k ** 5); return color(u, k, i).map(q => q * l); });
+}));
+const dome = (r, high, color, n = 9000) => { const m = new Float32Array(n * 9); for (let i = 0; i < n; i++) { const q = sqrt((i + .5) / n), a = i * 2.39996, y = high * sqrt(1 - q * q), l = hypot(q * high / r, 1); m.set([cos(a) * q * r, y, sin(a) * q * r, cos(a) * q * .8 / l, 1 / l, sin(a) * q * .8 / l, ...color(q, a, i)], i * 9); } return m; };
+const stalk = (x, bend, long, r = .022) => tube(u => [x + bend * u * u, -u * long, -.12 * sin(u * PI)], r, (u, v) => [.14, .5 + .2 * v, .17], 200, 16);
+const blade = (side, y, long = .5, rise = .3) => surface(80, 44, (u, v) => { const w = sin(PI * u) ** .8 * .1 * (v * 2 - 1); return [side * u * long, y + rise * sin(u * 1.9) + w, .1 * sin(u * 3)]; }, (u, v) => { const l = abs(v - .5) < .05 ? .5 : 1; return [.12 * l, (.55 + .2 * u) * l, .2 * l]; });
+const sunflower = once(() => join(petals(21, { long: .44, wide: .075, base: .25, up: .1, curl: -.25, color: u => [1.1, .62 + .2 * u, .04] }), petals(21, { long: .37, wide: .075, base: .25, up: .3, curl: -.2, turn: .5, color: u => [1.15, .72 + .16 * u, .08] }), dome(.29, .07, (q, a, i) => { const l = i % 3 ? 1 : .55; return q > .82 ? [.95 * l, .55 * l, .1 * l] : q > .4 ? [.5 * l, .26 * l, .08 * l] : [.42 * l, .36 * l, .1 * l]; }, 16000)));
+const daisy = once(() => join(petals(17, { long: .5, wide: .062, base: .14, up: .08, curl: -.3, color: () => [1, 1, 1.02] }), petals(17, { long: .43, wide: .062, base: .14, up: .25, curl: -.25, turn: .5, color: () => [1.05, 1.05, 1.05] }), dome(.17, .09, (q, a, i) => [1.1, .72 - .2 * q, .08].map(c => c * (i % 4 ? 1 : .7)))));
+const lily = once(() => { const tone = (u, k, i) => { const spot = rnd(floor(u * 34) * 7 + floor(k * 5) * 3 + i * 11) > .82 && u > .15 && u < .6 && k < .7; return spot ? [.6, .05, .2] : [1.05, mix(.42, .9, clamp(k * .9 + u * .25)), mix(.62, .95, clamp(k * .9 + u * .25))]; }, o = { long: .82, up: .95, curl: -1.55, shape: u => sin(PI * u ** .75) ** .85, color: tone, nu: 110, nv: 44 }; return join(petals(3, { ...o, wide: .2 }), petals(3, { ...o, wide: .15, turn: .5, long: .78 }), ...Array.from({ length: 6 }, (_, i) => { const a = i / 6 * TAU + .3; return join(tube(u => [cos(a) * u * .17, .1 + u * .46, sin(a) * u * .17], .008, () => [.7, .95, .5], 60, 6), tube(u => [cos(a) * (.17 + (u - .5) * .07), .57, sin(a) * (.17 + (u - .5) * .07)], .02, () => [.85, .35, .06], 20, 14)); })); });
+const lotus = once(() => { const tone = u => [1.05, mix(.85, .32, u ** 1.4), mix(.9, .6, u ** 1.4)], shape = u => sin(PI * u ** 1.05) ** .75 * (1 - .15 * u), o = { shape, color: tone, cup: .35 }; return join(petals(9, { ...o, long: .74, wide: .17, up: .28, curl: .35, base: .06 }), petals(9, { ...o, long: .68, wide: .16, up: .62, curl: .4, base: .06, turn: .5 }), petals(7, { ...o, long: .58, wide: .14, up: .98, curl: .35, base: .05 }), petals(5, { ...o, long: .46, wide: .11, up: 1.25, curl: .25, base: .04, turn: .5 }), dome(.13, .1, () => [1.05, .85, .2], 2500)); });
+const tulipHead = tone => once(() => { const o = { long: .56, base: .02, up: .25, curl: 1.6, cup: 0, shape: u => sin(PI * (.1 + u * .86)) ** .6, color: (u, k) => tone.map((c, i) => c * (1.25 + .5 * k) + (i === 1 ? .2 * u * k : 0)), nu: 90, nv: 44 }; return join(petals(3, { ...o, wide: .2 }), petals(3, { ...o, wide: .2, turn: .5, long: .58 })); });
+const tulips = [tulipHead([1.1, .16, .24]), tulipHead([1.1, .62, .1]), tulipHead([.95, .3, .85])], tulipGreen = once(() => join(blade(1, -.72, .34, .62), blade(-1, -.78, .3, .66)));
+const blossom = once(() => join(petals(5, { long: .5, wide: .23, up: .3, curl: -.2, base: .02, shape: u => sin(PI * clamp(.06 + u * .8)) ** .75, color: (u, k) => u > .93 - .0 && k < .16 ? [.5, .2, .3] : [1.08, mix(.42, .82, u), mix(.6, .9, u)], nu: 70, nv: 50 }), ...Array.from({ length: 12 }, (_, i) => { const a = i / 12 * TAU, l = .13 + .05 * (i % 3); return join(tube(u => [cos(a) * u * l, .03 + u * .12, sin(a) * u * l], .006, () => [1, .55, .7], 24, 5), dome(.016, .016, () => [1.1, .85, .25], 60).map((v, k) => k % 9 === 0 ? v + cos(a) * l : k % 9 === 1 ? v + .15 : k % 9 === 2 ? v + sin(a) * l : v)); })));
+const branch = once(() => join(...[[[-1.3, -.72], [1.25, .5]], [[-.3, -.24], [-.62, .62]], [[.32, .06], [.66, -.5]]].map(([a, b], i) => surface(300, 14, (u, v) => { const q = v * TAU, r = (i ? .022 : .038) * (1 - u * .55); return [mix(a[0], b[0], u) + cos(q) * r * .4, mix(a[1], b[1], u) + .06 * sin(u * 7 + i) + cos(q) * r, sin(q) * r]; }, u => [.42 + .1 * sin(u * 90), .24, .16]))));
+
 const SCENES = {
-  rose: { name: 'Rose', look: 'color', draw(f, p) { stars(f, p, 34, 5, [.5, .5, .55]); f.mesh(roseMesh(), p * TAU, .62 + .06 * sin(p * TAU), { y: .1, scale: .9, size: 1.5, soft: .3, shine: .12 }); } },
-  hole: { name: 'Black hole', look: 'color', draw(f, p) {
-    stars(f, p, 120, 9);
-    const gas = (a, r) => .62 + .2 * sin(5 * a - TAU * 2 * p + r * 26) + .16 * sin(9 * a - TAU * 3 * p - r * 41) + .12 * sin(2 * a - TAU * p + r * 70);
-    f.each((x0, y0, o) => {
-      const x = x0 * .98 + y0 * .2, y = y0 * .98 - x0 * .2, r = hypot(x, y), q = y / .2, d = hypot(x, q), a = atan2(q, x), side = 1 - .42 * clamp(x, -1, 1); let l = 0, hot = 0;
-      if (r > .33) { const halo = exp(-(((r - .42) / .055) ** 2)) * (.5 + .4 * abs(y) / r) * gas(atan2(y, x), r); l += halo * 1.1; hot = halo; l += exp(-(((r - .345) / .012) ** 2)) * .9; }
-      if (r > .33 || y < 0) { const disk = step(.42, .56, d) * (1 - step(.75, 1.38, d)) * gas(a, d); if (disk > .02) { l = max(l * .5, 0) + disk * 1.25; hot = 1.3 - d * .7; } }
-      l *= side; o[0] = l * 1.1; o[1] = l * (.42 + .4 * clamp(hot)); o[2] = l * (.12 + .42 * clamp(hot) ** 2);
-    }); } },
+  rose: { name: 'Rose', look: 'words', focus: [-.2, .1], draw(f, p) { stars(f, p, 34, 5, [.5, .5, .55]); f.mesh(roseMesh(), p * TAU, .62 + .06 * sin(p * TAU), { y: .1, scale: .9, size: 1.5, soft: .3, shine: .12, part: 3, shut: [.4, .3] }); } },
+  sun: { name: 'Sunflower', look: 'words', focus: [-.24, .4], draw(f, p) { stars(f, p, 26, 3, [.5, .45, .3]); const sway = .03 * sin(TAU * p); f.mesh(join2(), 0, 0, { y: .1, x: sway * .4, soft: .35, size: 1.7, part: 2 }); f.mesh(sunflower(), .3 * sin(TAU * p), 1.22 + sway, { y: .24, x: sway, scale: .98, size: 1.8, soft: .45, shine: .1, part: 1, shut: [.14, .28] }); } },
+  tulip: { name: 'Tulips', look: 'words', focus: [.02, .42], draw(f, p) {
+    stars(f, p, 26, 13, [.5, .45, .5]); f.mesh(tulipGreen(), 0, 0, { soft: .4, size: 1.7, part: 2 });
+    [[0, .2, .15, 1.12, 1], [-.44, 0, -.1, .95, 0], [.44, .04, -.1, .95, 2]].forEach(([x, y, z, scale, k], i) => { const s = .025 * sin(TAU * p + i * 1.3); f.mesh(tulips[k](), .5 + i + .35 * sin(TAU * p + i), .24, { x: x + s, y, z, scale, soft: .55, size: 1.8, shine: .15, part: 1, order: i }); f.mesh(tulipStalks()[i], 0, 0, { x: x + s, y, z: z - .05, soft: .4, size: 1.7, part: 2, order: i }); }); } },
+  lily: { name: 'Lily', look: 'words', focus: [-.34, .2], draw(f, p) { stars(f, p, 26, 23, [.5, .45, .5]); f.mesh(lilyGreen(), 0, 0, { y: 0, z: -.3, soft: .4, size: 1.7, part: 2 }); f.mesh(lily(), TAU * p, .98 + .05 * sin(TAU * p), { y: -.02, scale: 1.08, soft: .4, size: 1.8, shine: .12, part: 1 }); } },
+  blossom: { name: 'Cherry blossom', look: 'words', focus: [-.1, .16], draw(f, p) {
+    f.mesh(branch(), 0, 0, { z: -.25, soft: .4, size: 1.8, part: 5 });
+    [[-.1, .06, .1, 1.02], [.62, .42, 0, .74], [-.62, .56, -.05, .7], [-.78, -.38, 0, .72], [.56, -.44, .05, .66], [.1, .8, -.2, .42], [-.2, -.66, -.2, .4]].forEach(([x, y, z, scale], i) => { const s = sin(TAU * p + i * 1.7); f.mesh(blossom(), i * .9 + .14 * s, 1.2 + .1 * sin(TAU * p + i), { x: x + .012 * s, y, z, scale, soft: .5, size: 1.8 * sqrt(scale), shine: .05, part: 4, order: i }); });
+    const wide = f.w / f.unit / 2, high = f.h / f.unit / 2; for (let i = 0; i < 26; i++) { const y = high * 1.1 - ((rnd(i + 3) + p) % 1) * 2.2 * high, x = (rnd(i + 90) * 2 - 1) * wide + .12 * sin(TAU * (p + rnd(i))), flip = abs(cos(TAU * (p * 2 + rnd(i + 5)))); for (let k = 0; k < 90; k++) { const a = k * 2.4, r = .035 * sqrt(k / 90); f.dot(x + cos(a) * r, y + sin(a) * r * (.25 + .75 * flip), .5, 1, .62, .75, 1); } } } },
+  lotus: { name: 'Lotus', look: 'words', focus: [0, .12], draw(f, p) {
+    for (let i = 0; i < 4; i++) { const q = (p * 2 + i / 4) % 1, r = .35 + q * 1.1, l = sin(PI * q); for (let k = 0; k < 900; k++) { const a = k / 900 * TAU; f.dot(cos(a) * r, -.44 + sin(a) * r * .24, -.55 * sin(a) * r, .03 * l, .2 * l, .26 * l, 1, true); } }
+    f.mesh(lotus(), TAU * p, .5 + .04 * sin(TAU * p), { y: -.34, scale: 1.14, soft: .4, size: 1.8, shine: .1, part: 4, shut: [0, .22] }); } },
+  daisy: { name: 'Daisies', look: 'words', focus: [-.3, .42], draw(f, p) { stars(f, p, 26, 53, [.5, .5, .45]); [[-.12, .3, .1, 1, 0], [.56, -.22, -.1, .62, 1], [-.6, -.42, -.1, .52, 2]].forEach(([x, y, z, scale, i]) => { const s = .02 * sin(TAU * p + i * 1.4); f.mesh(daisyStalks()[i], 0, 0, { x: x + s, y, z: z - .2, soft: .4, size: 1.6, part: 2, order: i }); f.mesh(daisy(), .35 * sin(TAU * p + i), 1.12 + s * 2, { x: x + s, y, z, scale, soft: .5, size: 1.8 * sqrt(scale), shine: .05, part: 1, order: i, shut: [.05, .2] }); }); } },
+  hole: { name: 'Black hole', shade: 'hole', focus: [-.42, -.1], look: 'color', draw(f, p) { stars(f, p, 120, 9); f.shade('hole', p); } },
   jelly: { name: 'Jellyfish', look: 'ice', draw(f, p) {
     const beat = sin(TAU * p * 2), up = .1 + .06 * sin(TAU * p * 2 - .9), sway = .06 * sin(TAU * p), glow = (x, y, z, l, s = 1) => f.dot(x, y, z, .3 * l, 1.05 * l, 1.9 * l, s, true);
     stars(f, p, 40, 21, [.1, .35, .6]);
     for (let i = 0; i < 90; i++) for (let j = 0; j < 150; j++) { const a = i / 90 * TAU + p * TAU / 9, v = j / 149, th = v * 1.75, w = .52 * (1 - .13 * beat * v), r = sin(th) * w * (1 + .035 * sin(a * 9) * v), z = sin(a) * r, y = up + .28 + cos(th) * .44, rim = 1 - abs(sin(a)) * .72; glow(cos(a) * r + sway, y, z, .045 + .11 * rim * v + (i % 10 === 0 ? .16 * v : 0) + (v > .97 ? .2 : 0)); }
     for (let t = 0; t < 26; t++) { const a = t / 26 * TAU, long = .8 + .4 * rnd(t + 3); for (let j = 0; j < 130; j++) { const v = j / 129, wave = sin(TAU * (v * 1.6 - p * 2) + t * 1.7) * .09 * v; glow(cos(a) * .48 * (1 - v * .25) + wave + sway * (1 - v), up + .2 - v * long, sin(a) * .42, .34 * (1 - v) ** .7 + .04); } }
     for (let t = 0; t < 5; t++) for (let j = 0; j < 160; j++) { const v = j / 159, c = (t - 2) * .075, w = .05 * (1 - v) + .008; for (let k = -3; k <= 3; k++) glow(c + k / 3 * w * sin(v * 24 + t) + .07 * v * sin(TAU * (v * 1.2 - p * 2) + t) + sway, up + .3 - v * .82, 0, .17 * (1 - v)); } } },
-  koi: { name: 'Koi', look: 'color', draw(f, p) {
+  koi: { near: 2.6, name: 'Koi', look: 'color', draw(f, p) {
     for (let i = 0; i < 5; i++) { const q = (p + i / 5) % 1, r = .15 + q * 1.1; for (let k = 0; k < 500; k++) { const a = k / 500 * TAU; f.dot(cos(a) * r, sin(a) * r, -.6, .02 * (1 - q), .09 * (1 - q), .12 * (1 - q), 1, true); } }
-    const body = s => .135 * sin(PI * clamp(s / .8) ** .55) ** .75 * (1 - .25 * s) + .012;
-    for (const [turn, seed, tone] of [[0, 1, [1, .36, .05]], [.5, 40, [1, .66, .18]]]) {
-      const place = (s, far, z, c, l, size = 1.3) => { const wag = sin(TAU * (p * 5 - s * 1.1)) * .07 * s * s, a = TAU * (p + turn) - s * 1.5, R = .56 + wag + far; f.dot(cos(a) * R, sin(a) * R, z, c[0] * l, c[1] * l, c[2] * l, size); }, white = [1, .94, .86];
-      for (let i = 0; i < 240; i++) { const s = i / 239 * .8, w = body(s); for (let j = -40; j <= 40; j++) { const v = j / 40, patch = sin(s * 15 + seed) + sin(v * 2.4 + s * 8 + seed * 2) > .2, scale = .84 + .16 * sin(s * 130 + (j & 4 ? PI : 0)), eye = abs(s - .07) < .014 && abs(abs(v) - .66) < .16; place(s, v * w, .1 + (1 - v * v) * .1, eye ? [.02, .02, .02] : patch ? tone : white, (.35 + .75 * sqrt(1 - v * v * .96)) * scale); } }
-      for (let i = 0; i < 90; i++) { const q = i / 89, s = .77 + q * .3, w = .03 + q * .17; for (let j = -36; j <= 36; j++) { const v = j / 36; if (abs(v) < q * .55 - .1 || abs(v) > 1.02 - q * q * .2) continue; place(s, v * w, .08, white, (.35 + .4 * abs(sin(v * 20))) * (1 - q * .45)); } }
-      for (const side of [-1, 1]) for (const [at, long] of [[.2, .17], [.52, .09]]) for (let i = 0; i < 60; i++) { const q = i / 59; for (let j = 0; j < 40; j++) { const v = j / 39; place(at + q * .1 + v * .09 * q, side * (body(at) * .85 + q * long * (1 - v * .45)), .07, mixed(tone, white, q), .32 + .35 * abs(sin(v * 14))); } }
-    } } },
+    for (const [turn, k] of [[0, 0], [.5, 1]]) f.fish(koiSkin[k](), p, turn); } },
   fly: { name: 'Butterflies', look: 'color', draw(f, p) {
     stars(f, p, 30, 77, [.2, .4, .7]);
     for (const [x, y, z, s, beats, seed] of [[0, .04, .2, .92, 4, 0], [-.52, .62, -.9, .36, 6, 2], [.56, -.6, -.7, .4, 5, 4], [.5, .68, -1.3, .28, 6, 1], [-.56, -.66, -1.1, .3, 5, 3]]) {
       const flap = .42 + .5 * sin(TAU * (p * beats) + seed), o = { x: x + .04 * sin(TAU * p + seed), y: y + .035 * sin(TAU * p * 2 + seed), z, scale: s, size: 1.7 * sqrt(s), shine: .2, soft: .5 }, face = .25 * sin(TAU * p + seed);
       const right = blueWing(), left = flipped(); f.mesh(right, face - flap, .3, o); f.mesh(left, face + flap, .3, o); f.mesh(wingBody(), face, .3, o); } } },
-  heart: { name: 'Heart', look: 'words', draw(f, p) { stars(f, p, 60, 31, [.7, .15, .3]); const b = (p * 4) % 1, beat = 1 + .05 * exp(-(((b - .12) / .06) ** 2)) + .035 * exp(-(((b - .34) / .07) ** 2)); f.mesh(heartMesh(), .55 * sin(TAU * p), .05, { scale: .88 * beat, size: 1.7, shine: .35 }); } },
+  heart: { name: 'Heart', look: 'words', focus: [-.28, .3], draw(f, p) { stars(f, p, 60, 31, [.7, .15, .3]); const b = (p * 4) % 1, beat = 1 + .05 * exp(-(((b - .12) / .06) ** 2)) + .035 * exp(-(((b - .34) / .07) ** 2)); f.mesh(heartMesh(), .55 * sin(TAU * p), .05, { scale: .88 * beat, size: 1.7, shine: .35 }); } },
   tree: { name: 'Christmas tree', look: 'color', draw(f, p) {
     f.mesh(treeMesh(), p * TAU / 6 * 6, .1, { size: 1.5, y: .02 });
     const lights = [[1, .25, .2], [1, .8, .25], [.3, .65, 1], [1, .45, .8]];
     for (let i = 0; i < 110; i++) { const v = .05 + .93 * i / 110, a = i * 2.39996 + p * TAU, r = (.08 + v * .5) * 1.0, z = sin(a) * r, c = lights[i % 4], l = .55 + .6 * (.5 + .5 * sin(TAU * (p * (2 + i % 3) + rnd(i)))); f.dot(cos(a) * r, .86 - v * 1.6 + z * .1, z + .03, c[0] * l, c[1] * l, c[2] * l, 4); }
     for (let k = 0; k < 900; k++) { const a = k / 900 * TAU, r = .085 * (.5 + .5 * abs(cos(a * 2.5 + PI / 2))) * sqrt(rnd(k)); f.dot(r * sin(a), .93 + r * cos(a), .3, 1.1, .86, .3, 1.4); }
     const wide = f.w / f.unit / 2, high = f.h / f.unit / 2; for (let i = 0; i < 170; i++) { const y = high - ((rnd(i) + p * (1 + i % 2)) % 1) * 2 * high, x = (rnd(i + 500) * 2 - 1) * wide + .05 * sin(TAU * (p * 2 + rnd(i + 9))); f.dot(x, y, .8 * rnd(i + 70) - .4, .75, .8, .9, .9); } } },
-  candle: { name: 'Candle', look: 'color', draw(f, p) {
-    const w = (n, k) => sin(TAU * (p * n) + k), lean = .025 * w(2, 0) + .018 * w(5, 1) + .01 * w(9, 2), tall = .6 + .035 * w(3, 1) + .025 * w(7, 0);
-    f.each((x, y, o) => {
-      const g = exp(-(x * x * 2.2 + (y - .16) ** 2 * 1.7)) * (.17 + .02 * w(6, 1)); o[0] = g; o[1] = g * .48; o[2] = g * .12;
-      const t = (y + .12) / tall; if (t > 0 && t < 1) { const c = lean * t * t * 5 + .012 * sin(TAU * (t * 1.5 - p * 4)) * t, wide = .15 * sin(PI * t ** .55) ** .9 * (1 - t * .32) + .001, d = abs(x - c) / wide; if (d < 1) { const l = (1 - d * d) ** .55, blue = step(.2, 0, t); o[0] = mix(l * 1.15, .15 * l, blue); o[1] = mix(l * (.95 - .45 * d - .22 * t), .35 * l, blue); o[2] = mix(l * max(0, .55 - d * .7 - t * .35), .95 * l, blue); } }
-      if (abs(x) < .009 && y > -.2 && y < -.05) { o[0] = .35; o[1] = .15; o[2] = .05; }
-      const top = -.2 + .035 * cos(x * 9) * step(0, .2, abs(x)), drip = (x > .1 && x < .16) || (x > -.19 && x < -.14) ? .012 : 0; if (abs(x) < .23 + drip * .4 && y < top && y > -.95) { const s = sqrt(max(0, 1 - (x / .25) ** 2)), lit = exp((y - top) * 2.4) * (.92 + .05 * w(6, 1)), l = (.22 + .78 * lit) * (.3 + .7 * s) + drip * 9; o[0] = l; o[1] = l * (.62 + .2 * lit); o[2] = l * (.4 + .12 * lit); }
-    }); } },
-  eye: { name: 'Eye', look: 'color', draw(f, p) {
-    const blink = exp(-(((p - .5) / .022) ** 2)), open = 1 - blink, lx = .055 * (step(.15, .2, p) - step(.4, .45, p) - step(.62, .67, p) + step(.86, .91, p)), pupil = .125 + .012 * sin(TAU * p * 2);
-    f.each((x, y, o) => {
-      const s = x / .74, lid = max(0, 1 - s * s), upper = .43 * lid ** .72 * open - .03 * s, lower = -.27 * lid ** .8 * (.4 + .6 * open), inside = y < upper && y > lower && abs(s) < 1;
-      if (inside) { const X = x - lx, Y = y - .06, r = hypot(X, Y), a = atan2(Y, X), shade = .42 + .58 * step(0, .2, upper - y); let c = [.8, .72, .68].map(v => v * (1 - .45 * s * s) * .8);
-        if (r < .325) { const n = .5 + .22 * sin(a * 37 + r * 20) + .18 * sin(a * 61 - r * 33) + .14 * sin(a * 17 + 2), t = (r - pupil) / (.325 - pupil), l = (.35 + .85 * n) * (1 - .75 * step(.78, 1, t)); c = [mix(.95, .22, t) * l, mix(.55, .5, t) * l, mix(.16, .52, t) * l]; if (r < pupil) c = [.01, .01, .012]; }
-        const g = hypot(X + .1, Y - .12), g2 = hypot(X - .09, Y + .1); if (g < .045) c = [1.1, 1.1, 1.1]; else if (g2 < .02) c = [.7, .7, .75]; for (let i = 0; i < 3; i++) o[i] = c[i] * shade; }
-      else { const above = y - upper, below = lower - y, fall = exp(-(x * x * .9 + y * y * 1.6)), crease = exp(-(((above - .13) / .022) ** 2)) * step(1.15, .6, abs(s)); let l = .52 * fall * (.85 + .1 * sin(x * 60) * sin(y * 55)); l *= 1 - .7 * crease; if (above > 0 && above < .035 || below > 0 && below < .012) l *= .15;
-        if (abs(s) < 1.12 && above > 0) { const k = (x + above * x * -.9) * 25, lash = abs(k - Math.round(k)), long = .17 * (.6 + .4 * rnd(Math.round(k) + 60)); if (above < long && lash < .2 * (1 - above / long)) l *= .1; }
-        o[0] = l * 1.0; o[1] = l * .66; o[2] = l * .52; const brow = y - (.76 - .28 * (x + .1) ** 2); if (abs(brow) < .07 * step(1, .5, abs(x)) && sin(x * 150 + y * 90) > -.35) { o[0] *= .22; o[1] *= .2; o[2] *= .2; } }
-    }); } },
+  candle: { name: 'Candle', shade: 'candle', focus: [0, -.4], look: 'color', draw(f, p) { f.shade('candle', p); } },
+  eye: { full: 1, name: 'Eye', shade: 'eye', focus: [.12, .12], look: 'color', draw(f, p) { f.shade('eye', p); } },
+  galaxy: { name: 'Galaxy', shade: 'galaxy', look: 'color', focus: [.3, .05], draw(f, p) { stars(f, p, 150, 61); f.shade('galaxy', p); } },
+  planet: { name: 'Ringed planet', shade: 'planet', look: 'color', focus: [-.2, .2], draw(f, p) { stars(f, p, 110, 71); f.shade('planet', p); } },
+  tunnel: { full: 1, name: 'Tunnel', shade: 'tunnel', look: 'color', focus: [.4, .2], draw(f, p) { f.shade('tunnel', p); } },
+  ocean: { full: 1, name: 'Moonlit sea', shade: 'ocean', look: 'color', focus: [.22, -.3], draw(f, p) { f.shade('ocean', p); } },
+  aurora: { full: 1, name: 'Northern lights', shade: 'aurora', look: 'color', focus: [-.2, .2], draw(f, p) { stars(f, p, 90, 81, [.35, .4, .45]); f.shade('aurora', p); } },
+  fire: { name: 'Fire', shade: 'fire', look: 'color', focus: [0, -.5], draw(f, p) { f.shade('fire', p); } },
+  name: { name: 'Your name', shade: 'name', look: 'words', focus: [0, 0], draw(f, p) { stars(f, p, 40, 91, [.6, .35, .45]); f.shade('name', p, nameArt(f.w / f.h)); } },
+  spark: { name: 'Fireworks', look: 'color', focus: [0, .3], draw(f, p) {
+    const wide = min(1.5, f.w / f.unit / 2), tones = [[1, .35, .3], [1, .8, .35], [.4, .75, 1], [1, .5, .9], [.5, 1, .6]];
+    for (let i = 0; i < 9; i++) {
+      const t = (p * 3 + i / 9) % 1, X = (rnd(i + 2) * 2 - 1) * wide * .7, Y = .05 + rnd(i + 40) * .6, c = tones[i % 5];
+      if (t < .25) { for (let k = 0; k < 26; k++) { const q = t / .25 - k * .012, l = (1 - k / 26) * .7 * (1 - t); if (q > 0) f.dot(X, mix(-1, Y, 1 - (1 - q) ** 2), 0, l, l * .8, l * .5, 1.6, true); } continue; }
+      const q = (t - .25) / .75, fade = (1 - q) ** 1.4, big = .42 + .25 * rnd(i + 70);
+      for (let k = 0; k < 150; k++) { const b = 1 - 2 * (k + .5) / 150, a = k * 2.39996, w = sqrt(1 - b * b); for (let j = 0; j < 9; j++) { const u = max(0, q - j * .014), far = big * (1 - (1 - u) ** 3), l = fade * (1 - j / 9) * (.55 + .45 * sin(k * 9 + q * 50)); f.dot(X + cos(a) * w * far, Y + b * far - .28 * u * u, sin(a) * w * far, c[0] * l * 1.7, c[1] * l * 1.7, c[2] * l * 1.7, 2.3, true); } }
+      if (q < .08) { const l = (1 - q / .08) * .8; for (let k = 0; k < 60; k++) f.dot(X + (rnd(k) - .5) * .1, Y + (rnd(k + 9) - .5) * .1, 0, l, l, l, 2, true); }
+    } } },
+  dna: { name: 'DNA', look: 'color', focus: [.1, .1], draw(f, p) { stars(f, p, 40, 17, [.3, .45, .6]); f.mesh(helix(), TAU * p, .12, { size: 1.6, soft: .3, shine: .3 }); } },
 };
+const helix = once(() => { const arm = (k, tone) => surface(900, 22, (u, v) => { const a = u * TAU * 2.2 + k, q = v * TAU, r = .36 + cos(q) * .055; return [cos(a) * r, 1.15 - u * 2.3 + sin(q) * .055, sin(a) * r]; }, () => tone), pairs = [[[1, .35, .35], [1, .8, .3]], [[.35, .9, .55], [.45, .6, 1]]]; return join(arm(0, [.35, .75, 1.1]), arm(PI, [1.1, .45, .75]), ...Array.from({ length: 24 }, (_, i) => { const u = (i + .5) / 24, a = u * TAU * 2.2; return surface(90, 12, (x, v) => { const l = (x * 2 - 1) * .34, q = v * TAU; return [cos(a) * l + sin(a) * cos(q) * .022, 1.15 - u * 2.3 + sin(q) * .022, sin(a) * l - cos(a) * cos(q) * .022]; }, x => pairs[i % 2][+(x > .5)]); })); });
+/** The names, or the first message, as one large picture. */
+function nameArt(aspect) {
+  const own = S.names.split(',').map(t => t.trim()).filter(Boolean), lines = own.length ? own.slice(0, 4) : [S.words.split('\n')[0].trim() || 'LOVE'], key = lines.join('\n') + aspect.toFixed(3); if (kit.art?.key === key) return kit.art.tex;
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = aspect > 1 ? 1024 : Math.round(1024 * aspect); c.height = aspect > 1 ? Math.round(1024 / aspect) : 1024; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const font = n => `900 ${n}px "Segoe UI Black", "Arial Black", "Nirmala UI", "Segoe UI", system-ui, sans-serif`; g.font = font(100); const size = min(100 * c.width * .86 / max(...lines.map(t => g.measureText(t).width)), c.height * .72 / lines.length / 1.15, c.height * .5); g.font = font(size); lines.forEach((t, i) => g.fillText(t, c.width / 2, c.height * .47 + (i - (lines.length - 1) / 2) * size * 1.15));
+  const tex = kit.art?.tex ?? gl.createTexture(); gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); kit.art = { key, tex }; return tex;
+}
+/** One koi as points along its spine: how far along, how far to the side, height, color, size. Swimming only bends the spine. */
+const koiSkin = [[1, [1, .36, .05]], [40, [1, .66, .18]]].map(([seed, tone]) => once(() => {
+  const m = [], white = [1, .94, .86], body = s => .135 * sin(PI * clamp(s / .8) ** .55) ** .75 * (1 - .25 * s) + .012, place = (s, far, z, c, l) => m.push(s, far, z, c[0] * l, c[1] * l, c[2] * l, 1.3);
+  for (let i = 0; i < 240; i++) { const s = i / 239 * .8, w = body(s); for (let j = -40; j <= 40; j++) { const v = j / 40, patch = sin(s * 15 + seed) + sin(v * 2.4 + s * 8 + seed * 2) > .2, scale = .84 + .16 * sin(s * 130 + (j & 4 ? PI : 0)), eye = abs(s - .07) < .014 && abs(abs(v) - .66) < .16; place(s, v * w, .1 + (1 - v * v) * .1, eye ? [.02, .02, .02] : patch ? tone : white, (.35 + .75 * sqrt(1 - v * v * .96)) * scale); } }
+  for (let i = 0; i < 90; i++) { const q = i / 89, s = .77 + q * .3, w = .03 + q * .17; for (let j = -36; j <= 36; j++) { const v = j / 36; if (abs(v) < q * .55 - .1 || abs(v) > 1.02 - q * q * .2) continue; place(s, v * w, .08, white, (.35 + .4 * abs(sin(v * 20))) * (1 - q * .45)); } }
+  for (const side of [-1, 1]) for (const [at, long] of [[.2, .17], [.52, .09]]) for (let i = 0; i < 60; i++) { const q = i / 59; for (let j = 0; j < 40; j++) { const v = j / 39; place(at + q * .1 + v * .09 * q, side * (body(at) * .85 + q * long * (1 - v * .45)), .07, mixed(tone, white, q), .32 + .35 * abs(sin(v * 14))); } }
+  return new Float32Array(m);
+}));
+const GROUPS = { Flowers: ['rose', 'sun', 'tulip', 'lily', 'blossom', 'lotus', 'daisy'], Love: ['name', 'heart', 'spark', 'candle'], Nature: ['ocean', 'aurora', 'fire', 'jelly', 'koi', 'fly', 'tree'], Space: ['galaxy', 'planet', 'hole'], More: ['tunnel', 'dna', 'eye'] };
 const mixed = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
-const flipped = once(() => { const m = blueWing().slice(); for (let i = 0; i < m.length; i += 9) { m[i] *= -1; m[i + 3] *= -1; } return m; });
+const flipped = once(() => { const m = blueWing().slice(); m.grids = blueWing().grids; m.loose = []; for (let i = 0; i < m.length; i += 9) { m[i] *= -1; m[i + 3] *= -1; } return m; });
+
+/* ---------- Words. Checked against omniglot.com/language/phrases/iloveyou.htm where it lists the language. ---------- */
+const LOVE = `I love you|আমি তোমাকে ভালোবাসি|मुझे तुमसे प्यार है|میں تم سے محبت کرتا ہوں|ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ|હું તને પ્રેમ કરું છું|माझं तुझ्यावर प्रेम आहे|நான் உன்னை காதலிக்கிறேன்|నేను నిన్ను ప్రేమిస్తున్నాను|ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ|ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു|මම ඔයාට ආදරෙයි|म तिमीलाई माया गर्छु|মই তোমাক ভাল পাওঁ|ମୁଁ ତୁମକୁ ଭଲ ପାଏ|त्वामनुरजामि|हम तोहसे प्यार करेनी|ކަލާ ދެކެ ވަރަހ ލޯބިވޭ|أحبك|دوستت دارم|زه ستا سره مينه کوم|אני אוהב אותך|איך האָב דיך ליב|Ez ji te hez dikim|Ez to ra hes kena|Seni seviyorum|Mən səni sevirəm|Мен сені сүйемін|Men seni sevaman|Мен сени сүйөм|Men seni söýýärin|Мин сине яратам|Мин һине яратам|Эпĕ сана юрататăп|Мин эйиигин таптыыбын|مەن سىزنى سۆيۈمەن|Ман туро дӯст медорам|Би чамд хайртай|我爱你|我愛你|愛してる|사랑해|ฉันรักเธอ|ຂ້ອຍຮັກເຈົ້າ|ខ្ញុំស្រលាញ់អ្នក|ချစ်တယ်|ང་ཁྱེད་རང་ལ་དགའ་པོ་ཡོད་|Anh yêu em|Aku cinta kamu|Aku cinta padamu|Aku tresna sampeyan|Abdi bogoh ka anjeun|Titiyang tresna sareng ragane|Mahal kita|Gihigugma ko ikaw|Palangga ta ka|Ayayatenka|Kaluguran daka|Inaru taka|Hau hadomi o|Kuv hlub koj|Je t’aime|Te amo|Te quiero|Eu te amo|Amo-te|Ti amo|Te iubesc|T’estimo|Ámote|Quiérote|Maite zaitut|T’aimi|Ti tengu caru|T’amo|T’amu|Ti vuei ben|Te vògio ben|Ta ama yo contigo|Dji t’veû vol’tî|J’t’aime|Da garout a ran|Dw i’n dy garu di|Tá grá agam duit|Tha gaol agam ort|Ta graih aym ort|My a’th kar|A love ye|Ich liebe dich|Ich liib dich|I liab di|Ik heff di leev|Ech hunn dech gär|Ik hou van jou|Ik hald van dich|Ek is lief vir jou|Ik hâld fan dy|Jeg elsker dig|Jeg elsker deg|Eg elskar deg|Jag älskar dig|Ég elska þig|Eg elski teg|Minä rakastan sinua|Ma armastan sind|Mun ráhkistan du|Asavakkit|Szeretlek|Es tevi mīlu|Aš tave myliu|Я тебя люблю|Я тебе кохаю|Я цябе кахаю|Я тя люблю|Kocham cię|Miluji tě|Ľúbim ťa|Ljubim te|Volim te|Волим те|Те сакам|Обичам те|Të dua|Σ’ αγαπώ|Սիրում եմ քեզ|მე შენ მიყვარხარ|მა სი ქყოროფ|Суна хьо дукха веза|Æз дæ уарзын|Me mangav tut|Inħobbok|Nakupenda|Ngiyakuthanda|Ndiyakuthanda|Ngiyakutsandza|Ke a go rata|Kea u rata|Ndza ku rhandza|Ndi a ni funa|Ndinokuda|Ndimakukonda|Nkhukutemwa|Ndagukunda|Nkwagala|Nĩngwendete|Aheri|Nalingi yo|Mo nífẹ̀ẹ́ rẹ|A hụrụ m gị n’anya|Ina son ki|Medɔ wo|Nopp naa la|Mi yidi maa|M’bi fe|አፈቅርሻለሁ|Waan ku jeclahay|Ḥemmleɣ-kem|Tiako ianao|Mwen renmen ou|Mi luv yuh|Mi ta stimabo|Aloha au iā ʻoe|Kei te aroha au i a koe|Ou te alofa ia te oe|ʻOku ou ʻofa ʻia koe|Ua here vau ia ʻoe|Hanga rahi au kia koe|Au domoni iko|Ij iọkwe eok|Hu guiaya hao|Mi lavim yu|Munakuyki|Rohayhu|Munsmawa|Nimitztlazohtla|In k’áatech|Yatin wajo’|Nadxiie lii|Ayóó ánííníshní|ᎬᎨᏳᎢ|ᑭᓵᑭᐦᐃᑎᐣ|ᓇᒡᓕᒋᕙᒋᑦ|Kesalul|Thečhíȟila|Kunolúkhwa’|Kenkamken|Mi amas vin`.split('|');
 
 /* ---------- Settings ---------- */
-const SETS = { detailed: ['Detailed', ` .'\`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$`, .6], classic: ['Classic', ' .:-=+*#%@', .6], letters: ['Your words', '', .6], blocks: ['Blocks', ' ░▒▓█', .6], dots: ['Dots', 'dots', 1], squares: ['Squares', 'squares', 1], binary: ['0 and 1', ' 01', .6], japanese: ['Japanese', ' ノハミヒウシナモニサワツオリアホテマケメエカキムユラセネスタヌヘ', 1] };
+const SETS = { detailed: ['Detailed', ` .'\`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$`, .6], classic: ['Classic', ' .:-=+*#%@', .6], love: ['Words and names', '', .6],  blocks: ['Blocks', ' ░▒▓█', .6], dots: ['Dots', 'dots', 1], squares: ['Squares', 'squares', 1], binary: ['0 and 1', ' 01', .6], hearts: ['Hearts', ' ·˙♡♥', 1], stars: ['Stars', ' ·⋆✦★', 1], bangla: ['Bengali letters', ' ।ঃংরবকতনমসহঅআভজঞঋ', .8], arabic: ['Arabic letters', ' ادرونلبتحسعصطشضغ', .7], math: ['Maths', ' ·-+=÷×≈√∂∑∫∞Ω', .6], own: ['Your own characters', '', .6], japanese: ['Japanese', ' ノハミヒウシナモニサワツオリアホテマケメエカキムユラセネスタヌヘ', 1] };
 const LOOKS = {
   color: ['Full color', { set: 'detailed', color: 0, back: '#000000', glow: .35, fill: 0, contrast: 1.15, sharp: .7, vignette: .15, invert: false, edges: false, cols: 200 }],
-  words: ['Made of words', { set: 'letters', color: 0, back: '#000000', glow: .4, fill: 0, contrast: 1.2, sharp: .5, vignette: .1, invert: false, edges: false, cols: 170 }],
+  words: ['Words and names', { set: 'love', color: 0, back: '#000000', glow: .3, fill: .62, contrast: 1.2, sharp: .4, vignette: 0, invert: false, edges: false, cols: 124 }],
   ice: ['Ice glow', { set: 'classic', color: 1, ink: '#5cc8ff', back: '#00040c', glow: .8, fill: 0, contrast: 1.2, sharp: .5, vignette: .2, invert: false, edges: false, cols: 190 }],
   white: ['White on black', { set: 'detailed', color: 1, ink: '#f2f2f2', back: '#000000', glow: .15, fill: 0, contrast: 1.3, sharp: .9, vignette: .1, invert: false, edges: false, cols: 210 }],
   green: ['Terminal', { set: 'japanese', color: 1, ink: '#38f58a', back: '#000703', glow: .55, fill: 0, contrast: 1.25, sharp: .6, vignette: .2, invert: false, edges: false, cols: 130 }],
   block: ['Blocks', { set: 'squares', color: 0, back: '#050507', glow: .2, fill: .25, contrast: 1.15, sharp: .4, vignette: .1, invert: false, edges: false, cols: 120 }],
   paper: ['Halftone on paper', { set: 'dots', color: 1, ink: '#0b7f88', back: '#f8eef3', glow: 0, fill: 0, contrast: 1.15, sharp: .4, vignette: 0, invert: false, edges: false, cols: 150 }],
+  gold: ['Gold', { set: 'detailed', color: 2, ink: '#fff0b8', ink2: '#c8811f', back: '#080400', glow: .5, fill: 0, contrast: 1.25, sharp: .7, vignette: .15, invert: false, edges: false, cols: 200 }],
+  neon: ['Neon', { set: 'classic', color: 2, ink: '#ff4fa3', ink2: '#37d7ff', back: '#05010d', glow: .85, fill: .08, contrast: 1.25, sharp: .6, vignette: .15, invert: false, edges: false, cols: 170 }],
+  sunset: ['Sunset', { set: 'classic', color: 2, ink: '#ffc24b', ink2: '#e8396d', back: '#12030f', glow: .5, fill: .2, contrast: 1.2, sharp: .5, vignette: .1, invert: false, edges: false, cols: 160 }],
+  hearts: ['Hearts', { set: 'hearts', color: 2, ink: '#ff9cc2', ink2: '#ff3f63', back: '#0d0106', glow: .5, fill: .42, contrast: 1.35, sharp: .5, vignette: .1, invert: false, edges: false, cols: 110 }],
+  bangla: ['Bengali letters', { set: 'bangla', color: 0, back: '#000000', glow: .35, fill: .05, contrast: 1.2, sharp: .6, vignette: .1, invert: false, edges: false, cols: 130 }],
+  news: ['Newspaper', { set: 'detailed', color: 1, ink: '#1b1b1b', back: '#f4f1e8', glow: 0, fill: 0, contrast: 1.3, sharp: .8, vignette: 0, invert: false, edges: false, cols: 210 }],
+  blue: ['Blueprint', { set: 'classic', color: 1, ink: '#e8f3ff', back: '#0d3f86', glow: .1, fill: 0, contrast: 1.2, sharp: 1, vignette: .1, invert: false, edges: true, cols: 170 }],
   lines: ['Outlines', { set: 'classic', color: 0, back: '#000000', glow: .3, fill: 0, contrast: 1.2, sharp: 1, vignette: .1, invert: false, edges: true, cols: 170 }],
 };
-const MOVES = ['Still', 'Shimmer', 'Wave', 'Code rain', 'Appear', 'Glitch', 'Breathe', 'Light sweep'];
-const SIZES = [['This screen', 0, 0], ['Full HD, 1920 × 1080', 1920, 1080], ['2K, 2560 × 1440', 2560, 1440], ['4K, 3840 × 2160', 3840, 2160], ['Two screens, 3840 × 1080', 3840, 1080], ['Android phone, 1080 × 2400', 1080, 2400], ['iPhone, 1290 × 2796', 1290, 2796], ['Reel or story, 1080 × 1920', 1080, 1920], ['Square, 1080 × 1080', 1080, 1080]];
-const S = { scene: 'rose', look: 'color', move: 1, amount: .5, seconds: 8, mouse: true, words: 'i love you  ti amo  je t’aime  te quiero  ', bright: 0, size: 0, zoom: 1, panX: 0, panY: 0, calm: false, code: false, ink: '#ffffff', ...LOOKS.color[1], ...window.WALL?.set };
+const MOVES = { 'Entrances': { 24: 'Assemble', 25: 'Reveal', 26: 'Cascade', 4: 'Appear', 11: 'Typewriter', 10: 'Dissolve' }, 'The picture moves': { 2: 'Wave', 6: 'Breathe', 8: 'Ripple', 9: 'Swirl', 14: 'Heartbeat', 15: 'Wind', 17: 'Kaleidoscope', 19: 'Melt', 22: 'Shake' }, 'The letters change': { 1: 'Shimmer', 3: 'Code rain', 5: 'Glitch', 20: 'Rows sway', 21: 'Rows run', 23: 'Flip' }, 'Light and color': { 7: 'Light sweep', 12: 'Rainbow', 13: 'Twinkle', 18: 'Spotlight', 27: 'Color split', 28: 'Film', 16: 'Scan lines' } };
+const REACTS = ['', 'Push away', 'Pull in', 'Ripples', 'Torch', 'Swirl', 'Magnify', 'Scramble', 'Light up'];
+const MODES = { still: ['Still', 'One picture. Good for a phone or desktop background.'], anim: ['Animated', 'A loop that moves by itself. Good for reels and video wallpapers.'], touch: ['Interactive', 'A live desktop wallpaper that also reacts to the mouse.'] };
+const SIZES = [['This screen', 0, 0], ['Full HD, 1920 × 1080', 1920, 1080], ['2K, 2560 × 1440', 2560, 1440], ['4K, 3840 × 2160', 3840, 2160], ['Two screens, 3840 × 1080', 3840, 1080], ['Android phone, 1080 × 2400', 1080, 2400], ['iPhone, 1290 × 2796', 1290, 2796], ['Reel or story, 1080 × 1920', 1080, 1920], ['Square, 1080 × 1080', 1080, 1080], ['4K reel, 2160 × 3840', 2160, 3840], ['Ultrawide, 3440 × 1440', 3440, 1440], ['5K, 5120 × 2880', 5120, 2880], ['8K picture, 7680 × 4320', 7680, 4320]];
+const FRESH = { mode: 'anim', moment: .7, scene: 'rose', look: 'words', moves: [], react: 1, reach: 1, amount: .5, speed: 1, turns: 1, pace: 1, fps: 60, small: false, chars: '', ink2: '#37d7ff', words: '', names: '', love: true, caption: '', hand: 1, cam: 20, cut: 1, life: 2, swap: false, depth: .5, view: 0, near: 8, focus: null, bright: 0, size: 0, zoom: 1, panX: 0, panY: 0, calm: false, code: false, ink: '#ffffff', ...LOOKS.words[1] }, KEPT = 'verseflower';
+/** The last settings, unless they are damaged or from a version with other names. */
+function kept() { try { const k = JSON.parse(localStorage.getItem(KEPT) ?? localStorage.getItem('ascii-wallpaper')); return k && SCENES[k.scene] && LOOKS[k.look] && SETS[k.set] && MODES[k.mode] && SIZES[k.size] && CAMS[k.cam] && VIEWS[k.view ?? 0] && LIFES[k.life ?? 0] && Array.isArray(k.moves) ? Object.fromEntries(Object.entries(k).filter(([n]) => n in FRESH)) : {}; } catch { return {}; } }
+const S = { ...FRESH };
 let W = 1920, H = 1080;
 
 /* ---------- Drawing ---------- */
-const glc = document.createElement('canvas'), gl = glc.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false, alpha: false }), out = $('out'), ctx = out.getContext('2d', { alpha: false });
-const FRAME = `#version 300 es
-precision highp float; precision highp int;
-uniform sampler2D src, atlas; uniform vec2 view, area, cell, srcSize, pan, level, mouse; uniform float zoom, scale, p, amount, bright, contrast, sharp, glow, fill, vignette, count; uniform vec3 ink, back; uniform int one, invert, edges, words, wordsLong, fx, calm, flipBack, pointer; out vec4 color;
-const float TAU = 6.2831853;
+const out = $('out'), ctx = out.getContext('2d'); out.before(glc); // The picture is shown by the graphics canvas itself. This one lies on top, for text, and holds whole frames that need it.
+const FRAME = (o = {}) => Object.entries({ one: 0, invert: 0, edges: 0, words: 0, fx: 0, calm: 0, flipBack: 0, react: 0, dash: 0, ...o }).map(([k, v]) => `const int ${k} = ${v};`).join(' ') + `
+uniform sampler2D src, atlas, sheet; uniform vec3 eye, lean; uniform vec2 rush; uniform float blur, bang; uniform vec2 view, area, cell, srcSize, pan, level, mouse; uniform float zoom, scale, p, amount, tilt, reach, force, clock, bright, contrast, sharp, glow, fill, vignette, count; uniform vec3 ink, ink2, back, tap; uniform vec4 lens; uniform float grain; out vec4 color;
+const float TAU = 6.2831853, PI_HALF = 1.5707963; vec3 cam; float haze = 0.;
 float hash(vec2 v){ vec3 q = fract(vec3(v.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 vec2 place(vec2 px){ float k = max(area.x / srcSize.x, area.y / srcSize.y) * zoom; return (px - area * .5) / k / srcSize + .5 - pan; }
-vec3 look(vec2 px, float lod){ vec2 u = place(px); vec2 in01 = step(vec2(0.), u) * step(u, vec2(1.)); return textureLod(src, u, lod).rgb * in01.x * in01.y; }
+vec3 look(vec2 px, float lod){ vec2 u = place(px); vec2 in01 = step(vec2(0.), u) * step(u, vec2(1.)); return textureLod(src, (u - lens.xy) / lens.zw + .5, lod).rgb * in01.x * in01.y; }
+bool on(int n){ return (fx >> n & 1) == 1; }
+vec2 spin(vec2 v, float a){ return vec2(v.x * cos(a) - v.y * sin(a), v.x * sin(a) + v.y * cos(a)); }
+float bump(float x, float at, float wide){ x = (x - at) / wide; return exp(-x * x); }
 float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
-float glyph(float g, vec2 f){ return texture(atlas, vec2((g + clamp(f.x, .01, .99)) / (count + 4.), f.y)).r; }
+float glyph(float g, vec2 f){ return textureLod(atlas, vec2((g + clamp(f.x, .01, .99)) / (count + 4.), f.y), max(0., log2(grain / (cell.y * scale * cam.x)) - .55 + haze)).r; }
 void main(){
-  vec2 px = vec2(gl_FragCoord.x, view.y - gl_FragCoord.y) / scale, grid = floor(area / cell), shift = (area - grid * cell) * .5;
-  if (pointer == 1) { vec2 d = px - mouse; float r = area.y * .16, k = exp(-dot(d, d) / (r * r)); px -= normalize(d + .001) * k * r * .28; }
-  vec2 id = floor((px - shift) / cell), f = fract((px - shift) / cell), at = (id + .5) * cell + shift, uv = at / area; float h = hash(id), a = amount, boost = 1., show = 1., swap = 0.;
-  if (fx == 1) { float w = sin(TAU * (p * (1. + floor(h * 3.)) + hash(id + 7.))); boost += w * .45 * a; swap = step(.82, w * hash(id + 3.)) * a; }
-  if (fx == 2) at += vec2(sin(TAU * (p * 2. + uv.y * 3.)), cos(TAU * (p + uv.x * 2.))) * area.y * .022 * a;
-  if (fx == 3) { float s = 1. + floor(hash(vec2(id.x, 1.)) * 3.), t = fract(p * s + hash(vec2(id.x, 5.)) - uv.y); t = 1. - t; float tail = pow(1. - fract(1. - t), 3.); boost = mix(1., .32 + tail * 1.9, a); swap = step(.9, tail) + step(.985, hash(id + floor(p * 40.))); }
-  if (fx == 4) { float inn = smoothstep(h * .32, h * .32 + .1, p + .02), gone = 1. - smoothstep(.88 + h * .08, .92 + h * .08, p); show = inn * gone; swap = 1. - step(.98, show); boost = 1. + (1. - show) * a; at += (vec2(h, hash(id + 2.)) - .5) * area.y * .12 * (1. - show) * a; }
-  if (fx == 5) { float k = floor(p * 48.), on = step(.8, hash(vec2(k, 3.))) , row = floor(id.y / 5.); at.x += (hash(vec2(row, k)) - .5) * area.x * .13 * a * on * step(.55, hash(vec2(row, k + 9.))); swap = on * step(.94, h) ; }
-  if (fx == 6) { float z = 1. + .07 * a * (.5 - .5 * cos(TAU * p)); at = (at - area * .5) / z + area * .5 + vec2(sin(TAU * p), .5 * sin(TAU * p * 2.)) * area.y * .008 * a; }
-  if (fx == 7) { float s = fract(p) * 1.8 - .4, d = (uv.x + uv.y * .5) / 1.5 - s; boost = 1. - .35 * a + 1.5 * a * exp(-d * d * 90.); }
-  float k = max(area.x / srcSize.x, area.y / srcSize.y) * zoom, lod = max(0., log2(sqrt(cell.x * cell.y) / k) - .3);
+  vec2 px = vec2(gl_FragCoord.x, view.y - gl_FragCoord.y) / scale, screen = px, mid = area * .5, q = spin(px - mid, tilt) / area.y; cam = eye; float away = 1.;
+  if (lean.z > 0.) { // The letters lie on a sheet that is turned in space. This finds the spot of the sheet behind the pixel.
+    float cy = cos(lean.x), sy = sin(lean.x), cp = cos(lean.y), sp = -sin(lean.y); vec2 k = q / 1.5; float a = cy - k.x * sy * cp, b = -k.x * sp, c = -sy * sp - k.y * sy * cp, d = cp - k.y * sp, D = a * d - b * c; if (D < .04) { color = vec4(back, 1.); return; }
+    q = vec2(q.x * d - b * q.y, a * q.y - c * q.x) / D; away = max(.15, 1. + (q.y * sp + q.x * sy * cp) / 1.5); cam.x = eye.x / away; haze = lean.z * abs(log2(away)) * 1.5; }
+  haze += blur * 4.; px = q * area.y / eye.x + eye.yz; vec2 grid = floor(area / cell), shift = (area - grid * cell) * .5; float torch = 1., stir = 0., tall = area.y;
+  if (react > 0 && force > .001) {
+    vec2 d = px - mouse, way = normalize(d + .001); float R = tall * .18 * reach / cam.x, far = length(d), k = exp(-far * far / (R * R)) * force;
+    if (react == 1) px -= way * k * R * .3; if (react == 2) px += d * k * .85; if (react == 3) px += way * sin(far / R * 8. - clock * 6.) * R * .09 * exp(-far * far / (R * R * 3.)) * force;
+    if (react == 4) torch = mix(1., .05 + 1.6 * exp(-far * far / (R * R * 1.8)), force); if (react == 5) px = mouse + spin(d, 2.4 * k); if (react == 6) px -= d * k * .62;
+    if (react == 7) { vec2 i = floor(px / cell); px += (vec2(hash(i + floor(clock * 9.)), hash(i + 5. + floor(clock * 9.))) - .5) * R * .7 * k; stir = step(hash(i + floor(clock * 12.)), k); } if (react == 8) torch = 1. + 1.7 * k;
+  }
+  if (tap.z >= 0. && tap.z < 2.5) { vec2 d = px - tap.xy; float far = length(d), w = tall * .05 / cam.x; px -= normalize(d + .001) * bump(far, tap.z * tall * .75 / cam.x, w * 1.6) * w * exp(-tap.z * 1.9); }
+  vec2 id = floor((px - shift) / cell), f = fract((px - shift) / cell), at = (id + .5) * cell + shift, uv = at / area, sheetAt = px, from = at - mid; float h = hash(id), a = amount, boost = torch * exp(-max(0., away - 1.) * .55), show = 1., swap = stir, flash = 0., row = floor(px.y / cell.y);
+  if (on(1)) { float w = sin(TAU * (p * (1. + floor(h * 3.)) + hash(id + 7.))); boost += w * .45 * a; swap = max(swap, step(.82, w * hash(id + 3.)) * a); }
+  if (on(2)) at += vec2(sin(TAU * (p * 2. + uv.y * 3.)), cos(TAU * (p + uv.x * 2.))) * tall * .022 * a;
+  if (on(3)) { float s = 1. + floor(hash(vec2(id.x, 1.)) * 3.), t = fract(p * s + hash(vec2(id.x, 5.)) - uv.y), tail = t * t * t; boost *= mix(1., .32 + tail * 1.9, a); swap = max(swap, step(.9, tail) + step(.985, hash(id + floor(p * 40.)))); }
+  if (on(4)) { float inn = smoothstep(h * .32, h * .32 + .1, p + .02), gone = 1. - smoothstep(.88 + h * .08, .92 + h * .08, p); show *= inn * gone; swap = max(swap, 1. - step(.98, inn * gone)); boost += (1. - inn * gone) * a; at += (vec2(h, hash(id + 2.)) - .5) * tall * .12 * (1. - inn * gone) * a; }
+  if (on(5)) { float k = floor(p * 48.), go = step(.8, hash(vec2(k, 3.))), band = floor(id.y / 5.); at.x += (hash(vec2(band, k)) - .5) * area.x * .13 * a * go * step(.55, hash(vec2(band, k + 9.))); swap = max(swap, go * step(.94, h)); }
+  if (on(6)) { float z = 1. + .07 * a * (.5 - .5 * cos(TAU * p)); at = (at - mid) / z + mid + vec2(sin(TAU * p), .5 * sin(TAU * p * 2.)) * tall * .008 * a; }
+  if (on(7)) { float d = (uv.x + uv.y * .5) / 1.5 - fract(p) * 1.8 + .4; boost += -.35 * a + 1.5 * a * exp(-d * d * 90.); }
+  if (on(8)) { float far = length(from) / tall, w = sin(TAU * (far * 4.5 - p * 4.)) * smoothstep(0., .12, far); at += normalize(from + .001) * w * tall * .026 * a; boost += .4 * a * w; }
+  if (on(9)) { float far = length(at - mid) / tall; at = mid + spin(at - mid, 3. * a * sin(TAU * p) * exp(-far * far * 4.)); }
+  if (on(10)) { float k = .5 - .5 * cos(TAU * p); k *= k; at += (vec2(h, hash(id + 11.)) - .5) * tall * .7 * a * k; at.y += k * tall * .1 * a; swap = max(swap, step(h, k * .7)); }
+  if (on(11)) { float n = (id.y + (id.x + .5) / grid.x) / grid.y, head = p / .7, seen = p < .9 ? step(n, head) : step((p - .9) / .1, uv.y); show *= seen; if (p < .7) flash = max(flash, step(abs(n - head), .7 / (grid.x * grid.y))); }
+  if (on(13)) { float t = pow(max(0., sin(TAU * (p * (2. + floor(h * 4.)) + hash(id + 21.)))), 30.) * step(.45, hash(id + 31.)); boost += 2.4 * a * t; flash = max(flash, t * a * .5); }
+  if (on(14)) { float b = fract(p * 8.), beat = bump(b, .22, .06) + .6 * bump(b, .44, .07); at = mid + (at - mid) / (1. + .09 * a * beat); boost += .5 * a * beat; }
+  if (on(15)) { float gust = .5 + .5 * sin(TAU * (p * 2. - uv.x * .8 + uv.y * .2)); at.x -= tall * .13 * a * gust * gust * (.45 + .55 * sin(uv.y * 9. + TAU * p) * .5 + .3); at.y += sin(TAU * (uv.x * 3. - p * 4.)) * tall * .014 * a; }
+  if (on(16)) { float y = screen.y / area.y, d = fract(p * 2. - y); boost *= 1. - .4 * a * step(.5, fract(screen.y / (cell.y * .5))); boost += .8 * a * exp(-d * 14.); at.x += tall * .008 * a * exp(-d * 9.); }
+  if (on(17)) { vec2 q = at - mid; float part = TAU / 6., g = abs(mod(atan(q.y, q.x) + part * p, part) - part * .5) + PI_HALF - part * .5; at = mix(at, mid + length(q) * vec2(cos(g), -sin(g)), min(1., a * 2.)); }
+  if (on(18)) { vec2 d = at - mid - vec2(sin(TAU * p) * area.x * .3, sin(TAU * p * 2.) * tall * .2); float k = exp(-dot(d, d) / (tall * tall * .05)); boost *= mix(1., .1 + 1.6 * k, min(1., a * 1.6)); }
+  if (on(19)) { float k = sin(TAU * .5 * p); at.y -= tall * .55 * a * k * k * pow(hash(vec2(floor(id.x / 2.), 8.)), 2.) * smoothstep(0., 1., uv.y); }
+  if (on(20)) { float w = (mod(row, 2.) * 2. - 1.) * sin(TAU * p + row * .5) * cell.y * a; sheetAt.x += w * 5.; if (words == 0) at.x += w * 4.; }
+  if (on(21)) { float w = mod(row, 2.) * 2. - 1.; sheetAt.x += w * p * cell.y * 64.; if (words == 0) at.x = mod(at.x + (mod(floor(id.y / 4.), 2.) * 2. - 1.) * p * area.x, area.x); }
+  if (on(22)) { float k = floor(p * 120.); at += (vec2(hash(vec2(k, 1.)), hash(vec2(k, 2.))) - .5) * tall * .035 * a; }
+  if (on(23)) { float k = sin(TAU * .5 * (p * 3. - uv.x * .7 - uv.y * .35)); k = exp(-k * k * 26.) * min(1., a * 1.8); float s = 1. - k; f.x = (f.x - .5) / max(s, .04) + .5; if (words == 0) show *= step(0., f.x) * step(f.x, 1.); boost *= 1. - (words == 1 ? .75 : .2) * k; }
+  if (on(24)) { float order = clamp(length((at - mid) / area) * .9 + h * .25, 0., 1.), k = p < .5 ? 1. - clamp((p - order * .22) / .2, 0., 1.) : clamp((p - .86 - order * .06) / .08, 0., 1.), far = k * k * k; vec2 way = vec2(hash(id + 3.), hash(id + 17.)) - .5; if (words == 0) at += way * tall * 1.6 * far * a; else { float o = hash(vec2(row, 4.)), t = p < .5 ? 1. - clamp((p - o * .2) / .2, 0., 1.) : clamp((p - .86 - o * .06) / .08, 0., 1.); sheetAt.x += (mod(row, 2.) * 2. - 1.) * t * t * t * area.x * 1.2 * a; k = t; } show *= 1. - k; boost += k * a; }
+  if (on(25)) { float d = uv.x * .72 + uv.y * .28, t = p < .5 ? clamp(p / .3 + .12, 0., 1.) : clamp((p - .84) / .16, 0., 1.), head = (t * t * (3. - 2. * t)) * 1.25 - .1, k = smoothstep(head - .09, head, d), rim = bump(d, head - .045, .035); show *= p < .5 ? 1. - k : k; boost += 2.2 * rim * a * step(.001, t) * step(t, .999); }
+  if (on(26)) { float o = (id.y + .5) / grid.y, t = p < .5 ? clamp((p - o * .24) / .14, 0., 1.) : 1. - clamp((p - .86 - o * .07) / .06, 0., 1.), k = 1. - t; k *= k * k; if (words == 1) { sheetAt.y -= 0.; sheetAt.x -= k * area.x * .35; } else at.x -= k * area.x * .35; show *= t; boost += (1. - t) * 1.4 * a * step(.02, t); }
+  if (words == 1) at += px - ((id + .5) * cell + shift);
+  float k = max(area.x / srcSize.x, area.y / srcSize.y) * zoom, lod = max(0., log2(sqrt(cell.x * cell.y) / k) - .3) + haze * .5;
   vec3 c = look(at, lod), wide = look(at, lod + 2.5); c += (c - wide) * sharp;
-  if (fx == 5 && a > 0.) { float on = step(.8, hash(vec2(floor(p * 48.), 3.))); c.r = mix(c.r, look(at + vec2(cell.x * 3., 0.), lod).r, on * a); }
+  if (on(5)) c.r = mix(c.r, look(at + vec2(cell.x * 3., 0.), lod).r, step(.8, hash(vec2(floor(p * 48.), 3.))) * a);
   c = (c - level.x) / max(.05, level.y - level.x); float v = clamp((lum(c) - .5) * contrast + .5 + bright, 0., 1.); float was = max(lum(c), .001);
-  vec2 e = uv - .5; float edge = 1. - vignette * smoothstep(.22, .62, length(e * vec2(1.05, 1.)));
+  vec2 e = screen / area - .5; float edge = 1. - vignette * smoothstep(.22, .62, length(e * vec2(1.05, 1.)));
   if (invert == 1) v = 1. - v;
-  float quiet = calm == 1 ? mix(.3, 1., smoothstep(.2, .32, uv.y)) : 1.;
+  float quiet = calm == 1 ? mix(.3, 1., smoothstep(.2, .32, screen.y / area.y)) : 1.;
   v = pow(v, .8); float dimming = clamp(edge * quiet * boost, 0., 2.), lit = clamp(v * dimming, 0., 1.);
   if (flipBack == 1) lit = clamp((1. - v) * dimming, 0., 1.) * step(.004, lum(wide) + lum(c) * .5);
-  vec3 tint = one == 1 ? ink : clamp(max(c, 0.) * (v / was), 0., 1.6);
+  vec3 pen = one == 2 ? mix(ink, ink2, smoothstep(.12, .88, uv.x * .45 + uv.y * .55)) : ink, tint = one > 0 ? pen : clamp(max(c, 0.) * (v / was), 0., 1.6);
   if (one == 0) tint = tint / max(.001, max(tint.r, max(tint.g, tint.b))) * mix(.3, 1.15, pow(lit, .45));
   else if (flipBack == 0) tint *= mix(.35, 1.15, pow(lit, .7));
   if (invert == 1 && one == 0) tint = max(tint, vec3(.25));
+  if (on(12)) { vec3 wheel = .55 + .5 * cos(TAU * (uv.x * .5 + uv.y * .4 - p + vec3(0., .33, .67))); tint = mix(tint, wheel * max(tint.r, max(tint.g, tint.b)) * 1.1, min(1., a * 1.5)); }
+  if (flash > 0.) { tint = mix(tint, flipBack == 1 ? pen : vec3(1.), flash); lit = max(lit, flash); }
   float g = floor(clamp(lit * count, 0., count - 1.)), here;
-  if (words == 1) { g = mod(id.x + id.y * (floor(float(wordsLong) * .38) + 1.), float(wordsLong)); tint *= smoothstep(.02, .5, lit); if (lit < .03) g = -1.; }
+  if (words == 1) { g = 0.; tint *= mix(mix(.16, .62, clamp((cam.x - 1.) / 4., 0., 1.)), 1.4, smoothstep(.12, .92, lit)) * smoothstep(.01, .06, lit); }
   else if (swap > .5 && lit > .05) g = 1. + floor(hash(id + floor(p * 24.)) * (count - 1.));
   if (edges == 1) { vec2 s = cell; float gx = lum(look(clamp(at + vec2(s.x, 0.), vec2(1.), area - 1.), lod)) - lum(look(clamp(at - vec2(s.x, 0.), vec2(1.), area - 1.), lod)), gy = lum(look(clamp(at + vec2(0., s.y), vec2(1.), area - 1.), lod)) - lum(look(clamp(at - vec2(0., s.y), vec2(1.), area - 1.), lod)); if (length(vec2(gx, gy)) > .13) { float t = atan(gy, gx) / 3.14159265; t = fract(t + 1.); g = count + (t < .125 || t > .875 ? 0. : t < .375 ? 1. : t < .625 ? 2. : 3.); tint = max(tint, tint * 1.3); lit = max(lit, .6); } }
-  here = g < 0. ? 0. : glyph(g, f);
-  vec3 o = mix(back, clamp(tint, 0., 1.), here * clamp(show * 1.2, 0., 1.));
-  o += tint * fill * lit * (1. - here) * .7;
-  vec3 halo = look(px, lod + 2.6) * .55 + look(px, lod + 4.) * .45; if (one == 1) halo = ink * lum(halo); o += halo * glow * .55 * edge * quiet * show;
+  here = glyph(g, f);
+  if (words == 1) { float size = 64. / cell.y, near = max(0., log2(size / (scale * cam.x)) - .4 + haze); if (dash == 1) { here = 0.; for (int i = 0; i < 12; i++) here += textureLod(sheet, (sheetAt + spin(rush, tilt) / cam.x * (float(i) / 11. - .5)) * size / 4096., near).r / 12.; } else here = textureLod(sheet, sheetAt * size / 4096., near).r; here = min(1., here * 1.25); }
+  vec3 ghost = vec3(here); if (on(27)) { float b = fract(p * 6.), k = (.25 + exp(-b * 7.)) * a, d = cell.y * .16 * k; if (words == 1) { float size = 64. / cell.y, near = max(0., log2(size / (scale * cam.x)) - .4 + haze); ghost.r = textureLod(sheet, (sheetAt + vec2(d, 0.)) * size / 4096., near).r * 1.25; ghost.b = textureLod(sheet, (sheetAt - vec2(d, 0.)) * size / 4096., near).r * 1.25; } else { ghost.r = glyph(g, vec2(f.x + d / cell.x, f.y)); ghost.b = glyph(g, vec2(f.x - d / cell.x, f.y)); } tint = mix(tint, vec3(max(tint.r, max(tint.g, tint.b))), min(1., k)); ghost = min(ghost, 1.); }
+  vec3 o = mix(back, clamp(tint, 0., 1.), ghost * clamp(show * 1.2, 0., 1.));
+  o += tint * fill * lit * (1. - here) * clamp(show, 0., 1.) * .7 * mix(1., .4, clamp((cam.x - 1.) / 4., 0., 1.));
+  vec3 halo = look(px, lod + 2.6) * .55 + look(px, lod + 4.) * .45; if (one > 0) halo = pen * lum(halo); o += halo * glow * .55 * edge * quiet * show;
+  if (on(28)) { vec2 u = screen / area; float leak = exp(-pow(length((u - vec2(.5 + .62 * sin(TAU * p), -.05)) * vec2(1., 1.6)), 2.) * 5.); o += vec3(1., .42, .12) * leak * .3 * a; o += (hash(floor(screen * 1.) + floor(p * 288.) * 7.) - .5) * .15 * a; o *= 1. + .06 * a * sin(TAU * p * 31.); o = mix(o, o * vec3(1.08, 1., .9), a); }
+  o = bang < 0. ? o * (1. + bang) : o * (1. + 2.2 * bang) + bang * .16;
   color = vec4(o, 1.);
 }`;
-const loc = {}; let prog, srcTex, atlasTex, atlasKey = '', atlasCount = 1;
+let srcTex, atlasTex, atlasKey = '', atlasCount = 1;
 function program() {
-  const make = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
-  prog = gl.createProgram(); gl.attachShader(prog, make(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0., 1.); }')); gl.attachShader(prog, make(gl.FRAGMENT_SHADER, FRAME)); gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
-  gl.useProgram(prog); for (let i = 0; i < gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(prog, i).name; loc[n] = gl.getUniformLocation(prog, n); }
-  srcTex = gl.createTexture(); atlasTex = gl.createTexture(); atlasKey = '';
+  kit = {}; meshes = new WeakMap(); field = null; srcTex = gl.createTexture(); atlasTex = gl.createTexture(); sheetTex = gl.createTexture(); atlasKey = sheetKey = ''; dirty = true;
 }
 /** All characters side by side, from least to most ink, then the four outline strokes. */
 function letters(cw, ch) {
-  const set = SETS[S.set], words = S.set === 'letters', text = words ? (S.words.trim() ? S.words : 'ascii ') : set[1], key = [S.set, text, cw, ch].join(); if (key === atlasKey) return; atlasKey = key;
-  const shapes = set[1] === 'dots' || set[1] === 'squares', n = shapes ? 14 : [...text].length, c = document.createElement('canvas'), most = floor(gl.getParameter(gl.MAX_TEXTURE_SIZE) / (n + 4)), w = min(cw, most), h = ch; c.width = w * (n + 4); c.height = h;
+  const set = wordy() ? SETS.classic : SETS[S.set], text = S.set === 'own' ? ' ' + ([...new Set(S.chars.replace(/\s/g, ''))].join('') || '#') : set[1], key = [S.set, text, cw, ch].join(); if (key === atlasKey) return; atlasKey = key; 
+  const shapes = set[1] === 'dots' || set[1] === 'squares', n = shapes ? 14 : [...text].length, c = document.createElement('canvas'), most = floor(gl.getParameter(gl.MAX_TEXTURE_SIZE) / (n + 4)), shrink = min(1, most / cw), w = max(1, floor(cw * shrink)), h = max(1, Math.round(ch * shrink)); letters.tall = h; c.width = w * (n + 4); c.height = h;
   const g = c.getContext('2d', { willReadFrequently: true }), font = `600 ${h * (set[2] === 1 ? .95 : 1.14)}px "Cascadia Mono", Consolas, "SF Mono", Menlo, "MS Gothic", "Noto Sans Mono CJK JP", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = font;
   const letter = (t, i) => { g.save(); g.beginPath(); g.rect(i * w, 0, w, h); g.clip(); g.fillText(t, i * w + w / 2, h * .54); g.restore(); }; let list = [...text];
-  if (!shapes && !words && S.set !== 'blocks') { g.fillStyle = '#fff'; const ink = new Map(); for (const t of list) { g.clearRect(0, 0, w, h); letter(t, 0); const d = g.getImageData(0, 0, w, h).data; let s = 0; for (let i = 3; i < d.length; i += 4) s += d[i]; ink.set(t, s); } list.sort((a, b) => ink.get(a) - ink.get(b)); }
+  if (!shapes && S.set !== 'blocks') { g.fillStyle = '#fff'; const ink = new Map(); for (const t of list) { g.clearRect(0, 0, w, h); letter(t, 0); const d = g.getImageData(0, 0, w, h).data; let s = 0; for (let i = 3; i < d.length; i += 4) s += d[i]; ink.set(t, s); } list.sort((a, b) => ink.get(a) - ink.get(b)); }
   g.fillStyle = '#000'; g.fillRect(0, 0, c.width, h); g.fillStyle = g.strokeStyle = '#fff';
   for (let i = 0; i < n; i++) { const v = i / (n - 1), x = i * w + w / 2; if (shapes) { if (!i) continue; if (S.set === 'dots') { g.beginPath(); g.arc(x, h / 2, w * .56 * sqrt(v), 0, TAU); g.save(); const r = new Path2D(); r.rect(i * w, 0, w, h); g.clip(r); g.beginPath(); g.arc(x, h / 2, w * .56 * sqrt(v), 0, TAU); g.fill(); g.restore(); } else { const s = w * .9 * sqrt(v); g.fillRect(x - s / 2, h / 2 - s / 2, s, s); } } else if (S.set === 'blocks') { g.globalAlpha = v; g.fillRect(i * w, 0, w, h); g.globalAlpha = 1; } else letter(list[i], i); }
   g.lineWidth = max(1, w * .16); [[.5, 0, .5, 1], [0, 1, 1, 0], [0, .5, 1, .5], [0, 0, 1, 1]].forEach(([a, b, d, e], i) => { const x = (n + i) * w; g.save(); g.beginPath(); g.rect(x, 0, w, h); g.clip(); g.beginPath(); g.moveTo(x + a * w, b * h); g.lineTo(x + d * w, e * h); g.stroke(); g.restore(); });
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, atlasTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); atlasCount = n;
 }
+const SHEET = 4096, ROW = 64; let sheetTex, sheetKey = '';
+const wordy = () => S.set === 'love';
+/** Whole phrases on one big square that repeats, so scripts with joined letters are drawn properly. */
+let wait = '', waitFrom = 0, known;
+function sheet(live) {
+  const tidy = (t, at) => t.split(at).map(x => x.trim()).filter(Boolean), own = [...tidy(S.names, ','), ...tidy(S.words, '\n')], all = S.love || !own.length, key = all + own.join('\n'); if (key === sheetKey) return; if (live && sheetKey) { if (key !== wait) { wait = key; waitFrom = performance.now(); } if (performance.now() - waitFrom < 220) { dirty = true; return; } } sheetKey = key;
+  const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = SHEET; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.direction = 'ltr';
+  g.font = '600 46px "Segoe UI", "Nirmala UI", "Leelawadee UI", "Myanmar Text", "Microsoft Himalaya", Ebrima, Gadugi, "MV Boli", "Yu Gothic UI", "Malgun Gothic", "Noto Sans", system-ui, sans-serif';
+  const look = t => { g.clearRect(0, 0, 60, 64); g.fillText(t, 4, 32); return g.getImageData(0, 0, 60, 64).data.join(); }, missing = known || look('\u{10FFFE}'); // Leaves out phrases this device has no letters for.
+  const sized = t => [t, g.measureText(t).width], mine = own.map(sized), list = (all ? known ??= LOVE.filter(t => /^[\u0000-\u04ff\u1e00-\u1fff]/.test(t) || look([...t][0]) !== missing) : own).map(sized); sheet.count = list.length;
+  g.clearRect(0, 0, SHEET, ROW); let deck = [], turn = 0, dealt = 0; const draw = () => { if (all && mine.length && ++dealt % 3 === 1) return mine[floor(dealt / 3) % mine.length]; // Every third phrase is yours.
+     if (!deck.length) { turn++; deck = list.map((t, i) => [rnd(i * 13 + turn * 7.3), t]).sort((a, b) => a[0] - b[0]).map(t => t[1]); } return deck.pop(); };
+  for (let y = 0; y < SHEET / ROW; y++) {
+    const row = []; let w = 0; for (;;) { const t = draw(); if (row.length && w + t[1] + (row.length + 1) * 20 > SHEET) { deck.push(t); break; } row.push(t); w += t[1]; if (row.length > 300) break; }
+    const gap = max(0, SHEET - w) / row.length; let x = gap / 2; g.save(); g.beginPath(); g.rect(0, y * ROW, SHEET, ROW); g.clip(); for (const [t, wide] of row) { g.fillText(t, x, y * ROW + ROW * .5, SHEET); x += wide + gap; } g.restore();
+  }
+  g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#000'; g.fillRect(0, 0, SHEET, SHEET);
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, sheetTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, gl.RED, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+}
+/* ---------- Camera: how close it is and which point is in the middle. Phase 0 and 1 are the same place. ---------- */
+const CAMS = ['Still', 'Zoom out', 'Pan, then zoom out', 'Zoom in', 'Drift close up', 'Slow circle', 'Sweep across', 'Rise, then zoom out', 'Spin out', 'Quick looks', 'In and out', 'Handheld', 'Orbit', 'Crane reveal', 'Low flight', 'Rack focus', 'Whip pans', 'Spiral dive', 'Parallax', 'Beat cuts', 'Trailer', 'Remix', 'Follow the growth'];
+const CAMSETS = { 'Edited, with several shots': [20, 19, 16, 15, 9], 'One long shot': [22, 13, 12, 14, 18, 17, 7, 8, 4], 'Simple': [0, 1, 2, 3, 10, 5, 6, 11] };
+const VIEWS = [['Front', 0, 0, 0], ['Low angle', 0, .75, 0], ['High angle', 0, -.7, 0], ['From the left', .75, 0, 0], ['From the right', -.75, 0, 0], ['Diagonal', .5, .45, -.14], ['Tilted', 0, 0, .22]]; // Name, turn, lean, roll.
+const camNow = () => S.mode === 'still' ? 0 : S.cam;
+const ease = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); }, out3 = x => 1 - (1 - clamp(x)) ** 3;
+/** Short shots for the edited cameras. `q` runs from 0 to 1 within a shot, `n` is the closest zoom, `a` and `b` are random, x and y are in picture units from the close-up spot. */
+const SHOTS = {
+  push: (q, n, a, b) => ({ z: n ** mix(.42, .66, ease(q)), yaw: (a - .5) * 1.3 * (1 - .5 * q), pitch: .5 - .3 * q, x: (b - .5) * .3 * (1 - q), y: 0 }),
+  crawl: (q, n, a) => ({ z: n ** .52, pitch: 1.02, yaw: (a - .5) * .5, x: (a < .5 ? -1 : 1) * (.32 - .64 * q), y: .1 - .28 * q }),
+  side: (q, n, a, b) => ({ z: n ** .5, yaw: (a < .5 ? -1 : 1) * 1, pitch: .12, x: 0, y: (b < .5 ? -1 : 1) * (.3 - .6 * q), roll: (a < .5 ? 1 : -1) * .06 }),
+  orbit: (q, n, a) => ({ z: 1.35 + .25 * q, yaw: (a < .5 ? -1 : 1) * (.5 - q) * .7, pitch: .16, orbit: (a < .5 ? -1 : 1) * (.5 - q) * 1.7, rise: .22, whole: 1 }),
+  crane: (q, n, a) => { const e = ease(q); return { z: n ** (.6 * (1 - e)) * (1 + .12 * e), pitch: 1.05 * (1 - e) ** 1.2, yaw: (a - .5) * .9 * (1 - e), y: -.35 * (1 - e), orbit: (a - .5) * .9 * (1 - e), rise: .35 * (1 - e), whole: e }; },
+  dutch: (q, n, a) => ({ z: 1.5 + .9 * q * q, roll: (a < .5 ? -1 : 1) * (.3 - .1 * q), yaw: (a - .5) * .9, pitch: .3, orbit: (a - .5) * 1.1, whole: .7 }),
+  detail: (q, n, a, b) => ({ z: n ** (.86 + .08 * q), yaw: (a - .5) * .7, pitch: (b - .5) * .7, x: (a - .5) * .5 + (b - .5) * .1 * q, y: (b - .5) * .5, blur: max(0, 1 - q * 3.2) * .75 }),
+  top: (q, n, a) => ({ z: 1.5 + .2 * q, pitch: -.95 + .25 * q, roll: (a < .5 ? -1 : 1) * (.35 - .5 * q), orbit: (a - .5) * .8, rise: .5 - .2 * q, whole: 1 }),
+  hero: (q, n, a) => ({ z: 1.1 - .1 * out3(q * 1.4), yaw: (a - .5) * .5 * (1 - out3(q * 1.6)), pitch: .16 * (1 - out3(q * 1.6)), orbit: (a - .5) * .9 * (1 - out3(q * 1.3)), whole: 1, hero: q }),
+};
+/** An edit: shots with their share of the time and how each one ends. */
+const EDITS = { 15: [['detail', 3, 'focus'], ['push', 3, 'focus'], ['hero', 4, 'focus']], 16: [['detail', 2, 'whip'], ['side', 2, 'whip'], ['dutch', 2, 'whip'], ['detail', 2, 'whip'], ['hero', 4.5, 'whip']], 19: [['detail', 1, 'cut'], ['orbit', 1, 'punch'], ['side', 1, 'cut'], ['top', 1, 'punch'], ['crawl', 1, 'cut'], ['dutch', 1, 'punch'], ['push', 1, 'cut'], ['detail', 1, 'flash'], ['hero', 4, 'punch']], 20: [['crawl', 3, 'focus'], ['side', 2, 'cut'], ['orbit', 2.6, 'whip'], ['detail', 1.8, 'punch'], ['crane', 4, 'flash'], ['hero', 3.4, 'fade']] };
+/** A new edit for every number. It always ends on the whole picture. */
+const remix = once2(seed => { const kinds = Object.keys(SHOTS).filter(k => k !== 'hero'), ends = ['cut', 'cut', 'whip', 'punch', 'focus', 'flash', 'spin'], n = 4 + floor(rnd(seed) * 4), list = []; for (let i = 0; i < n; i++) { let k; let t = 0; do k = kinds[floor(rnd(seed + i * 7.3 + t++ * 1.7) * kinds.length)]; while (t < 9 && list.slice(-3).some(l => l[0] === k)); list.push([k, 1 + 1.6 * rnd(seed + i * 3.1 + .5), ends[floor(rnd(seed + i * 5.7 + .3) * ends.length)]]); } return [...list, ['hero', n * .55 + 1, ends[2 + floor(rnd(seed + .77) * 5)]]]; });
+function once2(make) { let at, is; return k => k === at ? is : (at = k, is = make(k)); }
+const TILTS = () => S.depth / .5; // How strongly the camera leans, 1 is normal.
+/** Where the camera is: zoom, the spot in the middle, the roll, how the sheet of letters is turned, how the drawing is turned, blur, the speed for motion blur, a flash or fade, and the drawing to show. */
+function camera(p, aw, ah) {
+  const cam = camNow(), u = min(ah / 2, aw / 1.86), v = VIEWS[S.view], tilt = TILTS(), scene = S.scene, eye = { z: 1, x: aw / 2, y: ah / 2, roll: 0, yaw: 0, pitch: 0, orbit: 0, rise: 0, blur: 0, rush: [0, 0], bang: 0, scene, hero: null };
+  if (!cam) { } else if (EDITS[cam] || cam === 21) edited(eye, cam === 21 ? remix(S.cut) : EDITS[cam], cam === 21 ? S.cut : cam, p, aw, ah, u, tilt); else single(eye, cam, p, aw, ah, u, tilt);
+  eye.yaw += v[1]; eye.pitch += v[2]; eye.roll += v[3]; eye.orbit += v[1] * .5; eye.rise -= v[2] * .5;
+  // Pictures that fill the frame must not show their edge, so the camera leans less and stays inside.
+  if (media || SCENES[eye.scene].full) {
+    eye.yaw = clamp(eye.yaw, -.5, .5); eye.pitch = clamp(eye.pitch, -.5, .5);
+    for (let i = 0; i < 24; i++) { const b = bounds(eye, aw, ah), w = b[2] - b[0], h = b[3] - b[1]; if (w > aw || h > ah) { eye.z *= clamp(max(w / aw, h / ah), 1.01, 1.4); continue; } const dx = b[0] < -.5 ? -b[0] : b[2] > aw + .5 ? aw - b[2] : 0, dy = b[1] < -.5 ? -b[1] : b[3] > ah + .5 ? ah - b[3] : 0; if (!dx && !dy) break; eye.x += dx; eye.y += dy; }
+  }
+  return eye;
+}
+const nearest = scene => media ? S.near : min(S.near, SCENES[scene].near ?? 99); // Drawings with empty space in the middle are not shown too close.
+const spotOf = (scene, aw, ah, u, p) => {
+  const f = spotIn(scene, aw, ah, u), b = !media && p !== undefined && BUDS[scene], live = b && [1, 2].includes(S.life) && LIVES[S.life](p)(0); if (!live) return [...f, 1];
+  const [g, o] = live, y = b[2] ? mix(-1.06, b[1], g) : b[1]; return [mix(aw / 2 + b[0] * u, f[0], o), mix(ah / 2 - y * u, f[1], o), o]; }; // While the flower is a bud, the camera looks at the bud.
+const spotIn = (scene, aw, ah, u) => { const s = SCENES[scene].focus ?? [0, .1]; return S.focus && scene === S.scene ? [S.focus[0] * aw, S.focus[1] * ah] : media ? [aw / 2, ah / 2] : [aw / 2 + s[0] * u, ah / 2 - s[1] * u]; };
+/** The spot of the sheet that is seen at a point of the picture, and how far away it is. The shader does the same. */
+function onto(eye, x, y, aw, ah) {
+  const c = cos(eye.roll), s = sin(eye.roll), dx = (x - aw / 2) / ah, dy = (y - ah / 2) / ah; let qx = dx * c - dy * s, qy = dx * s + dy * c, away = 1; const cy = cos(eye.yaw), sy = sin(eye.yaw), cp = cos(eye.pitch), sp = -sin(eye.pitch), kx = qx / 1.5, ky = qy / 1.5, a = cy - kx * sy * cp, b = -kx * sp, e = -sy * sp - ky * sy * cp, d = cp - ky * sp, D = a * d - b * e;
+  if (D < .04) return null; [qx, qy] = [(qx * d - b * qy) / D, (a * qy - e * qx) / D]; away = 1 + (qy * sp + qx * sy * cp) / 1.5; return [qx * ah / eye.z + eye.x, qy * ah / eye.z + eye.y, away];
+}
+function bounds(eye, aw, ah) { const b = [1e9, 1e9, -1e9, -1e9]; for (const [x, y] of [[0, 0], [aw, 0], [0, ah], [aw, ah]]) { const q = onto(eye, x, y, aw, ah); if (!q) return [-1e6, -1e6, 1e6, 1e6]; b[0] = min(b[0], q[0]); b[1] = min(b[1], q[1]); b[2] = max(b[2], q[0]); b[3] = max(b[3], q[1]); } return b; }
+function edited(eye, list, seed, p, aw, ah, u, tilt) {
+  const all = list.reduce((n, l) => n + l[1], 0); let i = 0, from = 0; while (i < list.length - 1 && p >= from + list[i][1] / all) from += list[i++][1] / all;
+  const [kind, share, end] = list[i], long = share / all, q = clamp((p - from) / long), before = list[(i + list.length - 1) % list.length][2], a = rnd(seed + i * 11.3 + .2), b = rnd(seed + i * 17.9 + .6), n = nearest(eye.scene);
+  if (S.swap && !media && kind !== 'hero') { const near = Object.values(GROUPS).find(g => g.includes(S.scene)); eye.scene = near[(near.indexOf(S.scene) + 1 + i) % near.length]; }
+  const f = spotOf(eye.scene, aw, ah, u), s = { x: 0, y: 0, whole: 0, ...SHOTS[kind](q, n, a, b) }; eye.z = max(1, s.z); eye.yaw = (s.yaw ?? 0) * tilt; eye.pitch = (s.pitch ?? 0) * min(1.15, tilt); eye.roll = (s.roll ?? 0) * tilt; eye.orbit = (s.orbit ?? 0) * tilt; eye.rise = (s.rise ?? 0) * tilt; eye.blur = s.blur ?? 0; eye.hero = kind === 'hero' ? q : null;
+  eye.x = mix(f[0], aw / 2, s.whole) + (s.x + .012 * sin(TAU * p * 3) / eye.z) * u; eye.y = mix(f[1], ah / 2, s.whole) - (s.y + .012 * sin(TAU * p * 2 + 1) / eye.z) * u;
+  const wide = min(long * .4, .3 / loopTime()), go = clamp((p - from - long + wide) / wide), come = 1 - clamp((p - from) / wide), way = rnd(seed + i * 3.7) < .5 ? -1 : 1, back = rnd(seed + ((i + list.length - 1) % list.length) * 3.7) < .5 ? -1 : 1; // The end of this shot, and what is left of the last one's end.
+  for (const [how, k, side, leaving] of [[end, go, way, 1], [before, come, back, 0]]) if (k > 0) { const k2 = k * k, k3 = k2 * k;
+    if (how === 'whip') { eye.x += (leaving ? 1 : -1) * side * k3 * aw * .55 / eye.z; eye.rush = [side * k2 * aw * .16, 0]; }
+    if (how === 'punch') { eye.z *= leaving ? 1 + k3 * 1.1 : 1 + k3 * .45; eye.blur = max(eye.blur, k2 * .35); } if (how === 'spin') { eye.roll += (leaving ? 1 : -1) * side * k3 * 1.3; eye.z *= 1 + k3 * .5; eye.blur = max(eye.blur, k2 * .45); }
+    if (how === 'focus') { eye.blur = max(eye.blur, k2); eye.bang = -k2 * .35; } if (how === 'flash') eye.bang = leaving ? k3 * .5 : k2 * .9; if (how === 'fade') eye.bang = -(k * k * (3 - 2 * k)); }
+}
+function single(eye, cam, p, aw, ah, u, tilt) {
+  const f = spotOf(eye.scene, aw, ah, u, p), near = nearest(eye.scene) ** mix(.55, 1, f[2]) ** (cam === 7 ? .7 : 1), wave = sin(TAU * p), turn = cos(TAU * p); let open = 0, x = f[0], y = f[1];
+  const at = (z, x, y, more) => Object.assign(eye, { z, x, y }, Object.fromEntries(Object.entries(more).map(([k, v]) => [k, v * tilt])));
+  if (cam === 22) { const b = BUDS[eye.scene] ?? [0, .1, 1], live = PETALS[eye.scene] && !media && [1, 2].includes(S.life) ? LIVES[S.life](p)(0) : [.1 + .9 * ease((p + .03) / .32) * (1 - ease((p - .9) / .1)), ease((p - .2) / .36) * (1 - ease((p - .85) / .1))], [g, o] = live, tip = b[2] ? mix(-1.06, b[1], g) : b[1], e = ease(o * .75 + .25 * g); return at(mix(2.5, 1.06, e) + .05 * wave, mix(aw / 2 + b[0] * u, aw / 2, e), mix(ah / 2 - (tip + .12) * u, ah / 2, e), { pitch: .62 * (1 - e) + .08 * turn, yaw: .36 * sin(TAU * p + .8), orbit: .95 * sin(TAU * p), rise: .3 * (1 - e) }); }
+  if (cam === 12) return at(1.22 - .1 * turn, aw / 2, ah / 2, { orbit: 1.05 * wave, rise: .2 + .18 * turn, yaw: .34 * wave, pitch: .14 * turn });
+  if (cam === 13) { const e = ease((p - .06) / .56) * (1 - ease((p - .88) / .12)); return at(near ** (.62 * (1 - e)), mix(x + .16 * u * sin(TAU * p - .6), aw / 2, e), mix(y + .12 * u, ah / 2, e), { pitch: 1.08 * (1 - e), yaw: .3 * (1 - e) * sin(TAU * p + .6) + .06 * wave, orbit: .5 * (1 - e) + .12 * wave, rise: .4 * (1 - e) }); }
+  if (cam === 14) return at(near ** .5, aw / 2 + wave * u * .32, ah / 2 + (.16 + .2 * sin(TAU * p * 2)) * u, { pitch: .92, yaw: .32 * turn, roll: -.16 * turn, orbit: .3 * wave });
+  if (cam === 17) { const c = .5 + .5 * turn, e = ease(c); return at(near ** (.8 * e), mix(aw / 2, x, e), mix(ah / 2, y, e), { roll: 2.6 * e, pitch: .55 * e, yaw: .4 * sin(TAU * p) * (1 - e * .4), orbit: .6 * wave }); }
+  if (cam === 18) return at(1.42 + .12 * turn, aw / 2 + wave * u * .16, ah / 2 + turn * u * .06, { yaw: .62 * wave, pitch: .3 * turn, orbit: -.55 * wave, rise: -.2 * turn });
+  if (cam === 1) open = ease((p - .1) / .45) - ease((p - .84) / .16);
+  if (cam === 2) { open = ease((p - .36) / .34) - ease((p - .88) / .12); const slide = p < .8 ? step(0, .44, p) : 0; x += (slide - .35) * u * .42; y += (.5 - slide) * u * .1; }
+  if (cam === 3) open = 1 - ease((p - .12) / .45) + ease((p - .84) / .16);
+  if (cam === 4) { x += wave * u * .3; y += sin(TAU * p * 2) * u * .12; }
+  if (cam === 7) { const up = step(0, .55, p) - step(.9, 1, p); open = ease((p - .5) / .25) - ease((p - .86) / .14); y = ah / 2 + (.5 - up) * u; x = aw / 2; }
+  if (cam === 8) open = ease((p - .1) / .5) - ease((p - .84) / .16); if (cam === 10) open = .5 + .5 * turn;
+  let z, roll = cam === 8 ? (1 - open) * 1.1 : 0; const some = max(1.5, near * .38);
+  if (cam === 5) [z, x, y] = [some, aw / 2 + turn * u * .42, ah / 2 + wave * u * .42]; else if (cam === 6) [z, x] = [some, aw / 2 - turn * u * .8]; else if (cam === 11) [z, x, y, roll] = [1.08, aw / 2 + (wave + .5 * sin(TAU * p * 3 + 1) - .42) * u * .035, ah / 2 + (sin(TAU * p * 2 + 2) + .4 * sin(TAU * p * 5)) * u * .025, .012 * sin(TAU * p * 2)];
+  else if (cam === 9) { const stops = [[0, near, x, y], [.2, near * .8, aw / 2 + u * .34, ah / 2 - u * .22], [.4, near * .6, aw / 2 - u * .1, ah / 2 + u * .4], [.6, 1, aw / 2, ah / 2], [.94, near, f[0], f[1]]]; [z, x, y] = stops[0].slice(1); for (const [at, ...to] of stops.slice(1)) { const k = ease((p - at) / .06); z = z ** (1 - k) * to[0] ** k; x = mix(x, to[1], k); y = mix(y, to[2], k); } }
+  else { z = near ** (1 - open); const t = near > 1 ? (1 - 1 / z) / (1 - 1 / near) : 0; x = mix(aw / 2, x, t); y = mix(ah / 2, y, t); }
+  // Every move leans while it is close and settles while it is far, so nothing stands quite still.
+  const close = near > 1 ? clamp(Math.log(z) / Math.log(near)) : 0; at(z, x, y, { yaw: (.1 + .4 * close) * wave, pitch: .05 * turn + .42 * close, orbit: (.22 + .2 * close) * wave, rise: .1 * turn }); eye.roll = roll;
+}
+let over = ''; // What the text canvas shows.
 let media = null, mediaData = '', level = [0, 1], field = null; // media: an image canvas or a video
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
 const isVideo = () => media instanceof HTMLVideoElement;
-function paint(phase, scale, live) {
+/** Returns the canvas that holds the whole frame. In the preview that can be two canvases, one above the other. */
+function paint(phase, scale, live, direct) {
+  const own = S.mode === 'still' ? phase : S.turns ? phase * S.turns % 1 : .3, beat = phase * S.pace % 1, near = camNow() || S.view; // Whole numbers of turns, so the loop still joins.
   const aw = W, ah = S.code ? Math.round(H * .64) : H, vw = max(1, Math.round(aw * scale)), vh = max(1, Math.round(ah * scale));
   if (glc.width !== vw || glc.height !== vh) { glc.width = vw; glc.height = vh; }
-  const ratio = SETS[S.set][2], cw = max(4, Math.round(min(W, H * 1.1) / S.cols)), ch = Math.round(cw / ratio); letters(max(8, cw), Math.round(max(8, cw) / ratio));
-  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, srcTex); let sw, sh, lv = level, pic = media;
-  if (!media) { const rows = min(330, max(120, Math.round(ah / ch * 1.7))); const w = Math.round(rows * aw / ah), tooWide = w > 620; const fw = tooWide ? 620 : w, fh = tooWide ? Math.round(620 * ah / aw) : rows; if (field?.w !== fw || field.h !== fh) field = new Field(fw, fh); field.clear(); SCENES[S.scene].draw(field, phase); pic = field.done(); sw = fw; sh = fh; lv = [0, .92]; }
+  const ratio = SETS[S.set][2], cw = max(4, Math.round(min(W, H * 1.1) / S.cols)), ch = Math.round(cw / ratio); const eye = camera(phase, aw, ah), sharpAt = max(8, cw) * (near ? min(S.near, 6) : 1); letters(Math.round(sharpAt), Math.round(sharpAt / ratio)); if (wordy()) sheet(live);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, srcTex); let sw, sh, lv = level;
+  let lens = [.5, .5, 1, 1], tone = srcTex; const still = S.mode === 'still', shown = SCENES[eye.scene];
+  if (!media) {
+    // Motions that reach far across the picture need all of it. Otherwise only the part in view is drawn, with a margin, so a close-up is as sharp as the full view.
+    const far = !still && S.moves.some(m => ![1, 3, 7, 11, 12, 13, 18, 23, 25, 26, 27, 28].includes(m) && !(m === 24 && wordy()) && !(m === 20 && wordy())), room = near ? 1.3 : 1, need = (wordy() ? 1 : min(1, 3.2 / cw)) * soft.k * (far && near ? min(2, S.near) : room), most = (live ? 2.8e6 : 6.5e6) * soft.k, k = need * min(1, sqrt(most / (vw * vh * need * need))), tw = max(64, Math.round(vw * k)), th = max(64, Math.round(vh * k)), smooth = live ? 0 : 4; // Smoother edges make no visible difference behind moving letters, and cost more than half of the time.
+    if (field?.tw !== tw || field.th !== th || field.w !== aw || field.h !== ah || field.smooth !== smooth) { field?.free(); field = new Field(tw, th, aw, ah, smooth); }
+    if (!far) { const b = bounds(eye, aw, ah), w = (b[2] - b[0]) * (room - 1) / 2, h = (b[3] - b[1]) * (room - 1) / 2, part = (lo, hi, n, pan) => { const a = clamp(.5 + (lo - n / 2) / n / S.zoom - pan), c = clamp(.5 + (hi - n / 2) / n / S.zoom - pan); return c - a > .02 ? [(a + c) / 2, c - a] : [.5, 1]; }, [x, wide] = part(b[0] - w, b[2] + w, aw, S.panX), [y, high] = part(b[1] - h, b[3] + h, ah, S.panY); lens = [x, y, wide, high]; }
+    // With cuts, the flower grows during the last shot.
+    field.orbit = [eye.orbit, eye.rise]; field.clear(lens); const flower = PETALS[eye.scene], cuts = EDITS[camNow()] || camNow() === 21; field.life = flower && LIVES[S.life]?.(cuts && S.life < 3 ? eye.hero === null ? .84 : .84 * clamp(eye.hero / .72) : phase); shown.draw(field, own); if (flower && S.life === 4) falling(field, phase, flower); field.done(); tone = field.tex; const q = tw / aw / lens[2]; sw = aw * q; sh = ah * q; lv = [0, .92];
+  }
   else { sw = media.videoWidth || media.width; sh = media.videoHeight || media.height; }
-  if (!media || isVideo() || srcTex.of !== media) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); srcTex.of = media; }
-  const one = (n, v) => gl.uniform1f(loc[n], v), int = (n, v) => gl.uniform1i(loc[n], v), two = (n, a, b) => gl.uniform2f(loc[n], a, b), back = rgb(S.back);
-  gl.viewport(0, 0, vw, vh); int('src', 0); int('atlas', 1); two('view', vw, vh); two('area', aw, ah); two('cell', cw, ch); two('srcSize', sw, sh); two('pan', S.panX, S.panY); two('level', ...lv); one('zoom', S.zoom); one('scale', scale); one('p', phase); one('amount', S.amount);
-  for (const n of ['bright', 'contrast', 'sharp', 'glow', 'fill', 'vignette']) one(n, S[n]); one('count', atlasCount); int('one', +S.color); int('invert', +S.invert); int('edges', +S.edges); int('words', +(S.set === 'letters')); int('wordsLong', atlasCount); int('fx', S.move); int('calm', +S.calm); int('flipBack', +(back[0] * .3 + back[1] * .59 + back[2] * .11 > .5));
-  gl.uniform3f(loc.ink, ...rgb(S.ink)); gl.uniform3f(loc.back, ...back); const on = live && S.mouse && pointer && pointer[1] < ah; int('pointer', +!!on); two('mouse', ...(on ? pointer : [0, 0]));
+  if (media && (isVideo() || srcTex.of !== media)) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, media); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); srcTex.of = media; }
+  const one = (n, v) => gl.uniform1f(loc[n], v), int = (n, v) => gl.uniform1i(loc[n], v), two = (n, a, b) => gl.uniform2f(loc[n], a, b), back = rgb(S.back), on = live && S.mode === 'touch';
+  const key = { one: +S.color, invert: +S.invert, edges: +S.edges, words: +wordy(), fx: still ? 0 : S.moves.reduce((n, m) => n | 1 << m, 0), calm: +S.calm, flipBack: +(back[0] * .3 + back[1] * .59 + back[2] * .11 > .5), react: on ? S.react : 0, dash: +(wordy() && abs(eye.rush[0]) + abs(eye.rush[1]) > 2) }, { p: prog, at: loc } = kit['f' + Object.values(key)] ??= compile(WHOLE, FRAME(key)); gl.useProgram(prog);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tone); gl.viewport(0, 0, vw, vh); int('src', 0); gl.uniform4f(loc.lens, ...lens); one('grain', letters.tall); int('atlas', 1); two('view', vw, vh); two('area', aw, ah); two('cell', cw, ch); two('srcSize', sw, sh); two('pan', S.panX, S.panY); two('level', ...lv); one('zoom', S.zoom); one('scale', scale); one('p', beat); one('tilt', eye.roll); one('blur', eye.blur + (wordy() ? 0 : min(.4, hypot(...eye.rush) / aw * 4))); one('bang', eye.bang); two('rush', ...eye.rush); gl.uniform3f(loc.lean, eye.yaw, eye.pitch, abs(eye.yaw) + abs(eye.pitch) > .002 ? .55 : 0); one('amount', S.amount);
+  for (const n of ['bright', 'contrast', 'sharp', 'glow', 'fill', 'vignette']) one(n, S[n]); one('count', atlasCount); int('sheet', 2); gl.uniform3f(loc.eye, eye.z, eye.x, eye.y);
+  gl.uniform3f(loc.ink, ...rgb(S.ink)); gl.uniform3f(loc.back, ...back); const to = (x, y) => onto(eye, x, y, aw, ah)?.slice(0, 2) ?? [-1e4, -1e4]; gl.uniform3f(loc.ink2, ...rgb(S.ink2)); one('reach', S.reach); one('force', on ? hold.f : 0); one('clock', performance.now() / 1000 % 1000); two('mouse', ...to(hold.x, hold.y)); gl.uniform3f(loc.tap, ...(on && tapped ? [...to(tapped[0], tapped[1]), (performance.now() - tapped[2]) / 1000] : [0, 0, -1]));
   gl.drawArrays(gl.TRIANGLES, 0, 3);
-  const ow = Math.round(W * scale), oh = Math.round(H * scale); if (out.width !== ow || out.height !== oh) { out.width = ow; out.height = oh; }
-  ctx.drawImage(glc, 0, 0); if (S.code) codePane(phase, scale, vh);
+  const ow = Math.round(W * scale), oh = Math.round(H * scale); if (out.width !== ow || out.height !== oh) { out.width = ow; out.height = oh; over = ''; }
+  const text = S.caption.trim(), seen = text ? Math.round(clamp(eye.hero !== null ? ease(eye.hero * 3.5) * (1 - ease((eye.hero - .93) / .07)) : EDITS[near] || near === 21 ? 0 : [4, 5, 6, 14].includes(S.cam) || !camNow() ? 1 : 1 - ease((eye.z - 1.3) / 1.2), 0, 1) * 100) / 100 : 0, split = live || direct && !text && !S.code, now = split ? [seen && text, seen, S.hand, S.back].join() : 'whole';
+  if (split && now === over && !S.code) return glc; over = now; // The text above has not changed.
+  if (split) ctx.clearRect(0, 0, ow, oh); else ctx.drawImage(glc, 0, 0); if (seen) closing(vw, vh, seen, back); if (S.code) codePane(phase, scale, vh); return split ? glc : out;
+}
+/** The line below the picture. It shrinks to fit the width. */
+function closing(w, h, seen, back) {
+  if (seen < .01) return; const text = S.caption.trim(), face = ['600 1px "Segoe UI", "Nirmala UI", system-ui, sans-serif', '400 1px "Segoe Script", "Snell Roundhand", "Dancing Script", "Nirmala UI", cursive', '400 1px "Cascadia Mono", Consolas, "Nirmala UI", monospace'][S.hand], light = back[0] * .3 + back[1] * .59 + back[2] * .11 > .5; let size = min(h * .07, w * .09);
+  ctx.save(); ctx.font = face.replace('1px', size + 'px'); size *= min(1, w * .86 / ctx.measureText(text).width); ctx.font = face.replace('1px', size + 'px'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = seen; ctx.shadowColor = S.back; ctx.shadowBlur = size * .5; ctx.lineJoin = 'round'; ctx.lineWidth = size * .22; ctx.strokeStyle = S.back; ctx.strokeText(text, w / 2, h * .885); ctx.shadowBlur = 0; ctx.fillStyle = light ? '#17181a' : '#fff'; ctx.fillText(text, w / 2, h * .885); ctx.restore();
 }
 /** The program that draws the picture, scrolling once around per loop. */
 let codeOf = '', codeLines = [];
 function codePane(phase, scale, top) {
-  const key = media ? 'photo' : S.scene; if (codeOf !== key) { codeOf = key; const text = media ? FRAME : [SCENES[key].draw, surface, Field].join('\n\n'); codeLines = text.replace(/^ {4}/gm, '').split('\n').flatMap(l => l.match(/.{1,86}(?:[\s,;)]|$)|.{1,86}/g) ?? ['']); while (codeLines.length < 24) codeLines = codeLines.concat(codeLines); }
+  const key = media ? 'photo' : S.scene; if (codeOf !== key) { codeOf = key; const text = media ? FRAME() : [SCENES[key].draw, SHADES[SCENES[key].shade] ?? surface, FRAME()].join('\n\n'); codeLines = text.replace(/^ {4}/gm, '').split('\n').flatMap(l => l.match(/.{1,86}(?:[\s,;)]|$)|.{1,86}/g) ?? ['']); while (codeLines.length < 24) codeLines = codeLines.concat(codeLines); }
   const w = out.width, h = out.height, pad = w * .035, size = min(w * .0172, (h - top) / 14), row = size * 1.62, n = codeLines.length; ctx.fillStyle = '#0a0b0e'; ctx.fillRect(0, top, w, h - top);
   ctx.font = `${size}px "Cascadia Mono", Consolas, monospace`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; const head = size * 2.6, body = top + head, roll = phase * n, first = floor(roll);
   ctx.save(); ctx.beginPath(); ctx.rect(0, body, w, h - body); ctx.clip(); const mid = floor((h - body) / row * .45);
@@ -350,15 +745,23 @@ function codePane(phase, scale, top) {
 }
 
 /* ---------- Preview ---------- */
-let pointer = null, busy = false, started = performance.now(), frozen = null;
-const loopTime = () => isVideo() ? min(media.duration || S.seconds, 20) : S.seconds;
+let pointer = null, tapped = null, dirty = true, busy = false, started = performance.now();
+const hold = { x: 0, y: 0, f: 0 }, soft = { k: 1, top: 1, gaps: [], skip: 1, good: 0, up: 0 }; // Where the reaction is now, and how much detail this computer manages.
+const LOOP = 12, sourceTime = () => isVideo() ? min(media.duration || LOOP, 20) : LOOP, loopTime = () => sourceTime() / S.speed; // Seconds.
+const phaseNow = () => S.mode === 'still' ? S.moment : isVideo() ? (media.currentTime / sourceTime()) % 1 : ((performance.now() - started) / 1000 / loopTime()) % 1;
 function fit() {
   const s = SIZES[S.size]; W = s[1]; H = s[2]; if (!W || window.WALL) { const d = window.devicePixelRatio || 1; W = Math.round(((window.WALL ? innerWidth : screen.width) || 1920) * d) & ~1; H = Math.round(((window.WALL ? innerHeight : screen.height) || 1080) * d) & ~1; }
-  const box = $('stage'), css = getComputedStyle(box), k = min((box.clientWidth - parseFloat(css.paddingLeft) * 2) / W, (box.clientHeight - parseFloat(css.paddingTop) * 2) / H); out.style.width = W * k + 'px'; out.style.height = H * k + 'px'; fit.scale = k > 0 ? min(1, k * (window.devicePixelRatio || 1)) : 0;
+  const box = $('stage'), css = getComputedStyle(box), k = min((box.clientWidth - parseFloat(css.paddingLeft) * 2) / W, (box.clientHeight - parseFloat(css.paddingTop) * 2) / H); $('screen').style.width = W * k + 'px'; $('screen').style.height = H * k + 'px'; glc.style.height = S.code ? Math.round(H * .64) / H * 100 + '%' : ''; fit.scale = k > 0 ? min(1, k * (window.devicePixelRatio || 1)) * min(1, soft.k / .7) : 0; dirty = true;
 }
 function loop(now) {
-  requestAnimationFrame(loop); if (busy || document.hidden || !fit.scale || now - (loop.last ?? 0) < 30) return; loop.last = now;
-  const len = loopTime() * 1000; try { paint(frozen ?? (isVideo() ? (media.currentTime / loopTime()) % 1 : ((now - started) % len) / len), fit.scale, true); } catch (e) { say('The picture could not be drawn: ' + e.message); busy = true; }
+  requestAnimationFrame(loop); const gap = now - (loop.last ?? now - 16); if (busy || document.hidden || !fit.scale) { loop.last = undefined; return; } if (window.WALL && gap < 1000 / S.fps - 3 || S.mode === 'still' && !dirty) return; loop.last = now;
+  const k = 1 - exp(-min(gap, 100) / 90); if (pointer) { if (hold.f < .02) [hold.x, hold.y] = pointer; hold.x += (pointer[0] - hold.x) * k; hold.y += (pointer[1] - hold.y) * k; } hold.f += ((pointer ? 1 : 0) - hold.f) * k * .7;
+  dirty = false; try { paint(phaseNow(), fit.scale, true); } catch (e) { say('The picture could not be drawn: ' + e.message); busy = true; }
+  // Every second: a little less detail in the preview when most frames were late, and more again after a few good seconds. Saved files keep all of it.
+  if (S.mode === 'still' || gap > 700) return; soft.gaps.push(gap); if (soft.gaps.length < (gap > 60 ? 12 : 50)) return;
+  const usual = soft.gaps.sort((a, b) => a - b)[soft.gaps.length >> 1], late = usual > (window.WALL && S.fps === 30 ? 42 : soft.k > .7 ? 21 : 27); soft.gaps = []; if (soft.skip) return soft.skip--;
+  if (late && soft.k > .35) { if (soft.up) soft.top = max(.35, soft.k * .85); soft.k = max(.35, soft.k * .8); soft.good = 0; soft.up = 0; soft.skip = 1; fit(); }
+  else if (!late && ++soft.good > 2 && soft.k < soft.top) { soft.k = min(soft.top, soft.k * 1.2); soft.good = 0; soft.up = 1; soft.skip = 1; fit(); }
 }
 const say = t => $('say').textContent = t;
 
@@ -366,40 +769,42 @@ const say = t => $('say').textContent = t;
 function measure(source, w, h) { const c = document.createElement('canvas'), k = 160 / max(w, h); c.width = max(1, w * k); c.height = max(1, h * k); const g = c.getContext('2d'); g.drawImage(source, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data, l = []; for (let i = 0; i < d.length; i += 4) l.push((d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114) / 255); l.sort((a, b) => a - b); const lo = l[floor(l.length * .02)], hi = l[floor(l.length * .985)]; level = hi - lo > .08 ? [lo * .85, mix(hi, 1, .15)] : [0, 1]; }
 function openUrl(url, video) {
   return new Promise((ok, no) => {
-    if (video) { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.onerror = () => no(Error('This video format does not open here. Try an MP4.')); v.onloadeddata = () => { measure(v, v.videoWidth, v.videoHeight); media?.pause?.(); media = v; v.play().catch(() => {}); ok(); }; v.src = url; }
+    if (video) { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.onerror = () => no(Error('This video format does not open here. Try an MP4.')); v.onloadeddata = () => { measure(v, v.videoWidth, v.videoHeight); media?.pause?.(); media = v; v.onseeked = () => dirty = true; v.play().catch(() => {}); ok(); }; v.src = url; }
     else { const i = new Image(); i.onerror = () => no(Error('This picture does not open here. Try a JPG or PNG.')); i.onload = () => { const c = document.createElement('canvas'), k = min(1, 4096 / max(i.naturalWidth, i.naturalHeight)); c.width = max(1, (i.naturalWidth || 1000) * k); c.height = max(1, (i.naturalHeight || 1000) * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); measure(c, c.width, c.height); media?.pause?.(); media = c; ok(); }; i.src = url; }
   });
 }
 async function openFile(file) {
   if (!file || busy) return; const video = file.type.startsWith('video/'); if (!video && !file.type.startsWith('image/')) return say('Choose a photo or a video.');
-  try { await openUrl(URL.createObjectURL(file), video); mediaData = file; S.zoom = 1; S.panX = S.panY = 0; if (video && S.move === 1) S.move = 0; show(); say(video && media.duration > 20 ? 'Opened. Saved videos use the first 20 seconds.' : 'Opened ' + file.name); } catch (e) { say(e.message); }
+  try { await openUrl(URL.createObjectURL(file), video); mediaData = file; S.focus = null; S.zoom = 1; S.panX = S.panY = 0; show(); say(video && media.duration > 20 ? 'Opened. Saved videos use the first 20 seconds.' : 'Opened ' + file.name); } catch (e) { say(e.message); }
 }
 
 /* ---------- Saving ---------- */
 function hand(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
-const called = end => `ascii-${media ? 'photo' : S.scene}-${W}x${H}.${end}`;
+const called = end => `verseflower-${media ? 'photo' : S.scene}-${W}x${H}.${end}`;
 const toBlob = () => new Promise(ok => out.toBlob(ok, 'image/png'));
-/** "Appear" is empty at its start, so a still picture uses the middle of it. */
-async function savePng() { const p = S.move === 4 ? .6 : frozen ?? ((performance.now() - started) % (loopTime() * 1000)) / (loopTime() * 1000); paint(p, 1, false); const b = await toBlob(); hand(b, called('png')); return b; }
+/** "Appear" and "Typewriter" are empty at their start, so a picture uses a later moment. */
+async function savePng() { const k = soft.k; soft.k = 1; try { return await takePng(); } finally { soft.k = k; } }
+async function takePng() { const cam = S.cam; S.cam = cam === 4 ? 4 : 0; const late = S.mode !== 'still' && (S.moves.some(m => [4, 11, 24, 25, 26].includes(m)) || !media && PETALS[S.scene] && [1, 2].includes(S.life)), pace = S.pace; if (late) S.pace = 1; paint(late ? .7 : phaseNow(), 1, false); S.cam = cam; S.pace = pace; const b = await toBlob(); hand(b, called('png')); return b; }
 /** Puts H.264 frames into an MP4 file. */
-function mp4(frames, config, w, h, fps) {
+function mp4(frames, config, w, h, fps, tint) {
   const u32 = n => [n >>> 24 & 255, n >>> 16 & 255, n >>> 8 & 255, n & 255], u16 = n => [n >> 8 & 255, n & 255], str = s => [...s].map(c => c.charCodeAt(0)), zero = n => Array(n).fill(0);
   const cat = a => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let k = 0; for (const x of a) { o.set(x, k); k += x.length; } return o; }, box = (t, ...a) => { const b = cat(a); return cat([u32(b.length + 8), str(t), b]); }, full = (t, f, ...a) => box(t, u32(f), ...a), list = a => { const o = new Uint8Array(a.length * 4), v = new DataView(o.buffer); a.forEach((n, i) => v.setUint32(i * 4, n)); return o; };
   const n = frames.length, tick = 512, time = n * tick, matrix = [65536, 0, 0, 0, 65536, 0, 0, 0, 1073741824].flatMap(u32), size = frames.reduce((s, f) => s + f.data.length, 0), ftyp = box('ftyp', str('isom'), u32(512), str('isomiso2avc1mp41'));
   const moov = at => box('moov', full('mvhd', 0, zero(8), u32(fps * tick), u32(time), u32(65536), u16(256), zero(10), matrix, zero(24), u32(2)), box('trak', full('tkhd', 3, zero(8), u32(1), zero(4), u32(time), zero(16), matrix, u32(w * 65536), u32(h * 65536)), box('mdia', full('mdhd', 0, zero(8), u32(fps * tick), u32(time), u16(0x55c4), zero(2)), full('hdlr', 0, zero(4), str('vide'), zero(12), str('Video\0')), box('minf', full('vmhd', 1, zero(8)), box('dinf', full('dref', 0, u32(1), full('url ', 1))), box('stbl',
-    full('stsd', 0, u32(1), box('avc1', zero(6), u16(1), zero(16), u16(w), u16(h), u32(0x480000), u32(0x480000), zero(4), u16(1), zero(32), u16(24), [255, 255], box('avcC', config))), full('stts', 0, u32(1), u32(n), u32(tick)), full('stss', 0, u32(frames.filter(f => f.key).length), list(frames.flatMap((f, i) => f.key ? [i + 1] : []))), full('stsc', 0, u32(1), u32(1), u32(n), u32(1)), full('stsz', 0, u32(0), u32(n), list(frames.map(f => f.data.length))), full('stco', 0, u32(1), u32(at)))))));
+    full('stsd', 0, u32(1), box('avc1', zero(6), u16(1), zero(16), u16(w), u16(h), u32(0x480000), u32(0x480000), zero(4), u16(1), zero(32), u16(24), [255, 255], box('avcC', config), ...(tint ? [box('colr', str('nclx'), u16({ bt709: 1, bt470bg: 5, smpte170m: 6 }[tint.primaries] ?? 2), u16({ bt709: 1, smpte170m: 6, 'iec61966-2-1': 13 }[tint.transfer] ?? 2), u16({ rgb: 0, bt709: 1, bt470bg: 5, smpte170m: 6 }[tint.matrix] ?? 2), [tint.fullRange ? 128 : 0])] : []))), full('stts', 0, u32(1), u32(n), u32(tick)), full('stss', 0, u32(frames.filter(f => f.key).length), list(frames.flatMap((f, i) => f.key ? [i + 1] : []))), full('stsc', 0, u32(1), u32(1), u32(n), u32(1)), full('stsz', 0, u32(0), u32(n), list(frames.map(f => f.data.length))), full('stco', 0, u32(1), u32(at)))))));
   const head = moov(0).length + ftyp.length + 8; return new Blob([ftyp, moov(head), new Uint8Array(u32(size + 8)), new Uint8Array(str('mdat')), ...frames.map(f => f.data)], { type: 'video/mp4' });
 }
 const seek = t => new Promise(ok => { const done = () => { clearTimeout(late); media.removeEventListener('seeked', done); ok(); }, late = setTimeout(done, 3000); media.addEventListener('seeked', done); media.currentTime = t; });
-async function saveMp4(fps = 30) {
+async function saveMp4() { const k = soft.k; soft.k = 1; try { return await takeMp4(S.fps); } finally { soft.k = k; } }
+async function takeMp4(fps) {
   if (!window.VideoEncoder) throw Error('This browser cannot save videos. Open the page in Edge or Chrome.');
-  const w = W & ~1, h = H & ~1, n = Math.round(loopTime() * fps), bitrate = Math.round(clamp(w * h * fps * .22, 6e6, 70e6)); let config;
-  for (const codec of ['avc1.640033', 'avc1.640034', 'avc1.4d0033', 'avc1.42e033', 'avc1.42001f']) for (const hardwareAcceleration of ['no-preference', 'prefer-software']) if (!config) { const c = { codec, width: w, height: h, bitrate, framerate: fps, hardwareAcceleration, avc: { format: 'avc' } }; if ((await VideoEncoder.isConfigSupported(c).catch(() => 0)).supported) config = c; }
+  const w = W & ~1, h = H & ~1, n = Math.round(loopTime() * fps), bitrate = Math.round(clamp(w * h * sqrt(fps * 30) * (S.small ? .15 : .4), 6e6, 120e6)); let config;
+  for (const codec of ['avc1.640033', 'avc1.640034', 'avc1.4d0033', 'avc1.42e033', 'avc1.42001f']) for (const hardwareAcceleration of window.HW ?? ['no-preference', 'prefer-software']) if (!config) { const c = { codec, width: w, height: h, bitrate, framerate: fps, hardwareAcceleration, avc: { format: 'avc' } }; if ((await VideoEncoder.isConfigSupported(c).catch(() => 0)).supported) config = c; }
   if (!config) throw Error('This size is too large for this computer to save as video. Choose a smaller one.');
-  const frames = []; let desc, wrong; const enc = new VideoEncoder({ output: (c, m) => { if (m?.decoderConfig?.description) desc = new Uint8Array(m.decoderConfig.description.slice?.(0) ?? m.decoderConfig.description); const data = new Uint8Array(c.byteLength); c.copyTo(data); frames.push({ data, key: c.type === 'key' }); }, error: e => wrong = e }); enc.configure(config);
+  const frames = []; let desc, wrong, tint; const enc = new VideoEncoder({ output: (c, m) => { tint ??= m?.decoderConfig?.colorSpace; if (m?.decoderConfig?.description) desc = new Uint8Array(m.decoderConfig.description.slice?.(0) ?? m.decoderConfig.description); const data = new Uint8Array(c.byteLength); c.copyTo(data); frames.push({ data, key: c.type === 'key' }); }, error: e => wrong = e }); enc.configure(config);
   if (isVideo()) media.pause();
-  for (let i = 0; i < n; i++) { if (wrong) throw wrong; if (isVideo()) await seek(min(i / fps, media.duration - .01)); paint(i / n, 1, false); const f = new VideoFrame(out, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); enc.encode(f, { keyFrame: i % (fps * 2) === 0 }); f.close(); $('bar').value = i / n; while (enc.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 2)); if (i % 4 === 0) await new Promise(r => setTimeout(r)); }
-  await enc.flush(); enc.close(); if (wrong) throw wrong; const b = mp4(frames, desc, w, h, fps); hand(b, called('mp4')); return b;
+  for (let i = 0; i < n; i++) { if (wrong) throw wrong; if (isVideo()) await seek(min(i / fps * S.speed, media.duration - .01)); const whole = paint(i / n, 1, false, true), f = new VideoFrame(whole, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); enc.encode(f, { keyFrame: i % (fps * 2) === 0 }); f.close(); $('bar').value = i / n; while (enc.encodeQueueSize > 6) await new Promise(r => { enc.addEventListener('dequeue', r, { once: true }); setTimeout(r, 50); }); if (i % 4 === 0) await new Promise(r => setTimeout(r)); }
+  await enc.flush(); enc.close(); if (wrong) throw wrong; const b = mp4(frames, desc, w, h, fps, tint); hand(b, called('mp4')); return b;
 }
 async function saveLive() {
   if (mediaData && mediaData.size > 60e6) throw Error('This video is too large for a live wallpaper. Use Save video instead.');
@@ -408,37 +813,64 @@ async function saveLive() {
 }
 async function job(name, work, done) {
   if (busy) return; busy = true; const buttons = [...$('save').querySelectorAll('button')]; buttons.forEach(b => b.disabled = true); $('bar').hidden = name !== 'video'; $('bar').value = 0; say(`Making the ${name}...`); await new Promise(r => setTimeout(r, 30));
-  try { const b = await work(); say(`${done} (${(b.size / 1e6).toFixed(1)} MB). Your browser usually puts it in Downloads.`); return b; } catch (e) { say(e.message); } finally { busy = false; $('bar').hidden = true; buttons.forEach(b => b.disabled = false); if (isVideo()) media.play().catch(() => {}); }
+  try { const b = await work(); say(`${done} (${(b.size / 1e6).toFixed(1)} MB). Your browser usually puts it in Downloads.`); return b; } catch (e) { say(e.message); } finally { busy = false; $('bar').hidden = true; buttons.forEach(b => b.disabled = false); if (isVideo() && S.mode !== 'still') media.play().catch(() => {}); dirty = true; }
 }
 
 /* ---------- Controls ---------- */
-const SLIDERS = { amount: v => Math.round(v * 100), seconds: v => v + ' s', cols: v => v, bright: v => Math.round(v * 100), contrast: v => (+v).toFixed(2), sharp: v => (+v).toFixed(2), glow: v => Math.round(v * 100), fill: v => Math.round(v * 100), vignette: v => Math.round(v * 100), zoom: v => (+v).toFixed(2) };
-function show() {
+const SLIDERS = { moment: v => Math.round(v * 100) + '%', reach: v => Math.round(v * 100) + '%', pace: v => v + '×', amount: v => Math.round(v * 100), depth: v => Math.round(v * 100), speed: v => (+v).toFixed(1) + '×', turns: v => +v ? v + '×' : 'Still', near: v => (+v).toFixed(1) + '×', cols: v => v, bright: v => Math.round(v * 100), contrast: v => (+v).toFixed(2), sharp: v => (+v).toFixed(2), glow: v => Math.round(v * 100), fill: v => Math.round(v * 100), vignette: v => Math.round(v * 100), zoom: v => (+v).toFixed(2) };
+const TICKS = ['small', 'swap', 'edges', 'invert', 'calm', 'code', 'love'];
+function show(slide) {
   for (const [k, text] of Object.entries(SLIDERS)) { $(k).value = S[k]; $(k).nextElementSibling.textContent = text(S[k]); }
-  for (const k of ['mouse', 'edges', 'invert', 'calm', 'code']) $(k).checked = S[k]; for (const k of ['set', 'color', 'ink', 'back', 'size', 'words']) $(k).value = S[k];
-  $('wordsRow').hidden = S.set !== 'letters'; $('inkRow').hidden = +S.color !== 1; $('seconds').disabled = isVideo();
-  const mark = (id, on) => [...$(id).children].forEach(b => b.setAttribute('aria-pressed', on(b.dataset.k))); mark('scenes', k => !media && k === S.scene); mark('looks', k => k === S.look); mark('moves', k => +k === S.move); fit();
+  for (const k of TICKS) $(k).checked = S[k]; for (const k of ['set', 'color', 'ink', 'ink2', 'back', 'size', 'words', 'names', 'caption', 'hand', 'chars', 'fps']) if ($(k).value !== String(S[k])) $(k).value = S[k];
+  const still = S.mode === 'still', hide = (id, off) => $(id).hidden = off; hide('stillPart', !still); hide('movePart', still); hide('fineMove', still); hide('reactPart', S.mode !== 'touch'); hide('handRow', !S.caption.trim()); const cuts = EDITS[S.cam] || S.cam === 21; hide('camPart', still); hide('lifePart', !!media || !(PETALS[S.scene] || S.swap && cuts)); hide('nearRow', [0, 11, 12, 18, 22].includes(S.cam)); hide('camNote', [0, 5, 6, 7, 11, 12, 14, 18, 22].includes(S.cam)); hide('swapRow', !cuts || !!media); hide('depthRow', !S.cam); hide('inkRow', +S.color === 0); hide('ink2Row', +S.color !== 2); hide('charsRow', S.set !== 'own'); hide('turnsRow', !!media);
+  $('modeNote').textContent = MODES[S.mode][1]; $('moveNote').textContent = S.moves.length ? `${S.moves.length} of 3 chosen.` : 'Choose up to three. They play together.'; $('lasts').textContent = `One loop lasts ${+loopTime().toFixed(1)} seconds.`; $('mediaNote').textContent = media ? 'Your picture is in use. Choose a drawing above to go back.' : 'You can also drop or paste one. It stays on this computer.';
+  for (const [id, mode] of [['png', 'still'], ['mp4', 'anim'], ['live', 'touch']]) { $(id).className = mode === S.mode ? 'main' : ''; hide(id, still && mode !== 'still'); }
+  if (isVideo()) { media.playbackRate = S.speed; if (still) { media.pause(); media.currentTime = S.moment * sourceTime(); } else if (media.paused && !busy) media.play().catch(() => {}); }
+  const mark = (at, on) => [...at].forEach(b => b.setAttribute('aria-pressed', on(b.dataset.k))); mark($('modes').children, k => k === S.mode); mark($('groups').children, k => k === group); mark($('scenes').children, k => !media && k === S.scene); mark($('looks').children, k => k === S.look); mark($('moves').querySelectorAll('button'), k => S.moves.includes(+k)); mark($('reacts').children, k => +k === S.react); mark($('lifes').children, k => +k === S.life); mark($('views').children, k => +k === S.view); mark($('cams').querySelectorAll('button'), k => +k === S.cam); $('remix').setAttribute('aria-pressed', S.cam === 21); fit(); remember(slide);
+}
+/** Keeps the steps for Undo and the last settings for the next visit. Quick changes, such as dragging a slider, count as one step. */
+const steps = []; let stepAt = 0;
+function remember(slide) { if (window.WALL) return; const now = JSON.stringify(S), t = performance.now(); if (steps.at(-1) !== now) { if (steps.length > 1 && slide && t - stepAt < 500) steps.pop(); if (steps.at(-1) !== now) steps.push(now); if (steps.length > 80) steps.shift(); stepAt = t; } $('undo').disabled = steps.length < 2; clearTimeout(remember.late); remember.late = setTimeout(() => { try { localStorage.setItem(KEPT, JSON.stringify(S)); localStorage.removeItem('ascii-wallpaper'); } catch {} }, 400); }
+let group = 'Flowers';
+function pictures() {
+  $('scenes').replaceChildren(); for (const k of GROUPS[group]) { const s = SCENES[k], b = chip($('scenes'), k, s.name, () => { media?.pause?.(); media = null; mediaData = ''; S.scene = k; S.zoom = 1; S.panX = S.panY = 0; S.focus = null; if (S.look !== 'words' && s.look !== 'words') { S.look = s.look; Object.assign(S, LOOKS[s.look][1]); } started = performance.now(); say(''); }), c = document.createElement('canvas'); c.width = 132; c.height = 100; b.prepend(c);
+    const small = () => { if (!c.isConnected) return; if (busy) return setTimeout(small, 400); const f = new Field(132, 100); f.clear(); s.draw(f, .2); c.getContext('2d').putImageData(f.still(), 0, 0); f.free(); dirty = true; }; setTimeout(small, 60); }
+}
+function chip(to, k, name, act) { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.append(name); b.onclick = () => { if (!busy) { act(); show(); } }; to.append(b); return b; }
+const any = list => list[floor(Math.random() * list.length)];
+/** A new mix each time. Your words, size and kind of wallpaper stay. */
+function surprise() {
+  if (!media) { group = any(Object.keys(GROUPS)); S.scene = any(GROUPS[group]); pictures(); } S.look = any([...Object.keys(LOOKS), 'words', 'words', 'color', 'color']); Object.assign(S, LOOKS[S.look][1]); S.focus = null; S.zoom = 1; S.panX = S.panY = 0; S.amount = +(.35 + Math.random() * .4).toFixed(2); S.speed = any([.8, 1, 1, 1.3]); S.turns = any([1, 1, 2]); S.pace = 1; S.near = any([4, 6, 8]); S.moment = +(Math.random() * .9).toFixed(2); S.react = 1 + floor(Math.random() * 8);
+  const all = Object.values(MOVES).flatMap(g => Object.keys(g).map(Number)).filter(m => ![5, 11, 17, 22].includes(m)); S.moves = [...new Set([any(all), any(all)])].slice(0, any([1, 1, 2])); S.cam = S.mode === 'touch' ? 0 : any([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 21, 22]); S.life = any([0, 1, 2, 2, 3, 4]); S.swap = Math.random() < .25; S.cut = 1 + floor(Math.random() * 1e6); S.view = S.mode === 'touch' ? any([0, 0, 1, 3, 5]) : 0; started = performance.now();
 }
 function build() {
-  const add = (to, k, name, act) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.append(name); b.onclick = () => { if (!busy) { act(); show(); } }; $(to).append(b); return b; };
-  for (const [k, s] of Object.entries(SCENES)) { const b = add('scenes', k, s.name, () => { media?.pause?.(); media = null; mediaData = ''; S.scene = k; S.zoom = 1; S.panX = S.panY = 0; S.look = s.look; Object.assign(S, LOOKS[s.look][1]); say(''); }), c = document.createElement('canvas'), f = new Field(132, 100); c.width = 132; c.height = 100; b.prepend(c); setTimeout(() => { f.clear(); s.draw(f, .08); c.getContext('2d').putImageData(f.done(), 0, 0); }, 60); }
-  for (const [k, l] of Object.entries(LOOKS)) add('looks', k, l[0], () => { S.look = k; Object.assign(S, l[1]); });
-  MOVES.forEach((m, i) => add('moves', i, m, () => { S.move = i; started = performance.now(); }));
+  for (const [k, m] of Object.entries(MODES)) chip($('modes'), k, m[0], () => { S.mode = k; started = performance.now(); }); for (const k of Object.keys(GROUPS)) chip($('groups'), k, k, () => { group = k; pictures(); });
+  for (const [k, l] of Object.entries(LOOKS)) chip($('looks'), k, l[0], () => { S.look = k; Object.assign(S, l[1]); }); REACTS.forEach((n, i) => i && chip($('reacts'), i, n, () => { S.react = i; }));
+  LIFES.forEach((n, i) => chip($('lifes'), i, n, () => { S.life = i; started = performance.now(); })); VIEWS.forEach((v, i) => chip($('views'), i, v[0], () => { S.view = i; }));
+  for (const [name, list] of Object.entries(CAMSETS)) { const h = document.createElement('h3'), d = document.createElement('div'); h.textContent = name; d.className = 'chips'; $('cams').append(h, d); for (const k of list) chip(d, k, CAMS[k], () => { S.cam = k; started = performance.now(); }); }
+  $('remix').onclick = () => { if (busy) return; S.cam = 21; S.cut = 1 + floor(Math.random() * 1e6); started = performance.now(); show(); };
+  for (const [name, list] of Object.entries(MOVES)) { const h = document.createElement('h3'), d = document.createElement('div'); h.textContent = name; d.className = 'chips'; $('moves').append(h, d); for (const [k, n] of Object.entries(list)) chip(d, k, n, () => { S.moves = S.moves.includes(+k) ? S.moves.filter(m => m !== +k) : [...S.moves, +k].slice(-3); if ([4, 11, 24, 25, 26].includes(+k)) started = performance.now(); }); }
   for (const [k, v] of Object.entries(SETS)) $('set').add(new Option(v[0], k)); SIZES.forEach((s, i) => $('size').add(new Option(s[0], i)));
-  for (const k of Object.keys(SLIDERS)) $(k).oninput = e => { S[k] = +e.target.value; show(); }; for (const k of ['mouse', 'edges', 'invert', 'calm', 'code']) $(k).onchange = e => { S[k] = e.target.checked; show(); };
-  for (const k of ['set', 'ink', 'back', 'words']) $(k).oninput = e => { S[k] = e.target.value; show(); }; for (const k of ['size', 'color']) $(k).onchange = e => { S[k] = +e.target.value; if (k === 'size') S.calm = [5, 6].includes(S.size); show(); };
+  for (const k of Object.keys(SLIDERS)) $(k).oninput = e => { const at = phaseNow(); S[k] = +e.target.value; if (k === 'speed') started = performance.now() - at * loopTime() * 1000; show(true); }; for (const k of TICKS) $(k).onchange = e => { S[k] = e.target.checked; if (k === 'love') wordsLook(); show(); };
+  const wordsLook = () => { if (!wordy()) { S.look = 'words'; Object.assign(S, LOOKS.words[1]); } };
+  for (const k of ['set', 'ink', 'ink2', 'back', 'words', 'names', 'caption', 'chars']) $(k).oninput = e => { S[k] = e.target.value; if (k === 'words' || k === 'names') wordsLook(); show(true); }; for (const k of ['size', 'color', 'hand', 'fps']) $(k).onchange = e => { S[k] = +e.target.value; if (k === 'size') S.calm = [5, 6].includes(S.size); show(); };
+  const back = () => { group = Object.keys(GROUPS).find(g => GROUPS[g].includes(S.scene)); pictures(); show(); };
+  $('surprise').onclick = () => { if (!busy) { surprise(); show(); } }; $('undo').onclick = () => { if (busy || steps.length < 2) return; steps.pop(); Object.assign(S, JSON.parse(steps.at(-1))); back(); }; $('reset').onclick = () => { if (busy) return; media?.pause?.(); media = null; mediaData = ''; Object.assign(S, JSON.parse(JSON.stringify(FRESH))); started = performance.now(); say('Everything is back to the start. Undo brings your settings back.'); back(); };
   $('pick').onclick = () => $('file').click(); $('file').onchange = e => { openFile(e.target.files[0]); e.target.value = ''; }; addEventListener('paste', e => openFile([...e.clipboardData.files][0]));
   addEventListener('dragover', e => { e.preventDefault(); $('stage').classList.add('drop'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) $('stage').classList.remove('drop'); }); addEventListener('drop', e => { e.preventDefault(); $('stage').classList.remove('drop'); openFile(e.dataTransfer.files[0]); });
-  $('png').onclick = () => job('picture', savePng, 'Saved'); $('mp4').onclick = () => job('video', saveMp4, 'Saved'); $('live').onclick = () => job('live wallpaper', saveLive, 'Saved');
+  $('png').onclick = () => job('picture', savePng, 'Saved'); $('mp4').onclick = () => job('video', saveMp4, 'Saved'); $('live').onclick = () => job('live wallpaper', saveLive, 'Saved'); group = Object.keys(GROUPS).find(g => GROUPS[g].includes(S.scene)); if (!window.WALL) pictures();
 }
 let drag = null;
 const spot = e => { const r = out.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
-addEventListener('pointermove', e => { const p = spot(e); pointer = p[0] >= 0 && p[1] >= 0 && p[0] <= W && p[1] <= H ? p : null; if (drag && !busy) { const [sw, sh] = media ? [media.videoWidth || media.width, media.videoHeight || media.height] : [W, H], k = max(W / sw, H / sh) * S.zoom; S.panX = clamp(drag[2] + (p[0] - drag[0]) / k / sw, -1, 1); S.panY = clamp(drag[3] + (p[1] - drag[1]) / k / sh, -1, 1); } });
+addEventListener('pointermove', e => { const p = spot(e); pointer = p[0] >= 0 && p[1] >= 0 && p[0] <= W && p[1] <= H ? p : null; if (drag && !busy) { const [sw, sh] = media ? [media.videoWidth || media.width, media.videoHeight || media.height] : [W, H], k = max(W / sw, H / sh) * S.zoom; S.panX = clamp(drag[2] + (p[0] - drag[0]) / k / sw, -1, 1); S.panY = clamp(drag[3] + (p[1] - drag[1]) / k / sh, -1, 1); dirty = true; } });
+addEventListener('pointerdown', e => { if (e.target === out) tapped = [...spot(e), performance.now()]; });
 document.documentElement.addEventListener('pointerleave', () => pointer = null);
-if (!window.WALL) { out.onpointerdown = e => { drag = [...spot(e), S.panX, S.panY]; out.setPointerCapture(e.pointerId); }; addEventListener('pointerup', () => drag = null); addEventListener('pointercancel', () => drag = null); }
-addEventListener('resize', fit); glc.addEventListener('webglcontextlost', e => e.preventDefault()); glc.addEventListener('webglcontextrestored', program);
+if (!window.WALL) { out.onpointerdown = e => { drag = [...spot(e), S.panX, S.panY]; out.setPointerCapture(e.pointerId); }; out.ondblclick = e => { if (!camNow()) return; const p = spot(e), ah = S.code ? Math.round(H * .64) : H; if (p[1] > ah) return; const v = camera(phaseNow(), W, ah); const spot = onto(v, p[0], p[1], W, ah); if (!spot) return; S.focus = [clamp(spot[0] / W), clamp(spot[1] / ah)]; started = performance.now(); say('The close-up starts there now.'); }; addEventListener('pointerup', () => drag = null); addEventListener('pointercancel', () => drag = null); }
+addEventListener('resize', fit); glc.addEventListener('webglcontextlost', e => e.preventDefault()); glc.addEventListener('webglcontextrestored', () => { program(); if (!window.WALL) pictures(); });
 (async () => {
-  if (!gl) return say('This browser cannot draw the wallpaper. Open the page in Edge or Chrome.'); program(); build();
+  if (!gl) return say('This browser cannot draw the wallpaper. Open the page in Edge or Chrome.'); 
+  try { program(); } catch (e) { return say('This computer could not start the drawing: ' + e.message); } const info = gl.getExtension('WEBGL_debug_renderer_info'), chip = gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER); if (/swiftshader|basic render|llvmpipe|software/i.test(chip)) { soft.k = .5; soft.top = .7; say('No graphics chip found, so the processor draws the preview with less detail. Saved files keep all of it.'); }
+  Object.assign(S, window.WALL ? WALL.set : kept()); build();
   if (window.WALL) { document.body.classList.add('wall'); if (WALL.data) await openUrl(WALL.data, WALL.video).catch(() => {}); } show(); requestAnimationFrame(loop);
 })();
 </script>
