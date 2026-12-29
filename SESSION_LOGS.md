@@ -7,3 +7,12 @@
 - **Fixed on the way:** the preview stopped if the page opened while hidden (size 0); the rose and butterflies took 52 and 67 ms a frame, now 13 and 17; wide pictures gave the subject too few letters.
 - **Checked:** all scenes, looks and movements by eye; scene loops at the seam; photo, video, and wrong files; MP4s with ffprobe and a full decode; live wallpapers and the page itself as plain files in Edge; phone width.
 - **Not checked:** inside Lively Wallpaper (not installed here), on a real phone, 4K video.
+
+## 2026-12-29 20:25 - "I love you" in many languages, flowers, camera
+
+- **Asked for:** reels with readable text, "I love you" in all languages in the shape of flowers, with zoom or pan.
+- **Added:** 187 phrases (`LOVE`), your own phrases in any script, six flowers, five camera moves, a close-up spot chosen by double-click.
+- **How:** whole phrases are drawn on one repeating sheet (`sheet`), because single letters break Bengali, Hindi and Arabic. `camera` gives the zoom and the middle point.
+- **Fixed on the way:** petals looked flat from far away; tulips and close-up text were too dark; black hole, candle and eye were slow with the camera on.
+- **Checked:** every flower near and far, scene loops at the seam, speed at Full HD, own words in Bengali and Arabic, two MP4s, the live wallpaper in Edge.
+- **Not checked:** the phrases with native speakers, Lively Wallpaper, a real phone.
