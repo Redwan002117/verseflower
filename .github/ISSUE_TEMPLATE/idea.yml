@@ -1,0 +1,11 @@
+name: Suggest a feature
+description: A new scene, movement or anything else that would make Verseflower better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to make?
+      description: Say what you want to get, and how you do it now. A link to an example helps.
+    validations:
+      required: true

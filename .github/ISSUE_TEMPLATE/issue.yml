@@ -1,0 +1,15 @@
+name: Question or other issue
+description: Anything that is neither a bug nor an idea
+labels: [question]
+body:
+  - type: textarea
+    id: about
+    attributes:
+      label: What is it about?
+      description: Ask your question, or say what is unclear or missing, also in the README.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried or read so far?
