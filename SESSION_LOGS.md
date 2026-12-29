@@ -29,3 +29,13 @@
 - **Asked for:** speed control.
 - **Changed:** "Loop length" is replaced by a Speed section: "Everything" (`speed`) and "Picture only" (`turns`, whole numbers so loops join).
 - **Checked:** no jump in the preview when the speed changes, loops at the seam at 0, 1, 3 and 6 times, saved length of a scene at 3 times (4 s) and of a 4 s video at 2 times (2 s).
+
+## 2026-12-29 20:55 - Three kinds, many more motions, faster drawing
+
+- **Asked for:** more features and modes, simpler controls, more speed; and whether it works without a graphics card.
+- **Cause of the slowness:** every scene point was placed in JavaScript.
+- **Changed:** scenes are drawn by the graphics chip (`Field`, `SHADES`); 9 new scenes; 23 motions, up to three together; 11 camera moves; 8 mouse reactions; 7 new looks; Still, Animated and Interactive; surprise, undo, start over; remembered settings; 60 frames a second; less detail on slow computers.
+- **Speed at 1920 x 1080, built-in Radeon graphics, ms a frame:** rose 26 to 14, daisies 25 to 14, butterflies 27 to 13, koi 40 to 10, with more detail than before.
+- **Processor only (SwiftShader in headless Edge), frames a second:** rose 24 to 31, sunflower 46, moonlit sea 58.
+- **Checked:** loops of all scenes, motions and cameras; every look and reaction by eye; undo, surprise, start over; own photo and video; MP4 at 30 and 60 with ffprobe; live wallpaper in Edge; phone width.
+- **Not checked:** Lively Wallpaper itself, a real phone, touch, a computer that really has no graphics driver.
