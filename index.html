@@ -71,12 +71,16 @@ progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--pick)}
     <div class="grid" id="scenes"></div>
   </section>
   <section><h2>Look</h2><div class="chips" id="looks"></div></section>
+  <section><h2>Speed</h2>
+    <label>Everything<input type="range" id="speed" min=".4" max="3" step=".1"><output></output></label>
+    <label id="turnsRow">Picture only<input type="range" id="turns" min="0" max="6" step="1"><output></output></label>
+    <p class="note" id="lasts"></p>
+  </section>
   <section><h2>Movement</h2><div class="chips" id="moves"></div>
     <label>Strength<input type="range" id="amount" min="0" max="1" step=".01"><output></output></label>
     <label class="two">Camera<select id="cam"></select></label>
     <label id="nearRow">Closest<input type="range" id="near" min="1.5" max="14" step=".1"><output></output></label>
     <p class="note" id="camNote">Double-click the preview to choose the close-up spot.</p>
-    <label>Loop length<input type="range" id="seconds" min="3" max="20" step="1"><output></output></label>
     <label class="check"><input type="checkbox" id="mouse">React to the mouse (preview and live wallpaper)</label>
   </section>
   <section><h2>Characters</h2>
@@ -295,7 +299,7 @@ const LOOKS = {
 };
 const MOVES = ['Still', 'Shimmer', 'Wave', 'Code rain', 'Appear', 'Glitch', 'Breathe', 'Light sweep'];
 const SIZES = [['This screen', 0, 0], ['Full HD, 1920 × 1080', 1920, 1080], ['2K, 2560 × 1440', 2560, 1440], ['4K, 3840 × 2160', 3840, 2160], ['Two screens, 3840 × 1080', 3840, 1080], ['Android phone, 1080 × 2400', 1080, 2400], ['iPhone, 1290 × 2796', 1290, 2796], ['Reel or story, 1080 × 1920', 1080, 1920], ['Square, 1080 × 1080', 1080, 1080]];
-const S = { scene: 'rose', look: 'words', move: 0, amount: .5, seconds: 12, mouse: true, words: '', names: '', love: true, caption: '', hand: 1, cam: 2, near: 8, focus: null, bright: 0, size: 0, zoom: 1, panX: 0, panY: 0, calm: false, code: false, ink: '#ffffff', ...LOOKS.words[1], ...window.WALL?.set };
+const S = { scene: 'rose', look: 'words', move: 0, amount: .5, speed: 1, turns: 1, mouse: true, words: '', names: '', love: true, caption: '', hand: 1, cam: 2, near: 8, focus: null, bright: 0, size: 0, zoom: 1, panX: 0, panY: 0, calm: false, code: false, ink: '#ffffff', ...LOOKS.words[1], ...window.WALL?.set };
 let W = 1920, H = 1080;
 
 /* ---------- Drawing ---------- */
@@ -403,15 +407,16 @@ let media = null, mediaData = '', level = [0, 1], field = null; // media: an ima
 const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
 const isVideo = () => media instanceof HTMLVideoElement;
 function paint(phase, scale, live) {
+  const own = S.turns ? phase * S.turns % 1 : .3; // The picture may run several whole times in one loop, so the loop still joins.
   const aw = W, ah = S.code ? Math.round(H * .64) : H, vw = max(1, Math.round(aw * scale)), vh = max(1, Math.round(ah * scale));
   if (glc.width !== vw || glc.height !== vh) { glc.width = vw; glc.height = vh; }
   const ratio = SETS[S.set][2], cw = max(4, Math.round(min(W, H * 1.1) / S.cols)), ch = Math.round(cw / ratio); const eye = camera(phase, aw, ah), sharpAt = max(8, cw) * (S.cam ? min(S.near, 6) : 1); letters(Math.round(sharpAt), Math.round(sharpAt / ratio)); if (wordy()) sheet();
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, srcTex); let sw, sh, lv = level, pic = media;
-  if (!media) { const fine = S.cam && !SCENES[S.scene].plain, rows = min(fine ? 460 : 330, max(fine ? 300 : 120, Math.round(ah / ch * 1.7))); const w = Math.round(rows * aw / ah), most = fine ? 820 : 520, tooWide = w > most, fw = tooWide ? most : w, fh = tooWide ? Math.round(most * ah / aw) : rows; if (field?.w !== fw || field.h !== fh) field = new Field(fw, fh); field.clear(); SCENES[S.scene].draw(field, phase); pic = field.done(); sw = fw; sh = fh; lv = [0, .92]; }
+  if (!media) { const fine = S.cam && !SCENES[S.scene].plain, rows = min(fine ? 460 : 330, max(fine ? 300 : 120, Math.round(ah / ch * 1.7))); const w = Math.round(rows * aw / ah), most = fine ? 820 : 520, tooWide = w > most, fw = tooWide ? most : w, fh = tooWide ? Math.round(most * ah / aw) : rows; if (field?.w !== fw || field.h !== fh) field = new Field(fw, fh); field.clear(); SCENES[S.scene].draw(field, own); pic = field.done(); sw = fw; sh = fh; lv = [0, .92]; }
   else { sw = media.videoWidth || media.width; sh = media.videoHeight || media.height; }
   if (!media || isVideo() || srcTex.of !== media) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); srcTex.of = media; }
   const one = (n, v) => gl.uniform1f(loc[n], v), int = (n, v) => gl.uniform1i(loc[n], v), two = (n, a, b) => gl.uniform2f(loc[n], a, b), back = rgb(S.back);
-  gl.viewport(0, 0, vw, vh); int('src', 0); int('atlas', 1); two('view', vw, vh); two('area', aw, ah); two('cell', cw, ch); two('srcSize', sw, sh); two('pan', S.panX, S.panY); two('level', ...lv); one('zoom', S.zoom); one('scale', scale); one('p', phase); one('amount', S.amount);
+  gl.viewport(0, 0, vw, vh); int('src', 0); int('atlas', 1); two('view', vw, vh); two('area', aw, ah); two('cell', cw, ch); two('srcSize', sw, sh); two('pan', S.panX, S.panY); two('level', ...lv); one('zoom', S.zoom); one('scale', scale); one('p', own); one('amount', S.amount);
   for (const n of ['bright', 'contrast', 'sharp', 'glow', 'fill', 'vignette']) one(n, S[n]); one('count', atlasCount); int('one', +S.color); int('invert', +S.invert); int('edges', +S.edges); int('words', +wordy()); int('sheet', 2); gl.uniform3f(loc.cam, ...eye); int('fx', S.move); int('calm', +S.calm); int('flipBack', +(back[0] * .3 + back[1] * .59 + back[2] * .11 > .5));
   gl.uniform3f(loc.ink, ...rgb(S.ink)); gl.uniform3f(loc.back, ...back); const on = live && S.mouse && pointer && pointer[1] < ah; int('pointer', +!!on); two('mouse', ...(on ? [(pointer[0] - aw / 2) / eye[0] + eye[1], (pointer[1] - ah / 2) / eye[0] + eye[2]] : [0, 0]));
   gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -437,14 +442,15 @@ function codePane(phase, scale, top) {
 
 /* ---------- Preview ---------- */
 let pointer = null, busy = false, started = performance.now(), frozen = null;
-const loopTime = () => isVideo() ? min(media.duration || S.seconds, 20) : S.seconds;
+const LOOP = 12, sourceTime = () => isVideo() ? min(media.duration || LOOP, 20) : LOOP, loopTime = () => sourceTime() / S.speed; // Seconds.
+const phaseNow = () => isVideo() ? (media.currentTime / sourceTime()) % 1 : ((performance.now() - started) / 1000 / loopTime()) % 1;
 function fit() {
   const s = SIZES[S.size]; W = s[1]; H = s[2]; if (!W || window.WALL) { const d = window.devicePixelRatio || 1; W = Math.round(((window.WALL ? innerWidth : screen.width) || 1920) * d) & ~1; H = Math.round(((window.WALL ? innerHeight : screen.height) || 1080) * d) & ~1; }
   const box = $('stage'), css = getComputedStyle(box), k = min((box.clientWidth - parseFloat(css.paddingLeft) * 2) / W, (box.clientHeight - parseFloat(css.paddingTop) * 2) / H); out.style.width = W * k + 'px'; out.style.height = H * k + 'px'; fit.scale = k > 0 ? min(1, k * (window.devicePixelRatio || 1)) : 0;
 }
 function loop(now) {
   requestAnimationFrame(loop); if (busy || document.hidden || !fit.scale || now - (loop.last ?? 0) < 30) return; loop.last = now;
-  const len = loopTime() * 1000; try { paint(frozen ?? (isVideo() ? (media.currentTime / loopTime()) % 1 : ((now - started) % len) / len), fit.scale, true); } catch (e) { say('The picture could not be drawn: ' + e.message); busy = true; }
+  try { paint(frozen ?? phaseNow(), fit.scale, true); } catch (e) { say('The picture could not be drawn: ' + e.message); busy = true; }
 }
 const say = t => $('say').textContent = t;
 
@@ -466,7 +472,7 @@ function hand(blob, name) { const a = document.createElement('a'); a.href = URL.
 const called = end => `ascii-${media ? 'photo' : S.scene}-${W}x${H}.${end}`;
 const toBlob = () => new Promise(ok => out.toBlob(ok, 'image/png'));
 /** "Appear" is empty at its start, so a still picture uses the middle of it. */
-async function savePng() { const cam = S.cam; S.cam = cam === 4 ? 4 : 0; const p = S.move === 4 ? .6 : frozen ?? ((performance.now() - started) % (loopTime() * 1000)) / (loopTime() * 1000); paint(p, 1, false); S.cam = cam; const b = await toBlob(); hand(b, called('png')); return b; }
+async function savePng() { const cam = S.cam; S.cam = cam === 4 ? 4 : 0; const p = S.move === 4 ? .6 : frozen ?? phaseNow(), turns = S.turns; if (S.move === 4) S.turns = 1; paint(p, 1, false); S.cam = cam; S.turns = turns; const b = await toBlob(); hand(b, called('png')); return b; }
 /** Puts H.264 frames into an MP4 file. */
 function mp4(frames, config, w, h, fps) {
   const u32 = n => [n >>> 24 & 255, n >>> 16 & 255, n >>> 8 & 255, n & 255], u16 = n => [n >> 8 & 255, n & 255], str = s => [...s].map(c => c.charCodeAt(0)), zero = n => Array(n).fill(0);
@@ -484,7 +490,7 @@ async function saveMp4(fps = 30) {
   if (!config) throw Error('This size is too large for this computer to save as video. Choose a smaller one.');
   const frames = []; let desc, wrong; const enc = new VideoEncoder({ output: (c, m) => { if (m?.decoderConfig?.description) desc = new Uint8Array(m.decoderConfig.description.slice?.(0) ?? m.decoderConfig.description); const data = new Uint8Array(c.byteLength); c.copyTo(data); frames.push({ data, key: c.type === 'key' }); }, error: e => wrong = e }); enc.configure(config);
   if (isVideo()) media.pause();
-  for (let i = 0; i < n; i++) { if (wrong) throw wrong; if (isVideo()) await seek(min(i / fps, media.duration - .01)); paint(i / n, 1, false); const f = new VideoFrame(out, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); enc.encode(f, { keyFrame: i % (fps * 2) === 0 }); f.close(); $('bar').value = i / n; while (enc.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 2)); if (i % 4 === 0) await new Promise(r => setTimeout(r)); }
+  for (let i = 0; i < n; i++) { if (wrong) throw wrong; if (isVideo()) await seek(min(i / fps * S.speed, media.duration - .01)); paint(i / n, 1, false); const f = new VideoFrame(out, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); enc.encode(f, { keyFrame: i % (fps * 2) === 0 }); f.close(); $('bar').value = i / n; while (enc.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 2)); if (i % 4 === 0) await new Promise(r => setTimeout(r)); }
   await enc.flush(); enc.close(); if (wrong) throw wrong; const b = mp4(frames, desc, w, h, fps); hand(b, called('mp4')); return b;
 }
 async function saveLive() {
@@ -498,11 +504,11 @@ async function job(name, work, done) {
 }
 
 /* ---------- Controls ---------- */
-const SLIDERS = { amount: v => Math.round(v * 100), seconds: v => v + ' s', near: v => (+v).toFixed(1) + '×', cols: v => v, bright: v => Math.round(v * 100), contrast: v => (+v).toFixed(2), sharp: v => (+v).toFixed(2), glow: v => Math.round(v * 100), fill: v => Math.round(v * 100), vignette: v => Math.round(v * 100), zoom: v => (+v).toFixed(2) };
+const SLIDERS = { amount: v => Math.round(v * 100), speed: v => (+v).toFixed(1) + '×', turns: v => +v ? v + '×' : 'Still', near: v => (+v).toFixed(1) + '×', cols: v => v, bright: v => Math.round(v * 100), contrast: v => (+v).toFixed(2), sharp: v => (+v).toFixed(2), glow: v => Math.round(v * 100), fill: v => Math.round(v * 100), vignette: v => Math.round(v * 100), zoom: v => (+v).toFixed(2) };
 function show() {
   for (const [k, text] of Object.entries(SLIDERS)) { $(k).value = S[k]; $(k).nextElementSibling.textContent = text(S[k]); }
   for (const k of ['mouse', 'edges', 'invert', 'calm', 'code', 'love']) $(k).checked = S[k]; for (const k of ['set', 'color', 'ink', 'back', 'size', 'words', 'names', 'caption', 'hand', 'cam']) if ($(k).value !== String(S[k])) $(k).value = S[k];
-  $('handRow').hidden = !S.caption.trim(); $('nearRow').hidden = $('camNote').hidden = !S.cam; $('inkRow').hidden = +S.color !== 1; $('seconds').disabled = isVideo();
+  $('handRow').hidden = !S.caption.trim(); $('nearRow').hidden = $('camNote').hidden = !S.cam; $('inkRow').hidden = +S.color !== 1; $('turnsRow').hidden = !!media && !S.move; $('lasts').textContent = `One loop lasts ${+loopTime().toFixed(1)} seconds.${S.cam && !$('turnsRow').hidden ? ' “Picture only” leaves the camera as it is.' : ''}`; if (isVideo()) media.playbackRate = S.speed;
   const mark = (id, on) => [...$(id).children].forEach(b => b.setAttribute('aria-pressed', on(b.dataset.k))); mark('scenes', k => !media && k === S.scene); mark('looks', k => k === S.look); mark('moves', k => +k === S.move); fit();
 }
 function build() {
@@ -511,7 +517,7 @@ function build() {
   for (const [k, l] of Object.entries(LOOKS)) add('looks', k, l[0], () => { S.look = k; Object.assign(S, l[1]); });
   MOVES.forEach((m, i) => add('moves', i, m, () => { S.move = i; started = performance.now(); }));
   for (const [k, v] of Object.entries(SETS)) $('set').add(new Option(v[0], k)); CAMS.forEach((c, i) => $('cam').add(new Option(c, i))); SIZES.forEach((s, i) => $('size').add(new Option(s[0], i)));
-  for (const k of Object.keys(SLIDERS)) $(k).oninput = e => { S[k] = +e.target.value; show(); }; for (const k of ['mouse', 'edges', 'invert', 'calm', 'code', 'love']) $(k).onchange = e => { S[k] = e.target.checked; if (k === 'love') wordsLook(); show(); };
+  for (const k of Object.keys(SLIDERS)) $(k).oninput = e => { const at = phaseNow(); S[k] = +e.target.value; if (k === 'speed') started = performance.now() - at * loopTime() * 1000; show(); }; for (const k of ['mouse', 'edges', 'invert', 'calm', 'code', 'love']) $(k).onchange = e => { S[k] = e.target.checked; if (k === 'love') wordsLook(); show(); };
   const wordsLook = () => { if (!wordy()) { S.look = 'words'; Object.assign(S, LOOKS.words[1]); } };
   for (const k of ['set', 'ink', 'back', 'words', 'names', 'caption']) $(k).oninput = e => { S[k] = e.target.value; if (k === 'words' || k === 'names') wordsLook(); show(); }; for (const k of ['size', 'color', 'cam', 'hand']) $(k).onchange = e => { S[k] = +e.target.value; if (k === 'size') S.calm = [5, 6].includes(S.size); if (k === 'cam') started = performance.now(); show(); };
   $('pick').onclick = () => $('file').click(); $('file').onchange = e => { openFile(e.target.files[0]); e.target.value = ''; }; addEventListener('paste', e => openFile([...e.clipboardData.files][0]));
@@ -522,7 +528,7 @@ let drag = null;
 const spot = e => { const r = out.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
 addEventListener('pointermove', e => { const p = spot(e); pointer = p[0] >= 0 && p[1] >= 0 && p[0] <= W && p[1] <= H ? p : null; if (drag && !busy) { const [sw, sh] = media ? [media.videoWidth || media.width, media.videoHeight || media.height] : [W, H], k = max(W / sw, H / sh) * S.zoom; S.panX = clamp(drag[2] + (p[0] - drag[0]) / k / sw, -1, 1); S.panY = clamp(drag[3] + (p[1] - drag[1]) / k / sh, -1, 1); } });
 document.documentElement.addEventListener('pointerleave', () => pointer = null);
-if (!window.WALL) { out.onpointerdown = e => { drag = [...spot(e), S.panX, S.panY]; out.setPointerCapture(e.pointerId); }; out.ondblclick = e => { if (!S.cam) return; const p = spot(e), ah = S.code ? Math.round(H * .64) : H; if (p[1] > ah) return; const v = camera(((performance.now() - started) / 1000 / loopTime()) % 1, W, ah); S.focus = [((p[0] - W / 2) / v[0] + v[1]) / W, ((p[1] - ah / 2) / v[0] + v[2]) / ah]; started = performance.now(); say('The close-up starts there now.'); }; addEventListener('pointerup', () => drag = null); addEventListener('pointercancel', () => drag = null); }
+if (!window.WALL) { out.onpointerdown = e => { drag = [...spot(e), S.panX, S.panY]; out.setPointerCapture(e.pointerId); }; out.ondblclick = e => { if (!S.cam) return; const p = spot(e), ah = S.code ? Math.round(H * .64) : H; if (p[1] > ah) return; const v = camera(phaseNow(), W, ah); S.focus = [((p[0] - W / 2) / v[0] + v[1]) / W, ((p[1] - ah / 2) / v[0] + v[2]) / ah]; started = performance.now(); say('The close-up starts there now.'); }; addEventListener('pointerup', () => drag = null); addEventListener('pointercancel', () => drag = null); }
 addEventListener('resize', fit); glc.addEventListener('webglcontextlost', e => e.preventDefault()); glc.addEventListener('webglcontextrestored', program);
 (async () => {
   if (!gl) return say('This browser cannot draw the wallpaper. Open the page in Edge or Chrome.'); program(); build();

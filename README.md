@@ -7,6 +7,7 @@ Open `index.html` in Edge or Chrome. Nothing to install, and photos and videos s
 - **Camera:** still, zoom out, pan then zoom out, zoom in, drift close up. Double-click the preview to choose the close-up spot.
 - **Looks:** full color, words and names, ice glow, white on black, terminal, blocks, halftone on paper, outlines.
 - **Movement:** still, shimmer, wave, code rain, appear, glitch, breathe, light sweep. Scene loops join without a jump; a video joins only if it was made to.
+- **Speed:** "Everything" from 0.4 to 3 times (loops of 30 to 4 seconds; also speeds up your own video). "Picture only" runs the picture and its movement up to 6 times per loop, or holds it still, without changing the camera.
 - **Save** a picture (PNG), a video (MP4, 30 frames a second, no sound; the first 20 seconds of a video), or a live wallpaper.
 
 A live wallpaper is one HTML file. In [Lively Wallpaper](https://www.rocksdanister.com/lively/), add it as a new wallpaper.

@@ -23,3 +23,9 @@
 - **Before:** own words were possible, but hidden under Characters.
 - **Added:** a "Your message" section at the top with names, messages, a switch for the "I love you" phrases, and a closing line in three styles. Every third phrase is the user's own when mixed.
 - **Checked:** typing in the page, Bengali names, all three styles, light background, the code panel, an MP4, the live wallpaper in Edge, the loop.
+
+## 2026-12-29 20:45 - Speed
+
+- **Asked for:** speed control.
+- **Changed:** "Loop length" is replaced by a Speed section: "Everything" (`speed`) and "Picture only" (`turns`, whole numbers so loops join).
+- **Checked:** no jump in the preview when the speed changes, loops at the seam at 0, 1, 3 and 6 times, saved length of a scene at 3 times (4 s) and of a 4 s video at 2 times (2 s).
