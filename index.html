@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ASCII wallpaper maker</title>
+<!--WALL-->
+<style>
+:root{--bg:#e9eaec;--panel:#fff;--ink:#17181a;--soft:#5d6167;--line:#d5d7db;--pick:#17181a;--on:#fff;--field:#f3f4f5;font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) 372px;background:var(--bg);color:var(--ink)}
+#stage{display:grid;place-items:center;padding:28px;min-width:0;min-height:0;position:relative}
+#out{display:block;background:#000;border-radius:6px;box-shadow:0 12px 40px #0004;touch-action:none}
+#stage.drop::after{content:"Drop your photo or video";position:absolute;inset:14px;display:grid;place-items:center;border:2px dashed var(--ink);border-radius:12px;background:#ffffffd9;font-size:20px;font-weight:600}
+aside{background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+#scroll{overflow-y:auto;padding:20px 20px 8px;flex:1}
+h1{font-size:19px;line-height:1.2;margin:0 0 16px;font-weight:650}
+section{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
+section:last-child{border:0;margin:0}
+h2{font-size:14px;margin:0 0 10px;font-weight:650}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 12px;min-height:38px;transition:transform 120ms ease-out}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5;cursor:default}
+@media(hover:hover){button:hover:not(:disabled){border-color:var(--soft)}}
+:focus-visible{outline:2px solid #2457d6;outline-offset:2px}
+.main{background:var(--pick);color:var(--on);border-color:var(--pick);font-weight:600}
+.wide{width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.grid button{padding:0 0 6px;overflow:hidden;font-size:12.5px;line-height:1.2}
+.grid canvas{display:block;width:100%;height:78px;background:#000;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:6px 11px;min-height:34px;font-size:13px}
+[aria-pressed=true]{border-color:var(--pick)!important;box-shadow:inset 0 0 0 1px var(--pick)}
+label{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;align-items:center;gap:10px;margin:9px 0;min-height:28px}
+label output{text-align:right;color:var(--soft);font-variant-numeric:tabular-nums}
+label.two{grid-template-columns:104px minmax(0,1fr)}
+label.check{grid-template-columns:20px 1fr;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--pick);margin:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--pick);margin:0}
+input[type=text],select{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);min-height:36px}
+input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
+.note{color:var(--soft);font-size:13px;margin:8px 0 0}
+#save{border-top:1px solid var(--line);padding:14px 20px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#save .wide{grid-column:1/-1}
+#say{grid-column:1/-1;margin:0;min-height:20px;font-size:13px;color:var(--soft)}
+progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--pick)}
+[hidden]{display:none!important}
+.wall{display:block;background:#000;overflow:hidden}.wall aside{display:none}.wall #stage{padding:0;height:100dvh}.wall #out{border-radius:0;box-shadow:none}
+@media(max-width:820px){body{height:auto;display:block}#stage{position:sticky;top:0;height:46dvh;padding:12px;background:var(--bg);z-index:1}aside{border:0;border-top:1px solid var(--line)}#scroll{overflow:visible}}
+</style>
+</head>
+<body>
+<main id="stage"><canvas id="out" aria-label="Preview of the wallpaper"></canvas></main>
+<aside>
+<div id="scroll">
+  <h1>ASCII wallpaper maker</h1>
+  <section>
+    <button class="main wide" id="pick">Choose a photo or video</button>
+    <input type="file" id="file" accept="image/*,video/*" hidden>
+    <p class="note">You can also drop or paste one. It stays on this computer.</p>
+    <div class="grid" id="scenes"></div>
+  </section>
+  <section><h2>Look</h2><div class="chips" id="looks"></div></section>
+  <section><h2>Movement</h2><div class="chips" id="moves"></div>
+    <label>Strength<input type="range" id="amount" min="0" max="1" step=".01"><output></output></label>
+    <label>Loop length<input type="range" id="seconds" min="3" max="15" step="1"><output></output></label>
+    <label class="check"><input type="checkbox" id="mouse">React to the mouse (preview and live wallpaper)</label>
+  </section>
+  <section><h2>Characters</h2>
+    <label class="two">Set<select id="set"></select></label>
+    <label class="two" id="wordsRow">Your words<input type="text" id="words" maxlength="200"></label>
+    <label>Detail<input type="range" id="cols" min="40" max="400" step="2"><output></output></label>
+    <label class="check"><input type="checkbox" id="edges">Trace outlines with / | \ and –</label>
+  </section>
+  <section><h2>Color and light</h2>
+    <label class="two">Color<select id="color"><option value="0">From the picture</option><option value="1">One color</option></select></label>
+    <label class="two" id="inkRow">Letters<input type="color" id="ink"></label>
+    <label class="two">Background<input type="color" id="back"></label>
+    <label>Brightness<input type="range" id="bright" min="-.5" max=".5" step=".01"><output></output></label>
+    <label>Contrast<input type="range" id="contrast" min=".5" max="2.5" step=".01"><output></output></label>
+    <label>Sharpness<input type="range" id="sharp" min="0" max="2" step=".01"><output></output></label>
+    <label>Glow<input type="range" id="glow" min="0" max="1" step=".01"><output></output></label>
+    <label>Fill<input type="range" id="fill" min="0" max="1" step=".01"><output></output></label>
+    <label>Dark edges<input type="range" id="vignette" min="0" max="1" step=".01"><output></output></label>
+    <label class="check"><input type="checkbox" id="invert">Invert light and dark</label>
+  </section>
+  <section><h2>Size and position</h2>
+    <label class="two">Size<select id="size"></select></label>
+    <label>Zoom<input type="range" id="zoom" min=".4" max="4" step=".01"><output></output></label>
+    <p class="note">Drag the preview to move the picture.</p>
+    <label class="check"><input type="checkbox" id="calm">Keep the top calm for a phone's clock</label>
+    <label class="check"><input type="checkbox" id="code">Show the code below, like the reels</label>
+  </section>
+</div>
+<div id="save">
+  <button class="main" id="png">Save picture</button><button class="main" id="mp4">Save video</button>
+  <button class="wide" id="live">Save live wallpaper (for Lively)</button>
+  <progress id="bar" max="1" value="0" hidden></progress>
+  <p id="say" role="status"></p>
+</div>
+</aside>
+<script>
+'use strict';
+const PAGE = document.documentElement.outerHTML; // Taken before anything changes, so a live wallpaper is this same page.
+const $ = id => document.getElementById(id), TAU = Math.PI * 2, { sin, cos, abs, min, max, hypot, atan2, exp, floor, sqrt, PI } = Math;
+const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t, step = (a, b, x) => { x = clamp((x - a) / (b - a)); return x * x * (3 - 2 * x); };
+const rnd = n => { const s = sin(n * 127.1 + 11.7) * 43758.5453; return s - floor(s); };
+
+/* ---------- Scenes. Each draws one frame for a phase from 0 to 1 and ends where it began. ---------- */
+class Field {
+  constructor(w, h) { this.w = w; this.h = h; this.rgb = new Float32Array(w * h * 3); this.z = new Float32Array(w * h); this.img = new ImageData(w, h); }
+  clear() { this.rgb.fill(0); this.z.fill(-1e9); }
+  // y is -1 at the bottom and 1 at the top; x uses the same scale. Wide enough pictures keep the subject whole.
+  get unit() { return min(this.h / 2, this.w / 1.86); }
+  dot(x, y, z, r, g, b, size = 1, add = false) {
+    const k = 3.4 / (3.4 - z), u = this.unit, px = this.w / 2 + x * k * u, py = this.h / 2 - y * k * u, s = max(1, size * k * u / 130), x0 = floor(px - s / 2 + .5), y0 = floor(py - s / 2 + .5), n = max(1, Math.round(s));
+    for (let j = y0; j < y0 + n; j++) { if (j < 0 || j >= this.h) continue; for (let i = x0; i < x0 + n; i++) {
+      if (i < 0 || i >= this.w) continue; const at = j * this.w + i, c = at * 3;
+      if (add) { this.rgb[c] += r; this.rgb[c + 1] += g; this.rgb[c + 2] += b; }
+      else if (z >= this.z[at]) { this.z[at] = z; this.rgb[c] = r; this.rgb[c + 1] = g; this.rgb[c + 2] = b; }
+    } }
+  }
+  each(paint) { const u = this.unit, o = [0, 0, 0]; for (let j = 0, c = 0; j < this.h; j++) for (let i = 0; i < this.w; i++, c += 3) { o[0] = o[1] = o[2] = 0; paint((i + .5 - this.w / 2) / u, (this.h / 2 - j - .5) / u, o); this.rgb[c] += o[0]; this.rgb[c + 1] += o[1]; this.rgb[c + 2] += o[2]; } }
+  mesh(m, ry, rx = 0, o = {}) {
+    const { x = 0, y = 0, z = 0, scale = 1, size = 1.6, light = [.45, .6, .66], shine = .25, soft = .16 } = o, cy = cos(ry), sy = sin(ry), cx = cos(rx), sx = sin(rx);
+    const { w, h, rgb, z: depth } = this, u = this.unit, [lx, ly, lz] = light;
+    for (let i = 0; i < m.length; i += 9) { // Written out in full: this runs for up to 200,000 points a frame.
+      const X = m[i] * cy + m[i + 2] * sy, Z = m[i + 2] * cy - m[i] * sy, pz = (m[i + 1] * sx + Z * cx) * scale + z, k = 3.4 / (3.4 - pz) * u;
+      const px = w / 2 + (X * scale + x) * k, py = h / 2 - ((m[i + 1] * cx - Z * sx) * scale + y) * k, side = max(1, size * k / 130), n = Math.round(side), x0 = floor(px - side / 2 + .5), y0 = floor(py - side / 2 + .5);
+      let lit = -1, h2 = 0;
+      for (let q = max(0, y0); q < min(h, y0 + n); q++) for (let j = max(0, x0); j < min(w, x0 + n); j++) {
+        const at = q * w + j; if (pz < depth[at]) continue;
+        if (lit < 0) { const N = m[i + 3] * cy + m[i + 5] * sy, M = m[i + 5] * cy - m[i + 3] * sy, ny = m[i + 4] * cx - M * sx, nz = m[i + 4] * sx + M * cx, d = max(0, (N * lx + ny * ly + nz * lz) * (nz < 0 ? -1 : 1)), d4 = d * d * d * d; lit = soft + (1 - soft) * d; h2 = shine * d4 * d4 * d4; }
+        depth[at] = pz; rgb[at * 3] = m[i + 6] * lit + h2; rgb[at * 3 + 1] = m[i + 7] * lit + h2; rgb[at * 3 + 2] = m[i + 8] * lit + h2;
+      }
+    }
+  }
+  done() { const d = this.img.data; for (let i = 0, c = 0; i < d.length; i += 4, c += 3) { d[i] = this.rgb[c] * 255; d[i + 1] = this.rgb[c + 1] * 255; d[i + 2] = this.rgb[c + 2] * 255; d[i + 3] = 255; } return this.img; }
+}
+/** Points with normals and colors on a surface given by u and v from 0 to 1. */
+function surface(nu, nv, at, color) {
+  const m = new Float32Array(nu * nv * 9), e = 1e-3; let k = 0;
+  for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+    const u = (i + .5) / nu, v = (j + .5) / nv, p = at(u, v), a = at(u + e, v), b = at(u, v + e), A = a.map((q, n) => q - p[n]), B = b.map((q, n) => q - p[n]);
+    const n = [A[1] * B[2] - A[2] * B[1], A[2] * B[0] - A[0] * B[2], A[0] * B[1] - A[1] * B[0]], l = hypot(...n) || 1;
+    m.set([...p, n[0] / l, n[1] / l, n[2] / l, ...color(u, v, p)], k); k += 9;
+  }
+  return m;
+}
+const join = (...parts) => { const m = new Float32Array(parts.reduce((n, p) => n + p.length, 0)); let k = 0; for (const p of parts) { m.set(p, k); k += p.length; } return m; };
+const tube = (path, r, color, nu = 160, nv = 14) => surface(nu, nv, (u, v) => { const p = path(u), a = v * TAU; return [p[0] + cos(a) * r, p[1], p[2] + sin(a) * r]; }, color);
+const once = make => { let kept; return () => kept ??= make(); };
+function stars(f, p, count, seed, tint = [.6, .65, .75]) { const wide = f.w / f.unit / 2, high = f.h / f.unit / 2; for (let i = 0; i < count; i++) { const l = .25 + .55 * (.5 + .5 * sin(TAU * (p * (1 + i % 3) + rnd(i + seed)))); f.dot((rnd(i * 3 + seed) * 2 - 1) * wide, (rnd(i * 7 + seed) * 2 - 1) * high, 0, tint[0] * l, tint[1] * l, tint[2] * l, .1, true); } }
+
+const roseMesh = once(() => {
+  const petals = surface(110, 1900, (u, v) => {
+    const t = -TAU + v * 17 * PI, phi = PI / 2 * exp(-t / (8 * PI)), turn = ((3.6 * t) % TAU + TAU) % TAU, X = 1 - .5 * (1.25 * (1 - turn / PI) ** 2 - .25) ** 2, y = 1.95653 * u * u * (1.27689 * u - 1) ** 2 * sin(phi), r = X * (u * sin(phi) + y * cos(phi));
+    return [r * sin(t) * .72, X * (u * cos(phi) - y * sin(phi)) * .72 + .2, r * cos(t) * .72];
+  }, (u, v) => { const l = .1 + 1.05 * u ** 3, warm = u ** 8; return [l, .02 + .3 * warm, .05 + .3 * warm]; });
+  const green = (u, v) => [.12, .42 + .2 * v, .16], stem = u => [.06 * sin(u * 3), -.3 - u * .76, .05 * sin(u * 2)];
+  const leaf = (side, y) => surface(70, 40, (u, v) => { const w = sin(PI * u) ** .8 * .15 * (v * 2 - 1); return [side * (u * .52), y + .2 * sin(u * 2) + abs(w) * .3, w]; }, (u, v) => { const l = abs(v - .5) < .05 ? .45 : 1; return [.1 * l, (.5 + .2 * u) * l, .17 * l]; });
+  return join(petals, tube(stem, .024, green), leaf(1, -.7), leaf(-1, -.84));
+});
+const heartMesh = once(() => surface(340, 150, (u, v) => { const t = u * TAU, a = (v - .5) * PI, s = cos(a); return [16 * sin(t) ** 3 / 19 * s, (13 * cos(t) - 5 * cos(2 * t) - 2 * cos(3 * t) - cos(4 * t)) / 19 * s + .08, .38 * sin(a)]; }, () => [1, .16, .36]));
+const treeMesh = once(() => {
+  const parts = [surface(300, 330, (u, v) => { const y = 1 - v * 1.6, layer = (v * 6) % 1, r = (.06 + v * .5) * (.62 + .38 * layer) * (1 + .1 * sin(u * TAU * 18 + v * 60)); return [cos(u * TAU) * r, y - .16 - layer * .03, sin(u * TAU) * r]; }, (u, v) => { const l = .45 + .55 * ((v * 6) % 1), n = .7 + .3 * rnd(floor(u * 300) + floor(v * 330) * 301); return [.06 * l, .5 * l * n, .2 * l * n]; }), tube(u => [0, -.75 - u * .2, 0], .07, () => [.4, .22, .1], 40, 40)];
+  return join(...parts);
+});
+const wing = big => surface(150, 110, (u, v) => {
+  const t = u * 2 - 1, a = big ? .78 + t * .72 : -.78 + t * .74, long = big ? .55 + .42 * exp(-(((a - .82) / .42) ** 2)) - .03 * cos(t * 14) : .42 + .24 * exp(-(((a + .85) / .5) ** 2)) + .025 * cos(t * 16);
+  return [.03 + v * long * cos(a), v * long * sin(a) + (big ? .04 : -.02), .06 * sin(v * 2.6)];
+}, (u, v) => { const vein = abs(((u * 7) % 1) - .5) > .43 && v > .25, rim = step(.72, .84, v + .06 * cos(u * 44)), dot = v > .87 && v < .95 && abs(((u * 11) % 1) - .5) < .2, l = vein ? .4 : .75 + .5 * v; return dot ? [.9, 1.05, 1.2] : [mix(.1, .015, rim) * l, mix(.55, .03, rim) * l, mix(1.35, .09, rim) * l]; });
+const blueWing = once(() => join(wing(true), wing(false)));
+const wingBody = once(() => surface(60, 24, (u, v) => { const r = .035 * sin(PI * u) ** .5; return [cos(v * TAU) * r, .32 - u * .7, sin(v * TAU) * r]; }, () => [.5, .55, .7]));
+
+const SCENES = {
+  rose: { name: 'Rose', look: 'color', draw(f, p) { stars(f, p, 34, 5, [.5, .5, .55]); f.mesh(roseMesh(), p * TAU, .62 + .06 * sin(p * TAU), { y: .1, scale: .9, size: 1.5, soft: .3, shine: .12 }); } },
+  hole: { name: 'Black hole', look: 'color', draw(f, p) {
+    stars(f, p, 120, 9);
+    const gas = (a, r) => .62 + .2 * sin(5 * a - TAU * 2 * p + r * 26) + .16 * sin(9 * a - TAU * 3 * p - r * 41) + .12 * sin(2 * a - TAU * p + r * 70);
+    f.each((x0, y0, o) => {
+      const x = x0 * .98 + y0 * .2, y = y0 * .98 - x0 * .2, r = hypot(x, y), q = y / .2, d = hypot(x, q), a = atan2(q, x), side = 1 - .42 * clamp(x, -1, 1); let l = 0, hot = 0;
+      if (r > .33) { const halo = exp(-(((r - .42) / .055) ** 2)) * (.5 + .4 * abs(y) / r) * gas(atan2(y, x), r); l += halo * 1.1; hot = halo; l += exp(-(((r - .345) / .012) ** 2)) * .9; }
+      if (r > .33 || y < 0) { const disk = step(.42, .56, d) * (1 - step(.75, 1.38, d)) * gas(a, d); if (disk > .02) { l = max(l * .5, 0) + disk * 1.25; hot = 1.3 - d * .7; } }
+      l *= side; o[0] = l * 1.1; o[1] = l * (.42 + .4 * clamp(hot)); o[2] = l * (.12 + .42 * clamp(hot) ** 2);
+    }); } },
+  jelly: { name: 'Jellyfish', look: 'ice', draw(f, p) {
+    const beat = sin(TAU * p * 2), up = .1 + .06 * sin(TAU * p * 2 - .9), sway = .06 * sin(TAU * p), glow = (x, y, z, l, s = 1) => f.dot(x, y, z, .3 * l, 1.05 * l, 1.9 * l, s, true);
+    stars(f, p, 40, 21, [.1, .35, .6]);
+    for (let i = 0; i < 90; i++) for (let j = 0; j < 150; j++) { const a = i / 90 * TAU + p * TAU / 9, v = j / 149, th = v * 1.75, w = .52 * (1 - .13 * beat * v), r = sin(th) * w * (1 + .035 * sin(a * 9) * v), z = sin(a) * r, y = up + .28 + cos(th) * .44, rim = 1 - abs(sin(a)) * .72; glow(cos(a) * r + sway, y, z, .045 + .11 * rim * v + (i % 10 === 0 ? .16 * v : 0) + (v > .97 ? .2 : 0)); }
+    for (let t = 0; t < 26; t++) { const a = t / 26 * TAU, long = .8 + .4 * rnd(t + 3); for (let j = 0; j < 130; j++) { const v = j / 129, wave = sin(TAU * (v * 1.6 - p * 2) + t * 1.7) * .09 * v; glow(cos(a) * .48 * (1 - v * .25) + wave + sway * (1 - v), up + .2 - v * long, sin(a) * .42, .34 * (1 - v) ** .7 + .04); } }
+    for (let t = 0; t < 5; t++) for (let j = 0; j < 160; j++) { const v = j / 159, c = (t - 2) * .075, w = .05 * (1 - v) + .008; for (let k = -3; k <= 3; k++) glow(c + k / 3 * w * sin(v * 24 + t) + .07 * v * sin(TAU * (v * 1.2 - p * 2) + t) + sway, up + .3 - v * .82, 0, .17 * (1 - v)); } } },
+  koi: { name: 'Koi', look: 'color', draw(f, p) {
+    for (let i = 0; i < 5; i++) { const q = (p + i / 5) % 1, r = .15 + q * 1.1; for (let k = 0; k < 500; k++) { const a = k / 500 * TAU; f.dot(cos(a) * r, sin(a) * r, -.6, .02 * (1 - q), .09 * (1 - q), .12 * (1 - q), 1, true); } }
+    const body = s => .135 * sin(PI * clamp(s / .8) ** .55) ** .75 * (1 - .25 * s) + .012;
+    for (const [turn, seed, tone] of [[0, 1, [1, .36, .05]], [.5, 40, [1, .66, .18]]]) {
+      const place = (s, far, z, c, l, size = 1.3) => { const wag = sin(TAU * (p * 5 - s * 1.1)) * .07 * s * s, a = TAU * (p + turn) - s * 1.5, R = .56 + wag + far; f.dot(cos(a) * R, sin(a) * R, z, c[0] * l, c[1] * l, c[2] * l, size); }, white = [1, .94, .86];
+      for (let i = 0; i < 240; i++) { const s = i / 239 * .8, w = body(s); for (let j = -40; j <= 40; j++) { const v = j / 40, patch = sin(s * 15 + seed) + sin(v * 2.4 + s * 8 + seed * 2) > .2, scale = .84 + .16 * sin(s * 130 + (j & 4 ? PI : 0)), eye = abs(s - .07) < .014 && abs(abs(v) - .66) < .16; place(s, v * w, .1 + (1 - v * v) * .1, eye ? [.02, .02, .02] : patch ? tone : white, (.35 + .75 * sqrt(1 - v * v * .96)) * scale); } }
+      for (let i = 0; i < 90; i++) { const q = i / 89, s = .77 + q * .3, w = .03 + q * .17; for (let j = -36; j <= 36; j++) { const v = j / 36; if (abs(v) < q * .55 - .1 || abs(v) > 1.02 - q * q * .2) continue; place(s, v * w, .08, white, (.35 + .4 * abs(sin(v * 20))) * (1 - q * .45)); } }
+      for (const side of [-1, 1]) for (const [at, long] of [[.2, .17], [.52, .09]]) for (let i = 0; i < 60; i++) { const q = i / 59; for (let j = 0; j < 40; j++) { const v = j / 39; place(at + q * .1 + v * .09 * q, side * (body(at) * .85 + q * long * (1 - v * .45)), .07, mixed(tone, white, q), .32 + .35 * abs(sin(v * 14))); } }
+    } } },
+  fly: { name: 'Butterflies', look: 'color', draw(f, p) {
+    stars(f, p, 30, 77, [.2, .4, .7]);
+    for (const [x, y, z, s, beats, seed] of [[0, .04, .2, .92, 4, 0], [-.52, .62, -.9, .36, 6, 2], [.56, -.6, -.7, .4, 5, 4], [.5, .68, -1.3, .28, 6, 1], [-.56, -.66, -1.1, .3, 5, 3]]) {
+      const flap = .42 + .5 * sin(TAU * (p * beats) + seed), o = { x: x + .04 * sin(TAU * p + seed), y: y + .035 * sin(TAU * p * 2 + seed), z, scale: s, size: 1.7 * sqrt(s), shine: .2, soft: .5 }, face = .25 * sin(TAU * p + seed);
+      const right = blueWing(), left = flipped(); f.mesh(right, face - flap, .3, o); f.mesh(left, face + flap, .3, o); f.mesh(wingBody(), face, .3, o); } } },
+  heart: { name: 'Heart', look: 'words', draw(f, p) { stars(f, p, 60, 31, [.7, .15, .3]); const b = (p * 4) % 1, beat = 1 + .05 * exp(-(((b - .12) / .06) ** 2)) + .035 * exp(-(((b - .34) / .07) ** 2)); f.mesh(heartMesh(), .55 * sin(TAU * p), .05, { scale: .88 * beat, size: 1.7, shine: .35 }); } },
+  tree: { name: 'Christmas tree', look: 'color', draw(f, p) {
+    f.mesh(treeMesh(), p * TAU / 6 * 6, .1, { size: 1.5, y: .02 });
+    const lights = [[1, .25, .2], [1, .8, .25], [.3, .65, 1], [1, .45, .8]];
+    for (let i = 0; i < 110; i++) { const v = .05 + .93 * i / 110, a = i * 2.39996 + p * TAU, r = (.08 + v * .5) * 1.0, z = sin(a) * r, c = lights[i % 4], l = .55 + .6 * (.5 + .5 * sin(TAU * (p * (2 + i % 3) + rnd(i)))); f.dot(cos(a) * r, .86 - v * 1.6 + z * .1, z + .03, c[0] * l, c[1] * l, c[2] * l, 4); }
+    for (let k = 0; k < 900; k++) { const a = k / 900 * TAU, r = .085 * (.5 + .5 * abs(cos(a * 2.5 + PI / 2))) * sqrt(rnd(k)); f.dot(r * sin(a), .93 + r * cos(a), .3, 1.1, .86, .3, 1.4); }
+    const wide = f.w / f.unit / 2, high = f.h / f.unit / 2; for (let i = 0; i < 170; i++) { const y = high - ((rnd(i) + p * (1 + i % 2)) % 1) * 2 * high, x = (rnd(i + 500) * 2 - 1) * wide + .05 * sin(TAU * (p * 2 + rnd(i + 9))); f.dot(x, y, .8 * rnd(i + 70) - .4, .75, .8, .9, .9); } } },
+  candle: { name: 'Candle', look: 'color', draw(f, p) {
+    const w = (n, k) => sin(TAU * (p * n) + k), lean = .025 * w(2, 0) + .018 * w(5, 1) + .01 * w(9, 2), tall = .6 + .035 * w(3, 1) + .025 * w(7, 0);
+    f.each((x, y, o) => {
+      const g = exp(-(x * x * 2.2 + (y - .16) ** 2 * 1.7)) * (.17 + .02 * w(6, 1)); o[0] = g; o[1] = g * .48; o[2] = g * .12;
+      const t = (y + .12) / tall; if (t > 0 && t < 1) { const c = lean * t * t * 5 + .012 * sin(TAU * (t * 1.5 - p * 4)) * t, wide = .15 * sin(PI * t ** .55) ** .9 * (1 - t * .32) + .001, d = abs(x - c) / wide; if (d < 1) { const l = (1 - d * d) ** .55, blue = step(.2, 0, t); o[0] = mix(l * 1.15, .15 * l, blue); o[1] = mix(l * (.95 - .45 * d - .22 * t), .35 * l, blue); o[2] = mix(l * max(0, .55 - d * .7 - t * .35), .95 * l, blue); } }
+      if (abs(x) < .009 && y > -.2 && y < -.05) { o[0] = .35; o[1] = .15; o[2] = .05; }
+      const top = -.2 + .035 * cos(x * 9) * step(0, .2, abs(x)), drip = (x > .1 && x < .16) || (x > -.19 && x < -.14) ? .012 : 0; if (abs(x) < .23 + drip * .4 && y < top && y > -.95) { const s = sqrt(max(0, 1 - (x / .25) ** 2)), lit = exp((y - top) * 2.4) * (.92 + .05 * w(6, 1)), l = (.22 + .78 * lit) * (.3 + .7 * s) + drip * 9; o[0] = l; o[1] = l * (.62 + .2 * lit); o[2] = l * (.4 + .12 * lit); }
+    }); } },
+  eye: { name: 'Eye', look: 'color', draw(f, p) {
+    const blink = exp(-(((p - .5) / .022) ** 2)), open = 1 - blink, lx = .055 * (step(.15, .2, p) - step(.4, .45, p) - step(.62, .67, p) + step(.86, .91, p)), pupil = .125 + .012 * sin(TAU * p * 2);
+    f.each((x, y, o) => {
+      const s = x / .74, lid = max(0, 1 - s * s), upper = .43 * lid ** .72 * open - .03 * s, lower = -.27 * lid ** .8 * (.4 + .6 * open), inside = y < upper && y > lower && abs(s) < 1;
+      if (inside) { const X = x - lx, Y = y - .06, r = hypot(X, Y), a = atan2(Y, X), shade = .42 + .58 * step(0, .2, upper - y); let c = [.8, .72, .68].map(v => v * (1 - .45 * s * s) * .8);
+        if (r < .325) { const n = .5 + .22 * sin(a * 37 + r * 20) + .18 * sin(a * 61 - r * 33) + .14 * sin(a * 17 + 2), t = (r - pupil) / (.325 - pupil), l = (.35 + .85 * n) * (1 - .75 * step(.78, 1, t)); c = [mix(.95, .22, t) * l, mix(.55, .5, t) * l, mix(.16, .52, t) * l]; if (r < pupil) c = [.01, .01, .012]; }
+        const g = hypot(X + .1, Y - .12), g2 = hypot(X - .09, Y + .1); if (g < .045) c = [1.1, 1.1, 1.1]; else if (g2 < .02) c = [.7, .7, .75]; for (let i = 0; i < 3; i++) o[i] = c[i] * shade; }
+      else { const above = y - upper, below = lower - y, fall = exp(-(x * x * .9 + y * y * 1.6)), crease = exp(-(((above - .13) / .022) ** 2)) * step(1.15, .6, abs(s)); let l = .52 * fall * (.85 + .1 * sin(x * 60) * sin(y * 55)); l *= 1 - .7 * crease; if (above > 0 && above < .035 || below > 0 && below < .012) l *= .15;
+        if (abs(s) < 1.12 && above > 0) { const k = (x + above * x * -.9) * 25, lash = abs(k - Math.round(k)), long = .17 * (.6 + .4 * rnd(Math.round(k) + 60)); if (above < long && lash < .2 * (1 - above / long)) l *= .1; }
+        o[0] = l * 1.0; o[1] = l * .66; o[2] = l * .52; const brow = y - (.76 - .28 * (x + .1) ** 2); if (abs(brow) < .07 * step(1, .5, abs(x)) && sin(x * 150 + y * 90) > -.35) { o[0] *= .22; o[1] *= .2; o[2] *= .2; } }
+    }); } },
+};
+const mixed = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
+const flipped = once(() => { const m = blueWing().slice(); for (let i = 0; i < m.length; i += 9) { m[i] *= -1; m[i + 3] *= -1; } return m; });
+
+/* ---------- Settings ---------- */
+const SETS = { detailed: ['Detailed', ` .'\`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$`, .6], classic: ['Classic', ' .:-=+*#%@', .6], letters: ['Your words', '', .6], blocks: ['Blocks', ' ░▒▓█', .6], dots: ['Dots', 'dots', 1], squares: ['Squares', 'squares', 1], binary: ['0 and 1', ' 01', .6], japanese: ['Japanese', ' ノハミヒウシナモニサワツオリアホテマケメエカキムユラセネスタヌヘ', 1] };
+const LOOKS = {
+  color: ['Full color', { set: 'detailed', color: 0, back: '#000000', glow: .35, fill: 0, contrast: 1.15, sharp: .7, vignette: .15, invert: false, edges: false, cols: 200 }],
+  words: ['Made of words', { set: 'letters', color: 0, back: '#000000', glow: .4, fill: 0, contrast: 1.2, sharp: .5, vignette: .1, invert: false, edges: false, cols: 170 }],
+  ice: ['Ice glow', { set: 'classic', color: 1, ink: '#5cc8ff', back: '#00040c', glow: .8, fill: 0, contrast: 1.2, sharp: .5, vignette: .2, invert: false, edges: false, cols: 190 }],
+  white: ['White on black', { set: 'detailed', color: 1, ink: '#f2f2f2', back: '#000000', glow: .15, fill: 0, contrast: 1.3, sharp: .9, vignette: .1, invert: false, edges: false, cols: 210 }],
+  green: ['Terminal', { set: 'japanese', color: 1, ink: '#38f58a', back: '#000703', glow: .55, fill: 0, contrast: 1.25, sharp: .6, vignette: .2, invert: false, edges: false, cols: 130 }],
+  block: ['Blocks', { set: 'squares', color: 0, back: '#050507', glow: .2, fill: .25, contrast: 1.15, sharp: .4, vignette: .1, invert: false, edges: false, cols: 120 }],
+  paper: ['Halftone on paper', { set: 'dots', color: 1, ink: '#0b7f88', back: '#f8eef3', glow: 0, fill: 0, contrast: 1.15, sharp: .4, vignette: 0, invert: false, edges: false, cols: 150 }],
+  lines: ['Outlines', { set: 'classic', color: 0, back: '#000000', glow: .3, fill: 0, contrast: 1.2, sharp: 1, vignette: .1, invert: false, edges: true, cols: 170 }],
+};
+const MOVES = ['Still', 'Shimmer', 'Wave', 'Code rain', 'Appear', 'Glitch', 'Breathe', 'Light sweep'];
+const SIZES = [['This screen', 0, 0], ['Full HD, 1920 × 1080', 1920, 1080], ['2K, 2560 × 1440', 2560, 1440], ['4K, 3840 × 2160', 3840, 2160], ['Two screens, 3840 × 1080', 3840, 1080], ['Android phone, 1080 × 2400', 1080, 2400], ['iPhone, 1290 × 2796', 1290, 2796], ['Reel or story, 1080 × 1920', 1080, 1920], ['Square, 1080 × 1080', 1080, 1080]];
+const S = { scene: 'rose', look: 'color', move: 1, amount: .5, seconds: 8, mouse: true, words: 'i love you  ti amo  je t’aime  te quiero  ', bright: 0, size: 0, zoom: 1, panX: 0, panY: 0, calm: false, code: false, ink: '#ffffff', ...LOOKS.color[1], ...window.WALL?.set };
+let W = 1920, H = 1080;
+
+/* ---------- Drawing ---------- */
+const glc = document.createElement('canvas'), gl = glc.getContext('webgl2', { preserveDrawingBuffer: true, antialias: false, alpha: false }), out = $('out'), ctx = out.getContext('2d', { alpha: false });
+const FRAME = `#version 300 es
+precision highp float; precision highp int;
+uniform sampler2D src, atlas; uniform vec2 view, area, cell, srcSize, pan, level, mouse; uniform float zoom, scale, p, amount, bright, contrast, sharp, glow, fill, vignette, count; uniform vec3 ink, back; uniform int one, invert, edges, words, wordsLong, fx, calm, flipBack, pointer; out vec4 color;
+const float TAU = 6.2831853;
+float hash(vec2 v){ vec3 q = fract(vec3(v.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+vec2 place(vec2 px){ float k = max(area.x / srcSize.x, area.y / srcSize.y) * zoom; return (px - area * .5) / k / srcSize + .5 - pan; }
+vec3 look(vec2 px, float lod){ vec2 u = place(px); vec2 in01 = step(vec2(0.), u) * step(u, vec2(1.)); return textureLod(src, u, lod).rgb * in01.x * in01.y; }
+float lum(vec3 c){ return dot(c, vec3(.299, .587, .114)); }
+float glyph(float g, vec2 f){ return texture(atlas, vec2((g + clamp(f.x, .01, .99)) / (count + 4.), f.y)).r; }
+void main(){
+  vec2 px = vec2(gl_FragCoord.x, view.y - gl_FragCoord.y) / scale, grid = floor(area / cell), shift = (area - grid * cell) * .5;
+  if (pointer == 1) { vec2 d = px - mouse; float r = area.y * .16, k = exp(-dot(d, d) / (r * r)); px -= normalize(d + .001) * k * r * .28; }
+  vec2 id = floor((px - shift) / cell), f = fract((px - shift) / cell), at = (id + .5) * cell + shift, uv = at / area; float h = hash(id), a = amount, boost = 1., show = 1., swap = 0.;
+  if (fx == 1) { float w = sin(TAU * (p * (1. + floor(h * 3.)) + hash(id + 7.))); boost += w * .45 * a; swap = step(.82, w * hash(id + 3.)) * a; }
+  if (fx == 2) at += vec2(sin(TAU * (p * 2. + uv.y * 3.)), cos(TAU * (p + uv.x * 2.))) * area.y * .022 * a;
+  if (fx == 3) { float s = 1. + floor(hash(vec2(id.x, 1.)) * 3.), t = fract(p * s + hash(vec2(id.x, 5.)) - uv.y); t = 1. - t; float tail = pow(1. - fract(1. - t), 3.); boost = mix(1., .32 + tail * 1.9, a); swap = step(.9, tail) + step(.985, hash(id + floor(p * 40.))); }
+  if (fx == 4) { float inn = smoothstep(h * .32, h * .32 + .1, p + .02), gone = 1. - smoothstep(.88 + h * .08, .92 + h * .08, p); show = inn * gone; swap = 1. - step(.98, show); boost = 1. + (1. - show) * a; at += (vec2(h, hash(id + 2.)) - .5) * area.y * .12 * (1. - show) * a; }
+  if (fx == 5) { float k = floor(p * 48.), on = step(.8, hash(vec2(k, 3.))) , row = floor(id.y / 5.); at.x += (hash(vec2(row, k)) - .5) * area.x * .13 * a * on * step(.55, hash(vec2(row, k + 9.))); swap = on * step(.94, h) ; }
+  if (fx == 6) { float z = 1. + .07 * a * (.5 - .5 * cos(TAU * p)); at = (at - area * .5) / z + area * .5 + vec2(sin(TAU * p), .5 * sin(TAU * p * 2.)) * area.y * .008 * a; }
+  if (fx == 7) { float s = fract(p) * 1.8 - .4, d = (uv.x + uv.y * .5) / 1.5 - s; boost = 1. - .35 * a + 1.5 * a * exp(-d * d * 90.); }
+  float k = max(area.x / srcSize.x, area.y / srcSize.y) * zoom, lod = max(0., log2(sqrt(cell.x * cell.y) / k) - .3);
+  vec3 c = look(at, lod), wide = look(at, lod + 2.5); c += (c - wide) * sharp;
+  if (fx == 5 && a > 0.) { float on = step(.8, hash(vec2(floor(p * 48.), 3.))); c.r = mix(c.r, look(at + vec2(cell.x * 3., 0.), lod).r, on * a); }
+  c = (c - level.x) / max(.05, level.y - level.x); float v = clamp((lum(c) - .5) * contrast + .5 + bright, 0., 1.); float was = max(lum(c), .001);
+  vec2 e = uv - .5; float edge = 1. - vignette * smoothstep(.22, .62, length(e * vec2(1.05, 1.)));
+  if (invert == 1) v = 1. - v;
+  float quiet = calm == 1 ? mix(.3, 1., smoothstep(.2, .32, uv.y)) : 1.;
+  v = pow(v, .8); float dimming = clamp(edge * quiet * boost, 0., 2.), lit = clamp(v * dimming, 0., 1.);
+  if (flipBack == 1) lit = clamp((1. - v) * dimming, 0., 1.) * step(.004, lum(wide) + lum(c) * .5);
+  vec3 tint = one == 1 ? ink : clamp(max(c, 0.) * (v / was), 0., 1.6);
+  if (one == 0) tint = tint / max(.001, max(tint.r, max(tint.g, tint.b))) * mix(.3, 1.15, pow(lit, .45));
+  else if (flipBack == 0) tint *= mix(.35, 1.15, pow(lit, .7));
+  if (invert == 1 && one == 0) tint = max(tint, vec3(.25));
+  float g = floor(clamp(lit * count, 0., count - 1.)), here;
+  if (words == 1) { g = mod(id.x + id.y * (floor(float(wordsLong) * .38) + 1.), float(wordsLong)); tint *= smoothstep(.02, .5, lit); if (lit < .03) g = -1.; }
+  else if (swap > .5 && lit > .05) g = 1. + floor(hash(id + floor(p * 24.)) * (count - 1.));
+  if (edges == 1) { vec2 s = cell; float gx = lum(look(clamp(at + vec2(s.x, 0.), vec2(1.), area - 1.), lod)) - lum(look(clamp(at - vec2(s.x, 0.), vec2(1.), area - 1.), lod)), gy = lum(look(clamp(at + vec2(0., s.y), vec2(1.), area - 1.), lod)) - lum(look(clamp(at - vec2(0., s.y), vec2(1.), area - 1.), lod)); if (length(vec2(gx, gy)) > .13) { float t = atan(gy, gx) / 3.14159265; t = fract(t + 1.); g = count + (t < .125 || t > .875 ? 0. : t < .375 ? 1. : t < .625 ? 2. : 3.); tint = max(tint, tint * 1.3); lit = max(lit, .6); } }
+  here = g < 0. ? 0. : glyph(g, f);
+  vec3 o = mix(back, clamp(tint, 0., 1.), here * clamp(show * 1.2, 0., 1.));
+  o += tint * fill * lit * (1. - here) * .7;
+  vec3 halo = look(px, lod + 2.6) * .55 + look(px, lod + 4.) * .45; if (one == 1) halo = ink * lum(halo); o += halo * glow * .55 * edge * quiet * show;
+  color = vec4(o, 1.);
+}`;
+const loc = {}; let prog, srcTex, atlasTex, atlasKey = '', atlasCount = 1;
+function program() {
+  const make = (type, text) => { const s = gl.createShader(type); gl.shaderSource(s, text); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
+  prog = gl.createProgram(); gl.attachShader(prog, make(gl.VERTEX_SHADER, '#version 300 es\nvoid main(){ gl_Position = vec4(vec2(gl_VertexID & 1, gl_VertexID >> 1) * 4. - 1., 0., 1.); }')); gl.attachShader(prog, make(gl.FRAGMENT_SHADER, FRAME)); gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog); for (let i = 0; i < gl.getProgramParameter(prog, gl.ACTIVE_UNIFORMS); i++) { const n = gl.getActiveUniform(prog, i).name; loc[n] = gl.getUniformLocation(prog, n); }
+  srcTex = gl.createTexture(); atlasTex = gl.createTexture(); atlasKey = '';
+}
+/** All characters side by side, from least to most ink, then the four outline strokes. */
+function letters(cw, ch) {
+  const set = SETS[S.set], words = S.set === 'letters', text = words ? (S.words.trim() ? S.words : 'ascii ') : set[1], key = [S.set, text, cw, ch].join(); if (key === atlasKey) return; atlasKey = key;
+  const shapes = set[1] === 'dots' || set[1] === 'squares', n = shapes ? 14 : [...text].length, c = document.createElement('canvas'), most = floor(gl.getParameter(gl.MAX_TEXTURE_SIZE) / (n + 4)), w = min(cw, most), h = ch; c.width = w * (n + 4); c.height = h;
+  const g = c.getContext('2d', { willReadFrequently: true }), font = `600 ${h * (set[2] === 1 ? .95 : 1.14)}px "Cascadia Mono", Consolas, "SF Mono", Menlo, "MS Gothic", "Noto Sans Mono CJK JP", monospace`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = font;
+  const letter = (t, i) => { g.save(); g.beginPath(); g.rect(i * w, 0, w, h); g.clip(); g.fillText(t, i * w + w / 2, h * .54); g.restore(); }; let list = [...text];
+  if (!shapes && !words && S.set !== 'blocks') { g.fillStyle = '#fff'; const ink = new Map(); for (const t of list) { g.clearRect(0, 0, w, h); letter(t, 0); const d = g.getImageData(0, 0, w, h).data; let s = 0; for (let i = 3; i < d.length; i += 4) s += d[i]; ink.set(t, s); } list.sort((a, b) => ink.get(a) - ink.get(b)); }
+  g.fillStyle = '#000'; g.fillRect(0, 0, c.width, h); g.fillStyle = g.strokeStyle = '#fff';
+  for (let i = 0; i < n; i++) { const v = i / (n - 1), x = i * w + w / 2; if (shapes) { if (!i) continue; if (S.set === 'dots') { g.beginPath(); g.arc(x, h / 2, w * .56 * sqrt(v), 0, TAU); g.save(); const r = new Path2D(); r.rect(i * w, 0, w, h); g.clip(r); g.beginPath(); g.arc(x, h / 2, w * .56 * sqrt(v), 0, TAU); g.fill(); g.restore(); } else { const s = w * .9 * sqrt(v); g.fillRect(x - s / 2, h / 2 - s / 2, s, s); } } else if (S.set === 'blocks') { g.globalAlpha = v; g.fillRect(i * w, 0, w, h); g.globalAlpha = 1; } else letter(list[i], i); }
+  g.lineWidth = max(1, w * .16); [[.5, 0, .5, 1], [0, 1, 1, 0], [0, .5, 1, .5], [0, 0, 1, 1]].forEach(([a, b, d, e], i) => { const x = (n + i) * w; g.save(); g.beginPath(); g.rect(x, 0, w, h); g.clip(); g.beginPath(); g.moveTo(x + a * w, b * h); g.lineTo(x + d * w, e * h); g.stroke(); g.restore(); });
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, atlasTex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.generateMipmap(gl.TEXTURE_2D);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); atlasCount = n;
+}
+let media = null, mediaData = '', level = [0, 1], field = null; // media: an image canvas or a video
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255);
+const isVideo = () => media instanceof HTMLVideoElement;
+function paint(phase, scale, live) {
+  const aw = W, ah = S.code ? Math.round(H * .64) : H, vw = max(1, Math.round(aw * scale)), vh = max(1, Math.round(ah * scale));
+  if (glc.width !== vw || glc.height !== vh) { glc.width = vw; glc.height = vh; }
+  const ratio = SETS[S.set][2], cw = max(4, Math.round(min(W, H * 1.1) / S.cols)), ch = Math.round(cw / ratio); letters(max(8, cw), Math.round(max(8, cw) / ratio));
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, srcTex); let sw, sh, lv = level, pic = media;
+  if (!media) { const rows = min(330, max(120, Math.round(ah / ch * 1.7))); const w = Math.round(rows * aw / ah), tooWide = w > 620; const fw = tooWide ? 620 : w, fh = tooWide ? Math.round(620 * ah / aw) : rows; if (field?.w !== fw || field.h !== fh) field = new Field(fw, fh); field.clear(); SCENES[S.scene].draw(field, phase); pic = field.done(); sw = fw; sh = fh; lv = [0, .92]; }
+  else { sw = media.videoWidth || media.width; sh = media.videoHeight || media.height; }
+  if (!media || isVideo() || srcTex.of !== media) { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, pic); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); srcTex.of = media; }
+  const one = (n, v) => gl.uniform1f(loc[n], v), int = (n, v) => gl.uniform1i(loc[n], v), two = (n, a, b) => gl.uniform2f(loc[n], a, b), back = rgb(S.back);
+  gl.viewport(0, 0, vw, vh); int('src', 0); int('atlas', 1); two('view', vw, vh); two('area', aw, ah); two('cell', cw, ch); two('srcSize', sw, sh); two('pan', S.panX, S.panY); two('level', ...lv); one('zoom', S.zoom); one('scale', scale); one('p', phase); one('amount', S.amount);
+  for (const n of ['bright', 'contrast', 'sharp', 'glow', 'fill', 'vignette']) one(n, S[n]); one('count', atlasCount); int('one', +S.color); int('invert', +S.invert); int('edges', +S.edges); int('words', +(S.set === 'letters')); int('wordsLong', atlasCount); int('fx', S.move); int('calm', +S.calm); int('flipBack', +(back[0] * .3 + back[1] * .59 + back[2] * .11 > .5));
+  gl.uniform3f(loc.ink, ...rgb(S.ink)); gl.uniform3f(loc.back, ...back); const on = live && S.mouse && pointer && pointer[1] < ah; int('pointer', +!!on); two('mouse', ...(on ? pointer : [0, 0]));
+  gl.drawArrays(gl.TRIANGLES, 0, 3);
+  const ow = Math.round(W * scale), oh = Math.round(H * scale); if (out.width !== ow || out.height !== oh) { out.width = ow; out.height = oh; }
+  ctx.drawImage(glc, 0, 0); if (S.code) codePane(phase, scale, vh);
+}
+/** The program that draws the picture, scrolling once around per loop. */
+let codeOf = '', codeLines = [];
+function codePane(phase, scale, top) {
+  const key = media ? 'photo' : S.scene; if (codeOf !== key) { codeOf = key; const text = media ? FRAME : [SCENES[key].draw, surface, Field].join('\n\n'); codeLines = text.replace(/^ {4}/gm, '').split('\n').flatMap(l => l.match(/.{1,86}(?:[\s,;)]|$)|.{1,86}/g) ?? ['']); while (codeLines.length < 24) codeLines = codeLines.concat(codeLines); }
+  const w = out.width, h = out.height, pad = w * .035, size = min(w * .0172, (h - top) / 14), row = size * 1.62, n = codeLines.length; ctx.fillStyle = '#0a0b0e'; ctx.fillRect(0, top, w, h - top);
+  ctx.font = `${size}px "Cascadia Mono", Consolas, monospace`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; const head = size * 2.6, body = top + head, roll = phase * n, first = floor(roll);
+  ctx.save(); ctx.beginPath(); ctx.rect(0, body, w, h - body); ctx.clip(); const mid = floor((h - body) / row * .45);
+  for (let i = -1; i * row < h - body + row; i++) { const at = ((first + i) % n + n) % n, y = body + (i - (roll - first) + .8) * row; if (i === mid) { ctx.fillStyle = '#3a1626'; ctx.fillRect(0, y - row / 2, w, row); } ctx.fillStyle = '#474d59'; ctx.fillText(String(at + 1).padStart(3), pad, y); let x = pad + size * 3.2;
+    for (const t of codeLines[at].match(/\/\/.*|'[^']*'|\b\d*\.?\d+\b|\b(?:const|let|for|if|of|return|float|vec2|vec3|vec4|int|uniform)\b|[A-Za-z_]\w*|\s+|./g) ?? []) { ctx.fillStyle = /^\/\//.test(t) ? '#6a7280' : /^'/.test(t) ? '#9ad08c' : /^[\d.]+$/.test(t) && t !== '.' ? '#e3a26a' : /^(const|let|for|if|of|return|float|vec\d|int|uniform)$/.test(t) ? '#d783b9' : '#c4c9d4'; ctx.fillText(t, x, y); x += ctx.measureText(t).width; } }
+  ctx.restore(); ctx.fillStyle = '#14161b'; ctx.fillRect(0, top, w, head); ctx.fillStyle = '#aab0bc'; ctx.fillText(`${key}.${media ? 'glsl' : 'js'}`, pad, top + head / 2); ctx.textAlign = 'right'; ctx.fillStyle = '#55d68b'; ctx.fillText('● running', w - pad, top + head / 2);
+}
+
+/* ---------- Preview ---------- */
+let pointer = null, busy = false, started = performance.now(), frozen = null;
+const loopTime = () => isVideo() ? min(media.duration || S.seconds, 20) : S.seconds;
+function fit() {
+  const s = SIZES[S.size]; W = s[1]; H = s[2]; if (!W || window.WALL) { const d = window.devicePixelRatio || 1; W = Math.round(((window.WALL ? innerWidth : screen.width) || 1920) * d) & ~1; H = Math.round(((window.WALL ? innerHeight : screen.height) || 1080) * d) & ~1; }
+  const box = $('stage'), css = getComputedStyle(box), k = min((box.clientWidth - parseFloat(css.paddingLeft) * 2) / W, (box.clientHeight - parseFloat(css.paddingTop) * 2) / H); out.style.width = W * k + 'px'; out.style.height = H * k + 'px'; fit.scale = k > 0 ? min(1, k * (window.devicePixelRatio || 1)) : 0;
+}
+function loop(now) {
+  requestAnimationFrame(loop); if (busy || document.hidden || !fit.scale || now - (loop.last ?? 0) < 30) return; loop.last = now;
+  const len = loopTime() * 1000; try { paint(frozen ?? (isVideo() ? (media.currentTime / loopTime()) % 1 : ((now - started) % len) / len), fit.scale, true); } catch (e) { say('The picture could not be drawn: ' + e.message); busy = true; }
+}
+const say = t => $('say').textContent = t;
+
+/* ---------- Opening pictures ---------- */
+function measure(source, w, h) { const c = document.createElement('canvas'), k = 160 / max(w, h); c.width = max(1, w * k); c.height = max(1, h * k); const g = c.getContext('2d'); g.drawImage(source, 0, 0, c.width, c.height); const d = g.getImageData(0, 0, c.width, c.height).data, l = []; for (let i = 0; i < d.length; i += 4) l.push((d[i] * .299 + d[i + 1] * .587 + d[i + 2] * .114) / 255); l.sort((a, b) => a - b); const lo = l[floor(l.length * .02)], hi = l[floor(l.length * .985)]; level = hi - lo > .08 ? [lo * .85, mix(hi, 1, .15)] : [0, 1]; }
+function openUrl(url, video) {
+  return new Promise((ok, no) => {
+    if (video) { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.onerror = () => no(Error('This video format does not open here. Try an MP4.')); v.onloadeddata = () => { measure(v, v.videoWidth, v.videoHeight); media?.pause?.(); media = v; v.play().catch(() => {}); ok(); }; v.src = url; }
+    else { const i = new Image(); i.onerror = () => no(Error('This picture does not open here. Try a JPG or PNG.')); i.onload = () => { const c = document.createElement('canvas'), k = min(1, 4096 / max(i.naturalWidth, i.naturalHeight)); c.width = max(1, (i.naturalWidth || 1000) * k); c.height = max(1, (i.naturalHeight || 1000) * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); measure(c, c.width, c.height); media?.pause?.(); media = c; ok(); }; i.src = url; }
+  });
+}
+async function openFile(file) {
+  if (!file || busy) return; const video = file.type.startsWith('video/'); if (!video && !file.type.startsWith('image/')) return say('Choose a photo or a video.');
+  try { await openUrl(URL.createObjectURL(file), video); mediaData = file; S.zoom = 1; S.panX = S.panY = 0; if (video && S.move === 1) S.move = 0; show(); say(video && media.duration > 20 ? 'Opened. Saved videos use the first 20 seconds.' : 'Opened ' + file.name); } catch (e) { say(e.message); }
+}
+
+/* ---------- Saving ---------- */
+function hand(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
+const called = end => `ascii-${media ? 'photo' : S.scene}-${W}x${H}.${end}`;
+const toBlob = () => new Promise(ok => out.toBlob(ok, 'image/png'));
+/** "Appear" is empty at its start, so a still picture uses the middle of it. */
+async function savePng() { const p = S.move === 4 ? .6 : frozen ?? ((performance.now() - started) % (loopTime() * 1000)) / (loopTime() * 1000); paint(p, 1, false); const b = await toBlob(); hand(b, called('png')); return b; }
+/** Puts H.264 frames into an MP4 file. */
+function mp4(frames, config, w, h, fps) {
+  const u32 = n => [n >>> 24 & 255, n >>> 16 & 255, n >>> 8 & 255, n & 255], u16 = n => [n >> 8 & 255, n & 255], str = s => [...s].map(c => c.charCodeAt(0)), zero = n => Array(n).fill(0);
+  const cat = a => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let k = 0; for (const x of a) { o.set(x, k); k += x.length; } return o; }, box = (t, ...a) => { const b = cat(a); return cat([u32(b.length + 8), str(t), b]); }, full = (t, f, ...a) => box(t, u32(f), ...a), list = a => { const o = new Uint8Array(a.length * 4), v = new DataView(o.buffer); a.forEach((n, i) => v.setUint32(i * 4, n)); return o; };
+  const n = frames.length, tick = 512, time = n * tick, matrix = [65536, 0, 0, 0, 65536, 0, 0, 0, 1073741824].flatMap(u32), size = frames.reduce((s, f) => s + f.data.length, 0), ftyp = box('ftyp', str('isom'), u32(512), str('isomiso2avc1mp41'));
+  const moov = at => box('moov', full('mvhd', 0, zero(8), u32(fps * tick), u32(time), u32(65536), u16(256), zero(10), matrix, zero(24), u32(2)), box('trak', full('tkhd', 3, zero(8), u32(1), zero(4), u32(time), zero(16), matrix, u32(w * 65536), u32(h * 65536)), box('mdia', full('mdhd', 0, zero(8), u32(fps * tick), u32(time), u16(0x55c4), zero(2)), full('hdlr', 0, zero(4), str('vide'), zero(12), str('Video\0')), box('minf', full('vmhd', 1, zero(8)), box('dinf', full('dref', 0, u32(1), full('url ', 1))), box('stbl',
+    full('stsd', 0, u32(1), box('avc1', zero(6), u16(1), zero(16), u16(w), u16(h), u32(0x480000), u32(0x480000), zero(4), u16(1), zero(32), u16(24), [255, 255], box('avcC', config))), full('stts', 0, u32(1), u32(n), u32(tick)), full('stss', 0, u32(frames.filter(f => f.key).length), list(frames.flatMap((f, i) => f.key ? [i + 1] : []))), full('stsc', 0, u32(1), u32(1), u32(n), u32(1)), full('stsz', 0, u32(0), u32(n), list(frames.map(f => f.data.length))), full('stco', 0, u32(1), u32(at)))))));
+  const head = moov(0).length + ftyp.length + 8; return new Blob([ftyp, moov(head), new Uint8Array(u32(size + 8)), new Uint8Array(str('mdat')), ...frames.map(f => f.data)], { type: 'video/mp4' });
+}
+const seek = t => new Promise(ok => { const done = () => { clearTimeout(late); media.removeEventListener('seeked', done); ok(); }, late = setTimeout(done, 3000); media.addEventListener('seeked', done); media.currentTime = t; });
+async function saveMp4(fps = 30) {
+  if (!window.VideoEncoder) throw Error('This browser cannot save videos. Open the page in Edge or Chrome.');
+  const w = W & ~1, h = H & ~1, n = Math.round(loopTime() * fps), bitrate = Math.round(clamp(w * h * fps * .22, 6e6, 70e6)); let config;
+  for (const codec of ['avc1.640033', 'avc1.640034', 'avc1.4d0033', 'avc1.42e033', 'avc1.42001f']) for (const hardwareAcceleration of ['no-preference', 'prefer-software']) if (!config) { const c = { codec, width: w, height: h, bitrate, framerate: fps, hardwareAcceleration, avc: { format: 'avc' } }; if ((await VideoEncoder.isConfigSupported(c).catch(() => 0)).supported) config = c; }
+  if (!config) throw Error('This size is too large for this computer to save as video. Choose a smaller one.');
+  const frames = []; let desc, wrong; const enc = new VideoEncoder({ output: (c, m) => { if (m?.decoderConfig?.description) desc = new Uint8Array(m.decoderConfig.description.slice?.(0) ?? m.decoderConfig.description); const data = new Uint8Array(c.byteLength); c.copyTo(data); frames.push({ data, key: c.type === 'key' }); }, error: e => wrong = e }); enc.configure(config);
+  if (isVideo()) media.pause();
+  for (let i = 0; i < n; i++) { if (wrong) throw wrong; if (isVideo()) await seek(min(i / fps, media.duration - .01)); paint(i / n, 1, false); const f = new VideoFrame(out, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) }); enc.encode(f, { keyFrame: i % (fps * 2) === 0 }); f.close(); $('bar').value = i / n; while (enc.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 2)); if (i % 4 === 0) await new Promise(r => setTimeout(r)); }
+  await enc.flush(); enc.close(); if (wrong) throw wrong; const b = mp4(frames, desc, w, h, fps); hand(b, called('mp4')); return b;
+}
+async function saveLive() {
+  if (mediaData && mediaData.size > 60e6) throw Error('This video is too large for a live wallpaper. Use Save video instead.');
+  const data = mediaData && media ? await new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(mediaData); }) : '';
+  const wall = JSON.stringify({ set: { ...S, code: false }, data, video: isVideo() }).replace(/</g, '\\u003c'), mark = '<!--' + 'WALL-->', at = PAGE.indexOf(mark), b = new Blob(['<!doctype html>\n', PAGE.slice(0, at), '<script>window.WALL=', wall, '<\/script>', PAGE.slice(at + mark.length)], { type: 'text/html' }); hand(b, called('html')); return b;
+}
+async function job(name, work, done) {
+  if (busy) return; busy = true; const buttons = [...$('save').querySelectorAll('button')]; buttons.forEach(b => b.disabled = true); $('bar').hidden = name !== 'video'; $('bar').value = 0; say(`Making the ${name}...`); await new Promise(r => setTimeout(r, 30));
+  try { const b = await work(); say(`${done} (${(b.size / 1e6).toFixed(1)} MB). Your browser usually puts it in Downloads.`); return b; } catch (e) { say(e.message); } finally { busy = false; $('bar').hidden = true; buttons.forEach(b => b.disabled = false); if (isVideo()) media.play().catch(() => {}); }
+}
+
+/* ---------- Controls ---------- */
+const SLIDERS = { amount: v => Math.round(v * 100), seconds: v => v + ' s', cols: v => v, bright: v => Math.round(v * 100), contrast: v => (+v).toFixed(2), sharp: v => (+v).toFixed(2), glow: v => Math.round(v * 100), fill: v => Math.round(v * 100), vignette: v => Math.round(v * 100), zoom: v => (+v).toFixed(2) };
+function show() {
+  for (const [k, text] of Object.entries(SLIDERS)) { $(k).value = S[k]; $(k).nextElementSibling.textContent = text(S[k]); }
+  for (const k of ['mouse', 'edges', 'invert', 'calm', 'code']) $(k).checked = S[k]; for (const k of ['set', 'color', 'ink', 'back', 'size', 'words']) $(k).value = S[k];
+  $('wordsRow').hidden = S.set !== 'letters'; $('inkRow').hidden = +S.color !== 1; $('seconds').disabled = isVideo();
+  const mark = (id, on) => [...$(id).children].forEach(b => b.setAttribute('aria-pressed', on(b.dataset.k))); mark('scenes', k => !media && k === S.scene); mark('looks', k => k === S.look); mark('moves', k => +k === S.move); fit();
+}
+function build() {
+  const add = (to, k, name, act) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.k = k; b.append(name); b.onclick = () => { if (!busy) { act(); show(); } }; $(to).append(b); return b; };
+  for (const [k, s] of Object.entries(SCENES)) { const b = add('scenes', k, s.name, () => { media?.pause?.(); media = null; mediaData = ''; S.scene = k; S.zoom = 1; S.panX = S.panY = 0; S.look = s.look; Object.assign(S, LOOKS[s.look][1]); say(''); }), c = document.createElement('canvas'), f = new Field(132, 100); c.width = 132; c.height = 100; b.prepend(c); setTimeout(() => { f.clear(); s.draw(f, .08); c.getContext('2d').putImageData(f.done(), 0, 0); }, 60); }
+  for (const [k, l] of Object.entries(LOOKS)) add('looks', k, l[0], () => { S.look = k; Object.assign(S, l[1]); });
+  MOVES.forEach((m, i) => add('moves', i, m, () => { S.move = i; started = performance.now(); }));
+  for (const [k, v] of Object.entries(SETS)) $('set').add(new Option(v[0], k)); SIZES.forEach((s, i) => $('size').add(new Option(s[0], i)));
+  for (const k of Object.keys(SLIDERS)) $(k).oninput = e => { S[k] = +e.target.value; show(); }; for (const k of ['mouse', 'edges', 'invert', 'calm', 'code']) $(k).onchange = e => { S[k] = e.target.checked; show(); };
+  for (const k of ['set', 'ink', 'back', 'words']) $(k).oninput = e => { S[k] = e.target.value; show(); }; for (const k of ['size', 'color']) $(k).onchange = e => { S[k] = +e.target.value; if (k === 'size') S.calm = [5, 6].includes(S.size); show(); };
+  $('pick').onclick = () => $('file').click(); $('file').onchange = e => { openFile(e.target.files[0]); e.target.value = ''; }; addEventListener('paste', e => openFile([...e.clipboardData.files][0]));
+  addEventListener('dragover', e => { e.preventDefault(); $('stage').classList.add('drop'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) $('stage').classList.remove('drop'); }); addEventListener('drop', e => { e.preventDefault(); $('stage').classList.remove('drop'); openFile(e.dataTransfer.files[0]); });
+  $('png').onclick = () => job('picture', savePng, 'Saved'); $('mp4').onclick = () => job('video', saveMp4, 'Saved'); $('live').onclick = () => job('live wallpaper', saveLive, 'Saved');
+}
+let drag = null;
+const spot = e => { const r = out.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; };
+addEventListener('pointermove', e => { const p = spot(e); pointer = p[0] >= 0 && p[1] >= 0 && p[0] <= W && p[1] <= H ? p : null; if (drag && !busy) { const [sw, sh] = media ? [media.videoWidth || media.width, media.videoHeight || media.height] : [W, H], k = max(W / sw, H / sh) * S.zoom; S.panX = clamp(drag[2] + (p[0] - drag[0]) / k / sw, -1, 1); S.panY = clamp(drag[3] + (p[1] - drag[1]) / k / sh, -1, 1); } });
+document.documentElement.addEventListener('pointerleave', () => pointer = null);
+if (!window.WALL) { out.onpointerdown = e => { drag = [...spot(e), S.panX, S.panY]; out.setPointerCapture(e.pointerId); }; addEventListener('pointerup', () => drag = null); addEventListener('pointercancel', () => drag = null); }
+addEventListener('resize', fit); glc.addEventListener('webglcontextlost', e => e.preventDefault()); glc.addEventListener('webglcontextrestored', program);
+(async () => {
+  if (!gl) return say('This browser cannot draw the wallpaper. Open the page in Edge or Chrome.'); program(); build();
+  if (window.WALL) { document.body.classList.add('wall'); if (WALL.data) await openUrl(WALL.data, WALL.video).catch(() => {}); } show(); requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
