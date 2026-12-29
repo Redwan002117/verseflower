@@ -39,3 +39,16 @@
 - **Processor only (SwiftShader in headless Edge), frames a second:** rose 24 to 31, sunflower 46, moonlit sea 58.
 - **Checked:** loops of all scenes, motions and cameras; every look and reaction by eye; undo, surprise, start over; own photo and video; MP4 at 30 and 60 with ffprobe; live wallpaper in Edge; phone width.
 - **Not checked:** Lively Wallpaper itself, a real phone, touch, a computer that really has no graphics driver.
+
+## 2026-12-29 21:25 - Sharper, faster, a 3D camera, and flowers that grow
+
+- **Asked for:** top resolution and quality, more frames a second, better camera moves, a remix, professional shots, views and modes, flowers that bloom and grow; and what an own wallpaper engine in Rust needs (answered in the chat, nothing built).
+- **Sharper:** scenes are triangles with light per pixel; only the part in view is drawn, at full resolution; new sizes up to 8K pictures and 4K videos; 120 frames a second; smaller files as a choice.
+- **Faster:** the preview shows the graphics canvas directly (copying it cost 9 ms a frame), flat parts use fewer triangles, no edge smoothing in the preview.
+- **Camera:** the sheet of letters and the drawing turn in 3D; 9 new long and edited moves plus Remix; 7 views; blur, flashes and motion blur between shots.
+- **Flowers:** in full bloom, opening and closing, growing, breathing, falling petals, for all 7.
+- **Motions:** Assemble, Reveal, Cascade, Color split, Film.
+- **Fixed on the way:** detail that dropped after a hiccup never came back; the crane move jumped at the seam; "Rise" and koi close-ups showed empty space.
+- **Checked:** loops of all scenes, motions, flower lives and unedited cameras by measurement; every camera on every scene for empty shots; own photo; phone width; a reel, a 60 fps remix, a 4K picture and the live wallpaper; both videos decoded in full.
+- **Real running at a 1468 pixel wide preview:** built-in Radeon 56 frames a second at full detail on a 60 Hz screen. Processor only: 7 to 10 while other work used most of the processor; the same test on the version before the camera gave about the same speed.
+- **Not checked:** Lively Wallpaper itself, a real phone, a 120 Hz screen.
