@@ -18,7 +18,7 @@ h1{font-size:19px;line-height:1.2;margin:0 0 16px;font-weight:650}
 section{padding:0 0 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
 section:last-child{border:0;margin:0}
 h2{font-size:14px;margin:0 0 10px;font-weight:650}
-button,select,input{font:inherit;color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 12px;min-height:38px;transition:transform 120ms ease-out}
 button:active{transform:scale(.98)}
 button:disabled{opacity:.5;cursor:default}
@@ -38,7 +38,8 @@ label.two{grid-template-columns:104px minmax(0,1fr)}
 label.check{grid-template-columns:20px 1fr;cursor:pointer}
 input[type=range]{width:100%;accent-color:var(--pick);margin:0}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--pick);margin:0}
-input[type=text],select{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);min-height:36px}
+textarea{resize:vertical;display:block}label.top{align-items:start}
+input[type=text],textarea,select{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);min-height:36px}
 input[type=color]{width:100%;height:34px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--field)}
 .note{color:var(--soft);font-size:13px;margin:8px 0 0}
 #save{border-top:1px solid var(--line);padding:14px 20px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -55,7 +56,15 @@ progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--pick)}
 <aside>
 <div id="scroll">
   <h1>ASCII wallpaper maker</h1>
-  <section>
+  <section><h2>Your message</h2>
+    <label class="two">Names<input type="text" id="names" maxlength="200" placeholder="Ayesha, Rafi"></label>
+    <label class="two top">Messages<textarea id="words" rows="3" maxlength="1000" placeholder="One on each line, in any language"></textarea></label>
+    <label class="check"><input type="checkbox" id="love">Mix with “I love you” in all languages</label>
+    <label class="two">Closing line<input type="text" id="caption" maxlength="80" placeholder="For Ayesha"></label>
+    <label class="two" id="handRow">Its style<select id="hand"><option value="0">Plain</option><option value="1">Handwritten</option><option value="2">Typewriter</option></select></label>
+    <p class="note">Names and messages fill the picture. The closing line appears below it when the camera is out.</p>
+  </section>
+  <section><h2>Picture</h2>
     <button class="main wide" id="pick">Choose a photo or video</button>
     <input type="file" id="file" accept="image/*,video/*" hidden>
     <p class="note">You can also drop or paste one. It stays on this computer.</p>
@@ -72,7 +81,7 @@ progress{grid-column:1/-1;width:100%;height:6px;accent-color:var(--pick)}
   </section>
   <section><h2>Characters</h2>
     <label class="two">Set<select id="set"></select></label>
-    <label class="two" id="wordsRow">Your words<input type="text" id="words" maxlength="400"></label><p class="note" id="wordsNote">Put a comma between phrases. Any language works.</p>
+    
     <label>Detail<input type="range" id="cols" min="40" max="400" step="2"><output></output></label>
     <label class="check"><input type="checkbox" id="edges">Trace outlines with / | \ and –</label>
   </section>
@@ -273,10 +282,10 @@ const flipped = once(() => { const m = blueWing().slice(); for (let i = 0; i < m
 const LOVE = `I love you|আমি তোমাকে ভালোবাসি|मुझे तुमसे प्यार है|میں تم سے محبت کرتا ہوں|ਮੈਂ ਤੈਨੂੰ ਪਿਆਰ ਕਰਦਾ ਹਾਂ|હું તને પ્રેમ કરું છું|माझं तुझ्यावर प्रेम आहे|நான் உன்னை காதலிக்கிறேன்|నేను నిన్ను ప్రేమిస్తున్నాను|ನಾನು ನಿನ್ನನ್ನು ಪ್ರೀತಿಸುತ್ತೇನೆ|ഞാൻ നിന്നെ സ്നേഹിക്കുന്നു|මම ඔයාට ආදරෙයි|म तिमीलाई माया गर्छु|মই তোমাক ভাল পাওঁ|ମୁଁ ତୁମକୁ ଭଲ ପାଏ|त्वामनुरजामि|हम तोहसे प्यार करेनी|ކަލާ ދެކެ ވަރަހ ލޯބިވޭ|أحبك|دوستت دارم|زه ستا سره مينه کوم|אני אוהב אותך|איך האָב דיך ליב|Ez ji te hez dikim|Ez to ra hes kena|Seni seviyorum|Mən səni sevirəm|Мен сені сүйемін|Men seni sevaman|Мен сени сүйөм|Men seni söýýärin|Мин сине яратам|Мин һине яратам|Эпĕ сана юрататăп|Мин эйиигин таптыыбын|مەن سىزنى سۆيۈمەن|Ман туро дӯст медорам|Би чамд хайртай|我爱你|我愛你|愛してる|사랑해|ฉันรักเธอ|ຂ້ອຍຮັກເຈົ້າ|ខ្ញុំស្រលាញ់អ្នក|ချစ်တယ်|ང་ཁྱེད་རང་ལ་དགའ་པོ་ཡོད་|Anh yêu em|Aku cinta kamu|Aku cinta padamu|Aku tresna sampeyan|Abdi bogoh ka anjeun|Titiyang tresna sareng ragane|Mahal kita|Gihigugma ko ikaw|Palangga ta ka|Ayayatenka|Kaluguran daka|Inaru taka|Hau hadomi o|Kuv hlub koj|Je t’aime|Te amo|Te quiero|Eu te amo|Amo-te|Ti amo|Te iubesc|T’estimo|Ámote|Quiérote|Maite zaitut|T’aimi|Ti tengu caru|T’amo|T’amu|Ti vuei ben|Te vògio ben|Ta ama yo contigo|Dji t’veû vol’tî|J’t’aime|Da garout a ran|Dw i’n dy garu di|Tá grá agam duit|Tha gaol agam ort|Ta graih aym ort|My a’th kar|A love ye|Ich liebe dich|Ich liib dich|I liab di|Ik heff di leev|Ech hunn dech gär|Ik hou van jou|Ik hald van dich|Ek is lief vir jou|Ik hâld fan dy|Jeg elsker dig|Jeg elsker deg|Eg elskar deg|Jag älskar dig|Ég elska þig|Eg elski teg|Minä rakastan sinua|Ma armastan sind|Mun ráhkistan du|Asavakkit|Szeretlek|Es tevi mīlu|Aš tave myliu|Я тебя люблю|Я тебе кохаю|Я цябе кахаю|Я тя люблю|Kocham cię|Miluji tě|Ľúbim ťa|Ljubim te|Volim te|Волим те|Те сакам|Обичам те|Të dua|Σ’ αγαπώ|Սիրում եմ քեզ|მე შენ მიყვარხარ|მა სი ქყოროფ|Суна хьо дукха веза|Æз дæ уарзын|Me mangav tut|Inħobbok|Nakupenda|Ngiyakuthanda|Ndiyakuthanda|Ngiyakutsandza|Ke a go rata|Kea u rata|Ndza ku rhandza|Ndi a ni funa|Ndinokuda|Ndimakukonda|Nkhukutemwa|Ndagukunda|Nkwagala|Nĩngwendete|Aheri|Nalingi yo|Mo nífẹ̀ẹ́ rẹ|A hụrụ m gị n’anya|Ina son ki|Medɔ wo|Nopp naa la|Mi yidi maa|M’bi fe|አፈቅርሻለሁ|Waan ku jeclahay|Ḥemmleɣ-kem|Tiako ianao|Mwen renmen ou|Mi luv yuh|Mi ta stimabo|Aloha au iā ʻoe|Kei te aroha au i a koe|Ou te alofa ia te oe|ʻOku ou ʻofa ʻia koe|Ua here vau ia ʻoe|Hanga rahi au kia koe|Au domoni iko|Ij iọkwe eok|Hu guiaya hao|Mi lavim yu|Munakuyki|Rohayhu|Munsmawa|Nimitztlazohtla|In k’áatech|Yatin wajo’|Nadxiie lii|Ayóó ánííníshní|ᎬᎨᏳᎢ|ᑭᓵᑭᐦᐃᑎᐣ|ᓇᒡᓕᒋᕙᒋᑦ|Kesalul|Thečhíȟila|Kunolúkhwa’|Kenkamken|Mi amas vin`.split('|');
 
 /* ---------- Settings ---------- */
-const SETS = { detailed: ['Detailed', ` .'\`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$`, .6], classic: ['Classic', ' .:-=+*#%@', .6], love: [`“I love you” in ${LOVE.length} languages`, '', .6], letters: ['Your own words', '', .6], blocks: ['Blocks', ' ░▒▓█', .6], dots: ['Dots', 'dots', 1], squares: ['Squares', 'squares', 1], binary: ['0 and 1', ' 01', .6], japanese: ['Japanese', ' ノハミヒウシナモニサワツオリアホテマケメエカキムユラセネスタヌヘ', 1] };
+const SETS = { detailed: ['Detailed', ` .'\`^",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$`, .6], classic: ['Classic', ' .:-=+*#%@', .6], love: ['Words and names', '', .6],  blocks: ['Blocks', ' ░▒▓█', .6], dots: ['Dots', 'dots', 1], squares: ['Squares', 'squares', 1], binary: ['0 and 1', ' 01', .6], japanese: ['Japanese', ' ノハミヒウシナモニサワツオリアホテマケメエカキムユラセネスタヌヘ', 1] };
 const LOOKS = {
   color: ['Full color', { set: 'detailed', color: 0, back: '#000000', glow: .35, fill: 0, contrast: 1.15, sharp: .7, vignette: .15, invert: false, edges: false, cols: 200 }],
-  words: ['“I love you” in all languages', { set: 'love', color: 0, back: '#000000', glow: .3, fill: .62, contrast: 1.2, sharp: .4, vignette: 0, invert: false, edges: false, cols: 124 }],
+  words: ['Words and names', { set: 'love', color: 0, back: '#000000', glow: .3, fill: .62, contrast: 1.2, sharp: .4, vignette: 0, invert: false, edges: false, cols: 124 }],
   ice: ['Ice glow', { set: 'classic', color: 1, ink: '#5cc8ff', back: '#00040c', glow: .8, fill: 0, contrast: 1.2, sharp: .5, vignette: .2, invert: false, edges: false, cols: 190 }],
   white: ['White on black', { set: 'detailed', color: 1, ink: '#f2f2f2', back: '#000000', glow: .15, fill: 0, contrast: 1.3, sharp: .9, vignette: .1, invert: false, edges: false, cols: 210 }],
   green: ['Terminal', { set: 'japanese', color: 1, ink: '#38f58a', back: '#000703', glow: .55, fill: 0, contrast: 1.25, sharp: .6, vignette: .2, invert: false, edges: false, cols: 130 }],
@@ -286,7 +295,7 @@ const LOOKS = {
 };
 const MOVES = ['Still', 'Shimmer', 'Wave', 'Code rain', 'Appear', 'Glitch', 'Breathe', 'Light sweep'];
 const SIZES = [['This screen', 0, 0], ['Full HD, 1920 × 1080', 1920, 1080], ['2K, 2560 × 1440', 2560, 1440], ['4K, 3840 × 2160', 3840, 2160], ['Two screens, 3840 × 1080', 3840, 1080], ['Android phone, 1080 × 2400', 1080, 2400], ['iPhone, 1290 × 2796', 1290, 2796], ['Reel or story, 1080 × 1920', 1080, 1920], ['Square, 1080 × 1080', 1080, 1080]];
-const S = { scene: 'rose', look: 'words', move: 0, amount: .5, seconds: 12, mouse: true, words: 'I love you, forever, always', cam: 2, near: 8, focus: null, bright: 0, size: 0, zoom: 1, panX: 0, panY: 0, calm: false, code: false, ink: '#ffffff', ...LOOKS.words[1], ...window.WALL?.set };
+const S = { scene: 'rose', look: 'words', move: 0, amount: .5, seconds: 12, mouse: true, words: '', names: '', love: true, caption: '', hand: 1, cam: 2, near: 8, focus: null, bright: 0, size: 0, zoom: 1, panX: 0, panY: 0, calm: false, code: false, ink: '#ffffff', ...LOOKS.words[1], ...window.WALL?.set };
 let W = 1920, H = 1080;
 
 /* ---------- Drawing ---------- */
@@ -358,15 +367,16 @@ function letters(cw, ch) {
   for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); atlasCount = n;
 }
 const SHEET = 4096, ROW = 64; let sheetTex, sheetKey = '';
-const wordy = () => S.set === 'love' || S.set === 'letters';
+const wordy = () => S.set === 'love';
 /** Whole phrases on one big square that repeats, so scripts with joined letters are drawn properly. */
 function sheet() {
-  const own = S.words.split(',').map(t => t.trim()).filter(Boolean), key = S.set === 'love' ? 'love' : own.join('|') || 'ascii'; if (key === sheetKey) return; sheetKey = key;
+  const tidy = (t, at) => t.split(at).map(x => x.trim()).filter(Boolean), own = [...tidy(S.names, ','), ...tidy(S.words, '\n')], all = S.love || !own.length, key = all + own.join('\n'); if (key === sheetKey) return; sheetKey = key;
   const c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = SHEET; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.direction = 'ltr';
   g.font = '600 46px "Segoe UI", "Nirmala UI", "Leelawadee UI", "Myanmar Text", "Microsoft Himalaya", Ebrima, Gadugi, "MV Boli", "Yu Gothic UI", "Malgun Gothic", "Noto Sans", system-ui, sans-serif';
   const look = t => { g.clearRect(0, 0, 60, 64); g.fillText(t, 4, 32); return g.getImageData(0, 0, 60, 64).data.join(); }, missing = look('\u{10FFFE}'); // Leaves out phrases this device has no letters for.
-  const list = (S.set === 'love' ? LOVE.filter(t => /^[\u0000-\u04ff\u1e00-\u1fff]/.test(t) || look([...t][0]) !== missing) : own.length ? own : ['ascii']).map(t => [t, g.measureText(t).width]); sheet.count = list.length;
-  g.clearRect(0, 0, SHEET, ROW); let deck = [], turn = 0; const draw = () => { if (!deck.length) { turn++; deck = list.map((t, i) => [rnd(i * 13 + turn * 7.3), t]).sort((a, b) => a[0] - b[0]).map(t => t[1]); } return deck.pop(); };
+  const sized = t => [t, g.measureText(t).width], mine = own.map(sized), list = (all ? LOVE.filter(t => /^[\u0000-\u04ff\u1e00-\u1fff]/.test(t) || look([...t][0]) !== missing) : own).map(sized); sheet.count = list.length;
+  g.clearRect(0, 0, SHEET, ROW); let deck = [], turn = 0, dealt = 0; const draw = () => { if (all && mine.length && ++dealt % 3 === 1) return mine[floor(dealt / 3) % mine.length]; // Every third phrase is yours.
+     if (!deck.length) { turn++; deck = list.map((t, i) => [rnd(i * 13 + turn * 7.3), t]).sort((a, b) => a[0] - b[0]).map(t => t[1]); } return deck.pop(); };
   for (let y = 0; y < SHEET / ROW; y++) {
     const row = []; let w = 0; for (;;) { const t = draw(); if (row.length && w + t[1] + (row.length + 1) * 20 > SHEET) { deck.push(t); break; } row.push(t); w += t[1]; if (row.length > 300) break; }
     const gap = max(0, SHEET - w) / row.length; let x = gap / 2; g.save(); g.beginPath(); g.rect(0, y * ROW, SHEET, ROW); g.clip(); for (const [t, wide] of row) { g.fillText(t, x, y * ROW + ROW * .5, SHEET); x += wide + gap; } g.restore();
@@ -406,7 +416,12 @@ function paint(phase, scale, live) {
   gl.uniform3f(loc.ink, ...rgb(S.ink)); gl.uniform3f(loc.back, ...back); const on = live && S.mouse && pointer && pointer[1] < ah; int('pointer', +!!on); two('mouse', ...(on ? [(pointer[0] - aw / 2) / eye[0] + eye[1], (pointer[1] - ah / 2) / eye[0] + eye[2]] : [0, 0]));
   gl.drawArrays(gl.TRIANGLES, 0, 3);
   const ow = Math.round(W * scale), oh = Math.round(H * scale); if (out.width !== ow || out.height !== oh) { out.width = ow; out.height = oh; }
-  ctx.drawImage(glc, 0, 0); if (S.code) codePane(phase, scale, vh);
+  ctx.drawImage(glc, 0, 0); if (S.caption.trim()) closing(vw, vh, S.cam === 4 ? 1 : 1 - ease((eye[0] - 1) / 1.2), back); if (S.code) codePane(phase, scale, vh);
+}
+/** The line below the picture. It shrinks to fit the width. */
+function closing(w, h, seen, back) {
+  if (seen < .01) return; const text = S.caption.trim(), face = ['600 1px "Segoe UI", "Nirmala UI", system-ui, sans-serif', '400 1px "Segoe Script", "Snell Roundhand", "Dancing Script", "Nirmala UI", cursive', '400 1px "Cascadia Mono", Consolas, "Nirmala UI", monospace'][S.hand], light = back[0] * .3 + back[1] * .59 + back[2] * .11 > .5; let size = min(h * .07, w * .09);
+  ctx.save(); ctx.font = face.replace('1px', size + 'px'); size *= min(1, w * .86 / ctx.measureText(text).width); ctx.font = face.replace('1px', size + 'px'); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = seen; ctx.shadowColor = S.back; ctx.shadowBlur = size * .5; ctx.lineJoin = 'round'; ctx.lineWidth = size * .22; ctx.strokeStyle = S.back; ctx.strokeText(text, w / 2, h * .885); ctx.shadowBlur = 0; ctx.fillStyle = light ? '#17181a' : '#fff'; ctx.fillText(text, w / 2, h * .885); ctx.restore();
 }
 /** The program that draws the picture, scrolling once around per loop. */
 let codeOf = '', codeLines = [];
@@ -486,8 +501,8 @@ async function job(name, work, done) {
 const SLIDERS = { amount: v => Math.round(v * 100), seconds: v => v + ' s', near: v => (+v).toFixed(1) + '×', cols: v => v, bright: v => Math.round(v * 100), contrast: v => (+v).toFixed(2), sharp: v => (+v).toFixed(2), glow: v => Math.round(v * 100), fill: v => Math.round(v * 100), vignette: v => Math.round(v * 100), zoom: v => (+v).toFixed(2) };
 function show() {
   for (const [k, text] of Object.entries(SLIDERS)) { $(k).value = S[k]; $(k).nextElementSibling.textContent = text(S[k]); }
-  for (const k of ['mouse', 'edges', 'invert', 'calm', 'code']) $(k).checked = S[k]; for (const k of ['set', 'color', 'ink', 'back', 'size', 'words', 'cam']) $(k).value = S[k];
-  $('wordsRow').hidden = $('wordsNote').hidden = S.set !== 'letters'; $('nearRow').hidden = $('camNote').hidden = !S.cam; $('inkRow').hidden = +S.color !== 1; $('seconds').disabled = isVideo();
+  for (const k of ['mouse', 'edges', 'invert', 'calm', 'code', 'love']) $(k).checked = S[k]; for (const k of ['set', 'color', 'ink', 'back', 'size', 'words', 'names', 'caption', 'hand', 'cam']) if ($(k).value !== String(S[k])) $(k).value = S[k];
+  $('handRow').hidden = !S.caption.trim(); $('nearRow').hidden = $('camNote').hidden = !S.cam; $('inkRow').hidden = +S.color !== 1; $('seconds').disabled = isVideo();
   const mark = (id, on) => [...$(id).children].forEach(b => b.setAttribute('aria-pressed', on(b.dataset.k))); mark('scenes', k => !media && k === S.scene); mark('looks', k => k === S.look); mark('moves', k => +k === S.move); fit();
 }
 function build() {
@@ -496,8 +511,9 @@ function build() {
   for (const [k, l] of Object.entries(LOOKS)) add('looks', k, l[0], () => { S.look = k; Object.assign(S, l[1]); });
   MOVES.forEach((m, i) => add('moves', i, m, () => { S.move = i; started = performance.now(); }));
   for (const [k, v] of Object.entries(SETS)) $('set').add(new Option(v[0], k)); CAMS.forEach((c, i) => $('cam').add(new Option(c, i))); SIZES.forEach((s, i) => $('size').add(new Option(s[0], i)));
-  for (const k of Object.keys(SLIDERS)) $(k).oninput = e => { S[k] = +e.target.value; show(); }; for (const k of ['mouse', 'edges', 'invert', 'calm', 'code']) $(k).onchange = e => { S[k] = e.target.checked; show(); };
-  for (const k of ['set', 'ink', 'back', 'words']) $(k).oninput = e => { S[k] = e.target.value; show(); }; for (const k of ['size', 'color', 'cam']) $(k).onchange = e => { S[k] = +e.target.value; if (k === 'size') S.calm = [5, 6].includes(S.size); if (k === 'cam') started = performance.now(); show(); };
+  for (const k of Object.keys(SLIDERS)) $(k).oninput = e => { S[k] = +e.target.value; show(); }; for (const k of ['mouse', 'edges', 'invert', 'calm', 'code', 'love']) $(k).onchange = e => { S[k] = e.target.checked; if (k === 'love') wordsLook(); show(); };
+  const wordsLook = () => { if (!wordy()) { S.look = 'words'; Object.assign(S, LOOKS.words[1]); } };
+  for (const k of ['set', 'ink', 'back', 'words', 'names', 'caption']) $(k).oninput = e => { S[k] = e.target.value; if (k === 'words' || k === 'names') wordsLook(); show(); }; for (const k of ['size', 'color', 'cam', 'hand']) $(k).onchange = e => { S[k] = +e.target.value; if (k === 'size') S.calm = [5, 6].includes(S.size); if (k === 'cam') started = performance.now(); show(); };
   $('pick').onclick = () => $('file').click(); $('file').onchange = e => { openFile(e.target.files[0]); e.target.value = ''; }; addEventListener('paste', e => openFile([...e.clipboardData.files][0]));
   addEventListener('dragover', e => { e.preventDefault(); $('stage').classList.add('drop'); }); addEventListener('dragleave', e => { if (!e.relatedTarget) $('stage').classList.remove('drop'); }); addEventListener('drop', e => { e.preventDefault(); $('stage').classList.remove('drop'); openFile(e.dataTransfer.files[0]); });
   $('png').onclick = () => job('picture', savePng, 'Saved'); $('mp4').onclick = () => job('video', saveMp4, 'Saved'); $('live').onclick = () => job('live wallpaper', saveLive, 'Saved');

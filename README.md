@@ -3,9 +3,9 @@
 Open `index.html` in Edge or Chrome. Nothing to install, and photos and videos stay on this computer.
 
 - **Start from** a photo, a video, or one of 15 drawn scenes. Flowers: rose, sunflower, tulips, lily, cherry blossom, lotus, daisies.
-- **Words:** "I love you" in 187 languages and dialects, or your own phrases in any language, separated by commas. Phrases are listed in `LOVE`; check a phrase with a speaker before you rely on it.
+- **Your message:** names and messages fill the picture, alone or mixed with "I love you" in 187 languages and dialects. A closing line appears below when the camera is out. Any script works. The phrases are in `LOVE`; check one with a speaker before you rely on it.
 - **Camera:** still, zoom out, pan then zoom out, zoom in, drift close up. Double-click the preview to choose the close-up spot.
-- **Looks:** full color, "I love you" in all languages, ice glow, white on black, terminal, blocks, halftone on paper, outlines.
+- **Looks:** full color, words and names, ice glow, white on black, terminal, blocks, halftone on paper, outlines.
 - **Movement:** still, shimmer, wave, code rain, appear, glitch, breathe, light sweep. Scene loops join without a jump; a video joins only if it was made to.
 - **Save** a picture (PNG), a video (MP4, 30 frames a second, no sound; the first 20 seconds of a video), or a live wallpaper.
 

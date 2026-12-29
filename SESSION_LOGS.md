@@ -16,3 +16,10 @@
 - **Fixed on the way:** petals looked flat from far away; tulips and close-up text were too dark; black hole, candle and eye were slow with the camera on.
 - **Checked:** every flower near and far, scene loops at the seam, speed at Full HD, own words in Bengali and Arabic, two MP4s, the live wallpaper in Edge.
 - **Not checked:** the phrases with native speakers, Lively Wallpaper, a real phone.
+
+## 2026-12-29 20:35 - Your message
+
+- **Asked for:** custom messages, texts and names.
+- **Before:** own words were possible, but hidden under Characters.
+- **Added:** a "Your message" section at the top with names, messages, a switch for the "I love you" phrases, and a closing line in three styles. Every third phrase is the user's own when mixed.
+- **Checked:** typing in the page, Bengali names, all three styles, light background, the code panel, an MP4, the live wallpaper in Edge, the loop.
